@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lokale zichtbaarheid voor dienstverleners in Zeist | ZeistApp</title>
+<meta name="description" content="Ben jij dienstverlener in Zeist? Ontdek waar jouw bedrijf lokale zichtbaarheid en aanvragen laat liggen. Doe de gratis zichtbaarheidsscan.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F5A623;
+    --orange-dark: #D4471A;
+    --orange-light: #FFF3DC;
+    --black: #1A1A1A;
+    --gray: #666;
+    --gray-light: #F7F6F3;
+    --white: #fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+
+  .logo { display: inline-flex; align-items: center; text-decoration: none; }
+  .logo img { height: 42px; width: auto; display: block; }
+
+  /* HERO */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px 48px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: flex-end;
+    min-height: 580px;
+  }
+
+  .hero-text { padding-bottom: 60px; }
+
+  .pill {
+    display: inline-block;
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    font-weight: 800;
+    font-size: 2.75rem;
+    line-height: 1.15;
+    margin-bottom: 22px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange-dark);
+  }
+
+  .hero-lead {
+    font-size: 1.05rem;
+    color: var(--gray);
+    margin-bottom: 34px;
+    max-width: 460px;
+    font-weight: 400;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    background: var(--orange-dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 17px 34px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(212,71,26,0.28);
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-cta:hover {
+    background: #B83912;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(212,71,26,0.38);
+  }
+
+  .sub-note {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: #aaa;
+  }
+
+  .hero-img {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .hero-img img {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    display: block;
+    animation: floatUp 0.8s 0.2s ease both;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+  }
+
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-text > * { animation: floatUp 0.6s ease both; }
+  .hero-text > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-text > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-text > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-text > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero-text > *:nth-child(5) { animation-delay: 0.42s; }
+
+  /* ORANGE WAVE */
+  .wave-orange {
+    background: var(--orange);
+    clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+    padding: 90px 48px 64px;
+    margin-top: -2px;
+  }
+
+  .wave-inner { max-width: 1100px; margin: 0 auto; }
+
+  .pill-white {
+    display: inline-block;
+    background: white;
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+  }
+
+  .wave-orange h2 {
+    font-weight: 800;
+    font-size: 2.1rem;
+    color: var(--black);
+    margin-bottom: 36px;
+    letter-spacing: -0.3px;
+    max-width: 680px;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .prob-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  }
+
+  .prob-card h3 {
+    font-weight: 700;
+    font-size: 0.97rem;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+
+  .prob-card p {
+    font-size: 0.88rem;
+    color: var(--black);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* SOLUTION */
+  .solution {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .section-label {
+    display: inline-block;
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+  }
+
+  .solution h2 {
+    font-weight: 800;
+    font-size: 2.1rem;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  .solution-intro {
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 620px;
+    margin-bottom: 48px;
+    font-weight: 400;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .benefit-card {
+    background: var(--gray-light);
+    border-radius: 14px;
+    padding: 28px;
+    border-left: 4px solid var(--orange);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.08);
+  }
+
+  .b-icon { font-size: 1.5rem; margin-bottom: 14px; }
+
+  .benefit-card h3 {
+    font-weight: 700;
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+
+  .benefit-card p {
+    font-size: 0.84rem;
+    color: var(--gray);
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  /* SCAN DARK */
+  .scan-section {
+    background: var(--black);
+    clip-path: polygon(0 7%, 100% 0, 100% 93%, 0 100%);
+    padding: 110px 48px;
+    text-align: center;
+    color: white;
+  }
+
+  .scan-section .pill-white {
+    background: rgba(245,166,35,0.2);
+    color: var(--orange);
+  }
+
+  .scan-section h2 {
+    font-weight: 800;
+    font-size: 2.3rem;
+    margin-bottom: 18px;
+    letter-spacing: -0.4px;
+  }
+
+  .scan-section > p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+  }
+
+  .scan-steps {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+
+  .scan-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+  }
+
+  .step-num {
+    width: 30px;
+    height: 30px;
+    background: var(--orange);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+
+  .btn-orange-lg {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 20px 46px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 6px 28px rgba(245,166,35,0.32);
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-orange-lg:hover {
+    background: var(--orange-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(212,71,26,0.38);
+  }
+
+  .scan-note {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.38);
+  }
+
+  /* WHO */
+  .who {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .who h2 {
+    font-weight: 800;
+    font-size: 2rem;
+    margin-bottom: 34px;
+    letter-spacing: -0.3px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .tag {
+    background: var(--gray-light);
+    border: 1.5px solid #E2E2E0;
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: var(--black);
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+
+  .tag:hover {
+    border-color: var(--orange);
+    background: var(--orange-light);
+  }
+
+  .who-note {
+    font-size: 0.87rem;
+    color: var(--gray);
+    margin-top: 18px;
+    font-weight: 400;
+  }
+
+  /* TABLE */
+  .examples {
+    background: var(--gray-light);
+    padding: 80px 48px;
+  }
+
+  .examples-inner { max-width: 1100px; margin: 0 auto; }
+
+  .examples h2 {
+    font-weight: 800;
+    font-size: 2rem;
+    margin-bottom: 34px;
+    letter-spacing: -0.3px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  thead { background: var(--orange-dark); color: white; }
+
+  th {
+    padding: 16px 22px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.88rem;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  td {
+    padding: 14px 22px;
+    font-size: 0.88rem;
+    border-bottom: 1px solid #F0F0EE;
+    font-weight: 400;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #FAFAF8; }
+  td:first-child { font-weight: 700; color: var(--orange-dark); }
+
+  /* FAQ */
+  .faq {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .faq h2 {
+    font-weight: 800;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    letter-spacing: -0.3px;
+  }
+
+  .faq-item { border-bottom: 1.5px solid #EBEBEB; padding: 20px 0; }
+
+  .faq-q {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .faq-q::after {
+    content: '+';
+    color: var(--orange);
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .faq-a {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  /* FINAL CTA */
+  .final {
+    background: var(--orange);
+    clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%);
+    padding: 110px 48px 80px;
+    text-align: center;
+    color: var(--black);
+  }
+
+  .final h2 {
+    font-weight: 800;
+    font-size: 2.3rem;
+    margin-bottom: 18px;
+    letter-spacing: -0.4px;
+    color: var(--black);
+  }
+
+  .final > p {
+    font-size: 1rem;
+    color: var(--black);
+    max-width: 500px;
+    margin: 0 auto 36px;
+    font-weight: 500;
+  }
+
+  .btn-dark-lg {
+    display: inline-block;
+    background: var(--black);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 20px 44px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.18);
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-dark-lg:hover {
+    background: #333;
+    transform: translateY(-3px);
+  }
+
+  .final-note {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: rgba(0,0,0,0.7);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 30px 48px;
+    font-size: 0.82rem;
+    font-weight: 400;
+  }
+
+  footer a { color: var(--orange); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 820px) {
+    header { padding: 16px 24px; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 50px 24px 0;
+      min-height: auto;
+      gap: 0;
+    }
+
+    .hero-text { padding-bottom: 0; }
+    .hero-img { margin-top: 32px; }
+    .hero-img img { max-width: 280px; }
+    .hero h1 { font-size: 2rem; }
+
+    .problem-grid,
+    .benefits-grid { grid-template-columns: 1fr; }
+
+    .wave-orange { padding: 70px 24px 56px; clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%); }
+    .wave-orange h2 { font-size: 1.7rem; }
+
+    .solution, .who, .faq { padding: 60px 24px; }
+    .examples { padding: 60px 24px; }
+    .scan-section { padding: 80px 24px; clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%); }
+    .final { padding: 80px 24px 64px; clip-path: polygon(0 4%, 100% 0, 100% 100%, 0 100%); }
+
+    .scan-section h2, .final h2 { font-size: 1.7rem; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 12px 14px; }
+
+    .scan-steps { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="https://www.zeistapp.nl" class="logo">
+    <img src="images/zeistapp-logo.png" alt="ZeistApp" />
+  </a>
+</header>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-text">
+      <span class="pill">Voor dienstverleners in Zeist</span>
+      <h1>Word gevonden voordat inwoners <em>buiten Zeist</em> zoeken</h1>
+      <p class="hero-lead">Veel dienstverleners zijn goed in hun vak, maar lokaal niet altijd zichtbaar op het moment dat inwoners hulp, advies of service nodig hebben.</p>
+      <a href="#scan" class="btn-cta" onclick="event.preventDefault(); document.getElementById('scan').scrollIntoView({behavior:'smooth'}); setTimeout(startScan, 600);">Start de gratis zichtbaarheidsscan &rarr;</a>
+      <span class="sub-note">4 korte vragen &middot; binnen 1 minuut &middot; vrijblijvend</span>
+    </div>
+    <div class="hero-img">
+      <img src="images/zeistapp-hand.png" alt="Hand met smartphone die de ZeistApp toont" />
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEEM -->
+<div class="wave-orange">
+  <div class="wave-inner">
+    <span class="pill-white">Het probleem</span>
+    <h2>Je bent misschien zichtbaar, maar niet centraal vindbaar</h2>
+    <div class="problem-grid">
+      <div class="prob-card">
+        <h3>Versnipperd aanbod</h3>
+        <p>Als dienstverlener ben je afhankelijk van losse kanalen &mdash; Google, je website, LinkedIn, Instagram, mond-tot-mond. Voor inwoners blijft lokaal aanbod daardoor moeilijk te vinden.</p>
+      </div>
+      <div class="prob-card">
+        <h3>Aanvragen weglekken</h3>
+        <p>Een inwoner zoekt een schilder, een coach, een fysiotherapeut. Als jij niet zichtbaar genoeg bent op dat moment, gaat de aanvraag naar iemand anders &mdash; niet omdat jij minder goed bent.</p>
+      </div>
+      <div class="prob-card">
+        <h3>Social media verdwijnt</h3>
+        <p>Een post is vandaag zichtbaar en morgen weggezakt. Voor dienstverleners werkt vertrouwen anders &mdash; mensen kiezen pas wanneer ze een probleem of behoefte hebben.</p>
+      </div>
+      <div class="prob-card">
+        <h3>De vraag is niet &oacute;f je online bent</h3>
+        <p>De vraag is: kom jij lokaal in beeld op het moment dat iemand jouw dienst nodig heeft?</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPLOSSING -->
+<section class="solution">
+  <span class="section-label">De oplossing</span>
+  <h2>De ZeistApp maakt lokale dienstverleners beter zichtbaar</h2>
+  <p class="solution-intro">De ZeistApp brengt lokaal aanbod samen op &eacute;&eacute;n centrale plek voor Zeist &mdash; niet alleen winkels en horeca, maar ook diensten, acties, verhalen, vacatures en lokale tips.</p>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="b-icon">📌</div>
+      <h3>Vaste lokale plek</h3>
+      <p>Een vermelding in de juiste rubriek, zodat inwoners jou vinden wanneer ze dat nodig hebben.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">👁️</div>
+      <h3>Meer zichtbaarheid</h3>
+      <p>Bereik inwoners van Zeist actief, in plaats van af te wachten of ze je toevallig tegenkomen.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">✍️</div>
+      <h3>Jouw verhaal</h3>
+      <p>Ruimte om je expertise en aanpak te tonen &mdash; zodat mensen jou kennen v&oacute;&oacute;rdat ze bellen.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">📲</div>
+      <h3>Directe contactroute</h3>
+      <p>Contactknop, website-link, socialmedia-links &mdash; alles op &eacute;&eacute;n plek voor de inwoner.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">📉</div>
+      <h3>Minder afhankelijkheid</h3>
+      <p>Minder afhankelijk van losse social posts en algoritmes. Een vaste plek die blijft staan.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">🏘️</div>
+      <h3>Lokale herkenning</h3>
+      <p>Onderdeel worden van het lokale aanbod in Zeist &mdash; zichtbaar, herkenbaar en vertrouwd.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCAN CTA -->
+<section class="scan-section" id="scan">
+  <!-- INTRO STATE -->
+  <div id="scan-intro">
+    <span class="pill-white">Gratis zichtbaarheidsscan</span>
+    <h2>Waar laat jouw bedrijf lokale aanvragen liggen?</h2>
+    <p>Doe de korte scan en ontdek welke route past bij jouw bedrijf. Na de scan plan je direct een afspraak.</p>
+    <div class="scan-steps">
+      <div class="scan-step"><div class="step-num">1</div><span>Wat voor dienstverlener ben je?</span></div>
+      <div class="scan-step"><div class="step-num">2</div><span>Wat wil je bereiken?</span></div>
+      <div class="scan-step"><div class="step-num">3</div><span>Waar komen klanten vandaan?</span></div>
+      <div class="scan-step"><div class="step-num">4</div><span>Waar stokt jouw zichtbaarheid?</span></div>
+    </div>
+    <button class="btn-orange-lg" onclick="startScan()">Start de gratis zichtbaarheidsscan &rarr;</button>
+    <div class="scan-note">4 vragen &middot; binnen 1 minuut &middot; vrijblijvend</div>
+  </div>
+
+  <!-- QUIZ STATE -->
+  <div id="scan-quiz" style="display:none; max-width:620px; margin:0 auto;">
+    <div style="margin-bottom:32px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+        <span style="font-size:0.82rem; color:rgba(255,255,255,0.6); font-weight:500;" id="step-label">Vraag 1 van 4</span>
+        <span style="font-size:0.82rem; color:rgba(255,255,255,0.6);" id="step-pct">25%</span>
+      </div>
+      <div style="height:6px; background:rgba(255,255,255,0.2); border-radius:10px; overflow:hidden;">
+        <div id="progress-bar" style="height:100%; background:var(--orange); border-radius:10px; transition:width 0.4s ease; width:25%;"></div>
+      </div>
+    </div>
+
+    <div id="question-block">
+      <h3 id="q-title" style="font-weight:800; font-size:1.5rem; color:white; margin-bottom:24px; letter-spacing:-0.3px;"></h3>
+      <div id="q-options" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- RESULT STATE -->
+  <div id="scan-result" style="display:none; max-width:580px; margin:0 auto; text-align:center;">
+    <div style="font-size:2.5rem; margin-bottom:16px;">✅</div>
+    <h2 style="font-size:2rem; margin-bottom:16px;">Scan compleet!</h2>
+    <div id="result-summary" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); border-radius:14px; padding:28px; margin-bottom:32px; text-align:left;"></div>
+    <p style="margin-bottom:28px; color:rgba(255,255,255,0.8);">Plan nu direct een gratis afspraak van 15 minuten. We kijken concreet naar jouw bedrijf en jouw kansen in de ZeistApp.</p>
+    <a id="calendly-btn" href="https://calendly.com/zeistapp/new-meeting" target="_blank" rel="noopener" class="btn-orange-lg">Plan mijn lokale zichtbaarheidsscan &rarr;</a>
+    <div class="scan-note">15 minuten &middot; vrijblijvend &middot; concreet advies</div>
+    <button onclick="resetScan()" style="margin-top:20px; background:none; border:none; color:rgba(255,255,255,0.45); font-size:0.82rem; cursor:pointer; font-family:'Poppins',sans-serif;">Opnieuw beginnen</button>
+  </div>
+</section>
+
+<style>
+.scan-option {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  padding: 16px 22px;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  width: 100%;
+}
+
+.scan-option:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.6);
+  transform: translateX(4px);
+}
+
+.scan-option.selected {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+</style>
+
+<script>
+const questions = [
+  {
+    title: "Wat voor dienstverlener ben je?",
+    options: [
+      "Zorg & welzijn (fysiotherapeut, coach, therapeut…)",
+      "Wonen & techniek (schilder, klusbedrijf, hovenier, installateur…)",
+      "Financieel & juridisch (makelaar, adviseur, accountant, jurist…)",
+      "Sport, beauty & lifestyle (personal trainer, wellness, fotograaf…)",
+      "Zakelijke dienstverlening (marketing, communicatie, advies…)",
+      "Anders"
+    ]
+  },
+  {
+    title: "Wat wil je het liefst bereiken?",
+    options: [
+      "Meer nieuwe klanten uit Zeist",
+      "Beter vindbaar zijn in de buurt",
+      "Meer vertrouwen opbouwen bij inwoners",
+      "Minder afhankelijk zijn van mond-tot-mond"
+    ]
+  },
+  {
+    title: "Waar komen je klanten nu vooral vandaan?",
+    options: [
+      "Mond-tot-mond / via kennissen",
+      "Google of mijn eigen website",
+      "Social media (Instagram, Facebook, LinkedIn)",
+      "Combinatie van alles, maar wisselend",
+      "Ik weet het eigenlijk niet goed"
+    ]
+  },
+  {
+    title: "Waar stokt jouw lokale zichtbaarheid?",
+    options: [
+      "Ik ben moeilijk te vinden als mensen lokaal zoeken",
+      "Ik kom wel in beeld, maar mensen kiezen toch voor een ander",
+      "Ik heb geen vaste plek waar inwoners mij kunnen terugvinden",
+      "Mijn aanbod is onduidelijk voor nieuwe mensen",
+      "Ik weet niet waar het stokt"
+    ]
+  }
+];
+
+let current = 0;
+let answers = [];
+
+function startScan() {
+  document.getElementById('scan-intro').style.display = 'none';
+  document.getElementById('scan-result').style.display = 'none';
+  document.getElementById('scan-quiz').style.display = 'block';
+  current = 0;
+  answers = [];
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('step-label').textContent = 'Vraag ' + (current + 1) + ' van ' + questions.length;
+  const pct = Math.round(((current + 1) / questions.length) * 100);
+  document.getElementById('step-pct').textContent = pct + '%';
+  document.getElementById('progress-bar').style.width = pct + '%';
+
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  q.options.forEach((opt) => {
+    const btn = document.createElement('button');
+    btn.className = 'scan-option';
+    btn.textContent = opt;
+    btn.onclick = () => selectOption(opt, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function selectOption(answer, btn) {
+  document.querySelectorAll('.scan-option').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[current] = answer;
+
+  setTimeout(() => {
+    if (current < questions.length - 1) {
+      current++;
+      showQuestion();
+    } else {
+      showResult();
+    }
+  }, 320);
+}
+
+function showResult() {
+  document.getElementById('scan-quiz').style.display = 'none';
+  document.getElementById('scan-result').style.display = 'block';
+
+  const labels = ["Type dienstverlener", "Doel", "Huidige klantenbron", "Knelpunt"];
+  let html = '';
+  answers.forEach((a, i) => {
+    const last = i === answers.length - 1;
+    html += '<div style="margin-bottom:' + (last ? '0' : '16px') + '; padding-bottom:' + (last ? '0' : '16px') + '; border-bottom:' + (last ? 'none' : '1px solid rgba(255,255,255,0.15)') + ';">' +
+      '<div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.5); margin-bottom:4px;">' + labels[i] + '</div>' +
+      '<div style="font-size:0.92rem; font-weight:600; color:white;">' + a + '</div>' +
+    '</div>';
+  });
+  document.getElementById('result-summary').innerHTML = html;
+}
+
+function resetScan() {
+  current = 0;
+  answers = [];
+  document.getElementById('scan-result').style.display = 'none';
+  document.getElementById('scan-intro').style.display = 'block';
+}
+</script>
+
+<!-- VOOR WIE -->
+<section class="who">
+  <span class="section-label">Voorbeelden</span>
+  <h2>Ben jij een lokale dienstverlener in Zeist?</h2>
+  <p style="font-size:1rem; color:var(--gray); margin-bottom:28px; font-weight:400;">Dan is de scan voor jou &mdash; ongeacht je branche.</p>
+  <div class="tags">
+    <span class="tag">Makelaars</span>
+    <span class="tag">Hypotheekadviseurs</span>
+    <span class="tag">Coaches</span>
+    <span class="tag">Fysiotherapeuten</span>
+    <span class="tag">Therapeuten</span>
+    <span class="tag">Schilders</span>
+    <span class="tag">Installateurs</span>
+    <span class="tag">Hoveniers</span>
+    <span class="tag">Klusbedrijven</span>
+    <span class="tag">Accountants</span>
+    <span class="tag">Juristen</span>
+    <span class="tag">Marketingadviseurs</span>
+    <span class="tag">Fotografen</span>
+    <span class="tag">Personal trainers</span>
+    <span class="tag">Beauty &amp; wellness</span>
+    <span class="tag">Zorg- en welzijnsaanbieders</span>
+  </div>
+  <p style="margin-top:20px; font-size:0.95rem; font-weight:700; color:var(--orange-dark);">Staat jouw dienst er niet tussen? De scan is voor iedere lokale dienstverlener die inwoners van Zeist wil bereiken.</p>
+</section>
+
+<!-- TABEL -->
+<section class="examples">
+  <div class="examples-inner">
+    <span class="section-label">Voorbeelden</span>
+    <h2>Voorbeelden van lokale kansen</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Type dienstverlener</th>
+          <th>Mogelijke kans in de ZeistApp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Fysiotherapeut</td><td>Zichtbaar worden bij inwoners die lokaal herstel, beweging of begeleiding zoeken</td></tr>
+        <tr><td>Coach of therapeut</td><td>Vertrouwen opbouwen met een helder verhaal en laagdrempelige contactmogelijkheid</td></tr>
+        <tr><td>Schilder of klusbedrijf</td><td>Lokaal gevonden worden door inwoners die hulp in en om het huis zoeken</td></tr>
+        <tr><td>Makelaar of adviseur</td><td>Expertise tonen rondom wonen, kopen, verkopen of financi&euml;le keuzes</td></tr>
+        <tr><td>Personal trainer</td><td>Proefles, intake of trainingsaanbod zichtbaar maken</td></tr>
+        <tr><td>Beauty &amp; wellness</td><td>Behandelingen, acties of kennismakingsaanbod lokaal onder de aandacht brengen</td></tr>
+        <tr><td>Zakelijke dienstverlener</td><td>Expertise en lokale betrokkenheid zichtbaar maken bij ondernemers en inwoners</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <span class="section-label">Veelgestelde vragen</span>
+  <h2>Veelgestelde vragen</h2>
+  <div class="faq-item">
+    <div class="faq-q">Is de scan gratis?</div>
+    <div class="faq-a">Ja. De zichtbaarheidsscan is gratis en vrijblijvend.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Hoelang duurt de afspraak?</div>
+    <div class="faq-a">De afspraak duurt ongeveer 15 minuten. Geen lange presentatie, geen brochure &mdash; gewoon praktisch kijken waar jouw lokale kansen liggen.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Moet ik iets voorbereiden?</div>
+    <div class="faq-a">Nee. We kijken samen naar jouw bedrijf en je lokale zichtbaarheid.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is dit alleen voor grote bedrijven?</div>
+    <div class="faq-a">Nee. Juist lokale zelfstandigen, kleine bedrijven en specialisten kunnen veel voordeel hebben van betere lokale zichtbaarheid.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Moet ik daarna direct beslissen?</div>
+    <div class="faq-a">Nee. De scan is bedoeld om te bekijken of de ZeistApp logisch is voor jouw bedrijf. Geen verplichtingen.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Gaat dit alleen over adverteren?</div>
+    <div class="faq-a">Nee. Het gaat om lokale zichtbaarheid, vindbaarheid, vertrouwen en contactmomenten met inwoners van Zeist.</div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <h2>Laat lokale aanvragen niet onnodig weglekken</h2>
+  <p>Als inwoners jouw dienst niet zien, kunnen ze je ook niet kiezen. Ontdek waar jouw bedrijf lokale zichtbaarheid laat liggen.</p>
+  <a href="#scan" class="btn-dark-lg" onclick="event.preventDefault(); document.getElementById('scan').scrollIntoView({behavior:'smooth'}); setTimeout(startScan, 600);">Plan mijn lokale zichtbaarheidsscan &rarr;</a>
+  <div class="final-note">15 minuten &middot; vrijblijvend &middot; geen brochure, maar concreet advies</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <a href="https://www.zeistapp.nl">ZeistApp</a> &mdash; Zeist binnen handbereik</p>
+</footer>
+
+</body>
+</html>
