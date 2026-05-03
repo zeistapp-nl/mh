@@ -40,16 +40,8 @@
     box-shadow: 0 2px 16px rgba(0,0,0,0.06);
   }
 
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .logo-mark {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: var(--orange-dark);
-    color: white; font-weight: 800; font-size: 1.1rem;
-    display: flex; align-items: center; justify-content: center;
-    letter-spacing: -0.5px;
-  }
-  .logo-text { font-weight: 800; font-size: 1.05rem; color: var(--black); letter-spacing: -0.3px; }
-  .logo-text span { color: var(--orange-dark); }
+  .logo { display: inline-flex; align-items: center; text-decoration: none; }
+  .logo img { height: 42px; width: auto; display: block; }
 
   /* HERO */
   .hero {
@@ -134,9 +126,10 @@
     align-items: flex-end;
   }
 
-  .hero-img svg {
+  .hero-img img {
     width: 100%;
-    max-width: 360px;
+    max-width: 460px;
+    height: auto;
     display: block;
     animation: floatUp 0.8s 0.2s ease both;
     filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
@@ -580,7 +573,7 @@
 
     .hero-text { padding-bottom: 0; }
     .hero-img { margin-top: 32px; }
-    .hero-img svg { max-width: 240px; }
+    .hero-img img { max-width: 280px; }
     .hero h1 { font-size: 2rem; }
 
     .problem-grid,
@@ -607,8 +600,7 @@
 <!-- HEADER -->
 <header>
   <a href="https://www.zeistapp.nl" class="logo">
-    <span class="logo-mark">Z</span>
-    <span class="logo-text">Zeist<span>App</span></span>
+    <img src="images/zeistapp-logo.png" alt="ZeistApp" />
   </a>
 </header>
 
@@ -622,71 +614,8 @@
       <a href="#scan" class="btn-cta" onclick="event.preventDefault(); document.getElementById('scan').scrollIntoView({behavior:'smooth'}); setTimeout(startScan, 600);">Start de gratis zichtbaarheidsscan &rarr;</a>
       <span class="sub-note">4 korte vragen &middot; binnen 1 minuut &middot; vrijblijvend</span>
     </div>
-    <div class="hero-img" aria-hidden="true">
-      <svg viewBox="0 0 280 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZeistApp op smartphone">
-        <defs>
-          <linearGradient id="phoneGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2A2A2A"/>
-            <stop offset="1" stop-color="#0E0E0E"/>
-          </linearGradient>
-          <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FFF3DC"/>
-            <stop offset="1" stop-color="#FFFFFF"/>
-          </linearGradient>
-        </defs>
-        <rect x="10" y="10" width="260" height="500" rx="38" fill="url(#phoneGrad)"/>
-        <rect x="22" y="22" width="236" height="476" rx="28" fill="url(#screenGrad)"/>
-        <rect x="110" y="30" width="60" height="14" rx="7" fill="#0E0E0E"/>
-
-        <!-- App header -->
-        <rect x="36" y="62" width="60" height="10" rx="3" fill="#1A1A1A"/>
-        <rect x="36" y="78" width="100" height="6" rx="2" fill="#999"/>
-        <circle cx="232" cy="72" r="14" fill="#F5A623"/>
-        <text x="232" y="77" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-weight="800" font-size="13">Z</text>
-
-        <!-- Search -->
-        <rect x="36" y="102" width="208" height="34" rx="10" fill="#F7F6F3"/>
-        <circle cx="52" cy="119" r="5" fill="none" stroke="#999" stroke-width="2"/>
-        <line x1="56" y1="123" x2="60" y2="127" stroke="#999" stroke-width="2"/>
-        <rect x="66" y="115" width="80" height="6" rx="2" fill="#bbb"/>
-
-        <!-- Card 1 -->
-        <rect x="36" y="150" width="208" height="92" rx="12" fill="#fff" stroke="#EFEFEF"/>
-        <rect x="48" y="162" width="40" height="40" rx="8" fill="#FFF3DC"/>
-        <rect x="56" y="174" width="24" height="16" rx="3" fill="#F5A623"/>
-        <rect x="98" y="166" width="100" height="8" rx="2" fill="#1A1A1A"/>
-        <rect x="98" y="180" width="130" height="5" rx="2" fill="#bbb"/>
-        <rect x="98" y="190" width="80" height="5" rx="2" fill="#bbb"/>
-        <rect x="48" y="214" width="60" height="18" rx="9" fill="#D4471A"/>
-        <text x="78" y="226" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-weight="700" font-size="9">Bekijk</text>
-
-        <!-- Card 2 -->
-        <rect x="36" y="254" width="208" height="92" rx="12" fill="#fff" stroke="#EFEFEF"/>
-        <rect x="48" y="266" width="40" height="40" rx="8" fill="#FFF3DC"/>
-        <circle cx="68" cy="286" r="10" fill="#F5A623"/>
-        <rect x="98" y="270" width="120" height="8" rx="2" fill="#1A1A1A"/>
-        <rect x="98" y="284" width="130" height="5" rx="2" fill="#bbb"/>
-        <rect x="98" y="294" width="100" height="5" rx="2" fill="#bbb"/>
-        <rect x="48" y="318" width="60" height="18" rx="9" fill="#D4471A"/>
-        <text x="78" y="330" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-weight="700" font-size="9">Bekijk</text>
-
-        <!-- Card 3 -->
-        <rect x="36" y="358" width="208" height="92" rx="12" fill="#fff" stroke="#EFEFEF"/>
-        <rect x="48" y="370" width="40" height="40" rx="8" fill="#FFF3DC"/>
-        <rect x="58" y="380" width="20" height="20" rx="4" fill="#F5A623"/>
-        <rect x="98" y="374" width="90" height="8" rx="2" fill="#1A1A1A"/>
-        <rect x="98" y="388" width="130" height="5" rx="2" fill="#bbb"/>
-        <rect x="98" y="398" width="110" height="5" rx="2" fill="#bbb"/>
-        <rect x="48" y="422" width="60" height="18" rx="9" fill="#D4471A"/>
-        <text x="78" y="434" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-weight="700" font-size="9">Bekijk</text>
-
-        <!-- Bottom nav -->
-        <rect x="22" y="464" width="236" height="34" fill="#fff"/>
-        <circle cx="70" cy="481" r="4" fill="#F5A623"/>
-        <circle cx="120" cy="481" r="4" fill="#ccc"/>
-        <circle cx="170" cy="481" r="4" fill="#ccc"/>
-        <circle cx="220" cy="481" r="4" fill="#ccc"/>
-      </svg>
+    <div class="hero-img">
+      <img src="images/zeistapp-hand.png" alt="Hand met smartphone die de ZeistApp toont" />
     </div>
   </div>
 </section>
