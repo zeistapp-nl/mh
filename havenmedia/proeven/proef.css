@@ -1,0 +1,159 @@
+/* Haven Media: typografische proefontwerpen.
+   Alles in dit bestand is voor de vier varianten gelijk: indeling, kleuren, beelden.
+   Alleen de lettertypen en hun afstelling staan per variant in de pagina zelf. */
+
+:root {
+  --inkt: #0B2545;        /* marineblauw uit het logo */
+  --inkt-zacht: #44536B;  /* lopende tekst op papier, contrast 6,9:1 */
+  --papier: #F5F1E8;      /* warme ondergrond in plaats van koel grijs */
+  --papier-diep: #EBE5D7;
+  --licht: #E9C96B;       /* geel van de lichtbundel in het logo */
+  --wit: #FFFFFF;
+  --lijn: rgba(11, 37, 69, .2);
+  --lijn-licht: rgba(245, 241, 232, .28);
+  --maat: 1240px;
+  --rand: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--inkt);
+  font-family: var(--f-tekst);
+  font-size: var(--tekst);
+  line-height: var(--tekst-lh);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, dl, dd, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.maat { max-width: var(--maat); margin: 0 auto; padding: 0 var(--rand); }
+
+h1, h2, h3 { font-family: var(--f-kop); color: var(--inkt); text-wrap: balance; }
+h1 { font-size: var(--h1); font-weight: var(--h1-gewicht); letter-spacing: var(--h1-spatie); line-height: var(--h1-lh); }
+h2 { font-size: var(--h2); font-weight: var(--h2-gewicht); letter-spacing: var(--h2-spatie); line-height: var(--h2-lh); }
+h3 { font-size: var(--h3); font-weight: var(--h3-gewicht); letter-spacing: var(--h3-spatie); line-height: 1.2; }
+
+/* knop: rechthoekig, effen, met een dunne lijn zodat hij ook op papier als knop leest */
+.knop {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 0 28px;
+  background: var(--licht); color: var(--inkt);
+  border: 1.5px solid var(--inkt); border-radius: 2px;
+  font-family: var(--f-knop); font-size: var(--knop); font-weight: var(--knop-gewicht); letter-spacing: var(--knop-spatie);
+  text-decoration: none; white-space: nowrap;
+}
+.knop:hover { background: var(--inkt); color: var(--licht); }
+.knop.klein { min-height: 44px; padding: 0 20px; }
+.tekstlink {
+  font-family: var(--f-knop); font-size: var(--knop); font-weight: var(--knop-gewicht);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+}
+:focus-visible { outline: 3px solid var(--inkt); outline-offset: 3px; }
+
+/* kop */
+.kop { border-bottom: 1px solid var(--lijn); }
+.kop .maat { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.merk img { height: 38px; width: auto; }
+.kop nav { display: flex; align-items: center; gap: 34px; font-family: var(--f-knop); font-size: var(--nav); font-weight: var(--nav-gewicht); }
+.kop nav a:not(.knop) { text-decoration: none; }
+.kop nav a:not(.knop):hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* opening */
+.opening { position: relative; overflow: hidden; }
+.opening .maat {
+  position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px;
+  grid-template-areas: "tekst tekst tekst tekst tekst tekst . beeld beeld beeld beeld beeld" "feiten feiten feiten feiten feiten feiten . beeld beeld beeld beeld beeld";
+  grid-template-rows: auto 1fr; padding-top: 72px; padding-bottom: 88px;
+}
+.opening-tekst { grid-area: tekst; position: relative; z-index: 2; }
+.aanhef { font-family: var(--f-knop); font-size: var(--klein); font-weight: var(--knop-gewicht); margin-bottom: 24px; }
+h1 .vraag { display: block; font-weight: var(--h1-gewicht-licht); }
+h1 .antwoord { display: block; }
+.lead { font-size: var(--lead); line-height: var(--lead-lh); color: var(--inkt-zacht); max-width: 30em; margin-top: 28px; }
+.acties { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 30px; margin-top: 36px; }
+.feiten { grid-area: feiten; align-self: end; position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 28px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--lijn); }
+.feiten dd { font-family: var(--f-kop); font-size: var(--feit); font-weight: var(--h3-gewicht); letter-spacing: var(--h3-spatie); line-height: 1.2; font-variant-numeric: lining-nums; white-space: nowrap; }
+.feiten dt { font-family: var(--f-knop); font-size: var(--klein); line-height: 1.35; color: var(--inkt-zacht); margin-top: 5px; }
+.feiten > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+
+.opening-beeld { grid-area: beeld; position: relative; z-index: 1; align-self: start; }
+/* het licht uit het logo als effen vlak: schuin aangesneden, loopt rechts en onder uit beeld */
+.straal { position: absolute; z-index: 0; top: -73px; bottom: -400px; left: 34%; right: calc(-50vw - var(--rand)); background: var(--licht); clip-path: polygon(190px 0, 100% 0, 100% 100%, 0 100%); }
+.films { position: relative; z-index: 1; padding-bottom: 104px; }
+.film { position: relative; background: var(--inkt); }
+.film img { width: 100%; height: 100%; object-fit: cover; }
+.film-feed { width: 86%; margin-left: auto; aspect-ratio: 4 / 5; }
+.film-liggend { position: absolute; z-index: 2; left: -15%; bottom: 0; width: 60%; aspect-ratio: 16 / 9; box-shadow: 0 0 0 6px var(--papier); }
+.speel { position: absolute; right: 16px; top: 16px; width: 56px; height: 56px; background: var(--licht); border: 1.5px solid var(--inkt); display: grid; place-items: center; }
+.speel::before { content: ""; border-left: 15px solid var(--inkt); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+.opening-beeld figcaption { position: relative; z-index: 1; width: 50%; margin-left: 50%; margin-top: -88px; min-height: 88px; font-size: var(--klein); line-height: 1.4; color: var(--inkt); }
+
+/* toepassingen */
+.toepassingen { background: var(--wit); border-top: 1px solid var(--lijn); }
+.toepassingen .maat { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding-top: 96px; padding-bottom: 104px; }
+.toepassingen .inleiding { grid-column: 1 / span 4; }
+.toepassingen .inleiding p { color: var(--inkt-zacht); margin-top: 22px; max-width: 24em; }
+.rijen { grid-column: 6 / span 7; border-top: 1.5px solid var(--inkt); }
+.rijen li { display: grid; grid-template-columns: 236px 1fr; column-gap: 28px; padding: 26px 0 28px; border-bottom: 1px solid var(--lijn); }
+.rijen p { color: var(--inkt-zacht); max-width: 31em; }
+.rijen .past { display: block; margin-top: 10px; font-family: var(--f-knop); font-size: var(--klein); color: var(--inkt); }
+.rijen .past b { font-weight: var(--knop-gewicht); }
+
+/* tarieven */
+.tarieven { background: var(--inkt); color: var(--papier); }
+.tarieven .maat { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding-top: 96px; padding-bottom: 104px; }
+.tarieven h2, .tarieven h3 { color: var(--papier); }
+.tarieven .inleiding { grid-column: 1 / span 4; }
+.tarieven .inleiding p { margin-top: 22px; color: rgba(245, 241, 232, .82); max-width: 22em; }
+.tarieven .inleiding .knop { margin-top: 34px; border-color: var(--licht); }
+.tarieven .inleiding .knop:hover { background: var(--papier); color: var(--inkt); border-color: var(--papier); }
+.kaart { grid-column: 6 / span 7; border-top: 1.5px solid var(--papier); }
+.kaart li { display: grid; grid-template-columns: 236px 1fr auto; column-gap: 28px; align-items: baseline; padding: 24px 0 26px; border-bottom: 1px solid var(--lijn-licht); }
+.kaart p { color: rgba(245, 241, 232, .82); max-width: 24em; }
+.kaart .prijs { font-family: var(--f-kop); font-size: var(--prijs); font-weight: var(--h1-gewicht); letter-spacing: var(--h1-spatie); line-height: 1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.kaart .keuze { display: block; margin-top: 8px; font-family: var(--f-knop); font-size: var(--klein); font-weight: var(--knop-gewicht); color: var(--licht); }
+.kaart li.aanbevolen { position: relative; }
+.kaart li.aanbevolen::before { content: ""; position: absolute; left: -24px; top: 26px; bottom: 28px; width: 5px; background: var(--licht); }
+.voetnoot { grid-column: 6 / span 7; margin-top: 22px; font-size: var(--klein); line-height: 1.5; color: rgba(245, 241, 232, .82); max-width: 44em; }
+
+/* label van de proef, hoort niet bij het ontwerp */
+.proeflabel { background: var(--inkt); color: var(--papier); font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 9px 0; }
+.proeflabel .maat { display: flex; justify-content: space-between; gap: 16px; }
+
+@media (max-width: 900px) {
+  :root { --rand: 20px; }
+  .kop .maat { height: 64px; }
+  .merk img { height: 28px; }
+  .kop nav a:not(.knop) { display: none; }
+  .opening .maat { display: block; padding-top: 30px; padding-bottom: 52px; }
+  .aanhef { margin-bottom: 14px; }
+  .lead { margin-top: 18px; }
+  .acties { margin-top: 24px; gap: 14px 24px; }
+  .acties .knop { flex: 1 1 100%; }
+  .opening-beeld { margin-top: 34px; }
+  .straal { top: 96px; bottom: -200px; left: 30%; right: -20px; clip-path: polygon(90px 0, 100% 0, 100% 100%, 0 100%); }
+  .films { padding-bottom: 70px; }
+  .film-feed { width: 80%; }
+  .film-liggend { left: 0; width: 58%; box-shadow: 0 0 0 5px var(--papier); }
+  .speel { width: 48px; height: 48px; right: 12px; top: 12px; }
+  .opening-beeld figcaption { width: auto; margin: 14px 0 0; min-height: 0; }
+  .feiten { grid-template-columns: 1fr; row-gap: 12px; margin-top: 34px; padding-top: 18px; }
+  .feiten > div { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 12px; }
+  .feiten dd { flex: 0 0 152px; }
+  .feiten dt { margin-top: 0; }
+  .toepassingen .maat, .tarieven .maat { display: block; padding-top: 60px; padding-bottom: 64px; }
+  .rijen, .kaart { margin-top: 34px; }
+  .rijen li { display: block; padding: 22px 0 24px; }
+  .rijen li p { margin-top: 8px; }
+  .kaart li { grid-template-columns: 1fr auto; row-gap: 8px; padding: 22px 0 24px; }
+  .kaart li p { grid-column: 1 / -1; grid-row: 2; }
+  .kaart li.aanbevolen::before { left: -12px; top: 24px; bottom: 26px; width: 4px; }
+  .voetnoot { margin-top: 20px; }
+}
