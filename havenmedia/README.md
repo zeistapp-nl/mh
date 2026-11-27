@@ -24,10 +24,52 @@ De serverkant blijft ongewijzigd. `bestel.php`, `korting.php`, `bedankt.php`, `d
    - `media/bakfietsadviseur-960.jpg`
    - `media/og-marketingvideo.jpg`
    - `meet.php`
-3. **Plaats de nieuwe `index.html`**.
-4. **Laat staan**: `fonts/bricolage.woff2` en `fonts/instrument-sans.woff2` (in gebruik door `bedankt.php`) en alle bestaande bestanden in `media/`.
+   - `hm-rem.php`
+3. **Plaats de nieuwe `index.html`** en doe een testbestelling.
+4. **Zet de beveiliging aan**, zie hieronder.
+5. **Laat staan**: `fonts/bricolage.woff2` en `fonts/instrument-sans.woff2` (in gebruik door `bedankt.php`) en alle bestaande bestanden in `media/`.
 
 Terugdraaien: zet `index-oud.html` terug als `index.html`.
+
+## Beveiliging
+
+### Zit in de pagina, vraagt niets
+
+| Maatregel | Wat het tegenhoudt |
+|---|---|
+| Inhoudsbeleid (CSP) in `index.html` | De pagina laadt alleen van de eigen site, plus plaatjes en video's van YouTube. Vreemde scripts, plaatjes, kaders en verzendingen worden geweigerd |
+| Tekst van de server blijft tekst | Een serverantwoord met opmaak of script wordt letterlijk getoond, niet uitgevoerd |
+| Veilig doorsturen | Na het bestellen alleen naar een `https`-adres of de eigen site |
+| Programmabestanden als upload | Worden in de pagina geweigerd. Dit is een eerste zeef, geen vervanging van controle op de server |
+| `meet.php` | Alleen meldingen van de eigen site, vaste lijst gebeurtenissen, geen tekens die een rekenblad als formule leest, map afgesloten |
+
+### Zet je zelf aan, een onderdeel tegelijk
+
+1. **Serverregels.** Plak de inhoud van `site/beveiliging-htaccess.txt` bovenaan het bestaande `.htaccess` in de hoofdmap. Niet overschrijven. Geeft de site daarna een foutpagina, haal het blok weer weg. Het blok verbiedt tonen in een kader op een andere site, verbergt de PHP-versie en sluit verborgen bestanden, reservekopieën, gegevensbestanden en `index-oud.html` af.
+2. **Rem op kortingscodes.** Zet in `korting.php`, direct na `<?php`:
+   ```php
+   require_once __DIR__ . '/hm-rem.php';
+   hm_rem('korting', 15, 600);
+   ```
+   Hooguit 15 pogingen per 10 minuten per verbinding. Bij een storing in de rem wordt de bezoeker altijd doorgelaten.
+3. **HSTS.** Pas nadat het certificaat is hersteld: haal in het blok het hekje weg voor `Strict-Transport-Security`.
+
+Dit is getest op een lokale Apache 2.4 met PHP 8.3, niet op de echte server.
+
+### Niet afgedekt: de code op de server
+
+`bestel.php`, `download.php` en `bedankt.php` zijn niet beoordeeld, want ze staan alleen op de server. Daar zit het grootste risico. Dit hoort waar te zijn:
+
+- **Uploads** staan buiten de webmap, of in een map waar PHP niet wordt uitgevoerd en die van buitenaf niet te openen is. De server geeft elk bestand zelf een naam en controleert het type op de inhoud, niet op de extensie.
+- **Het bedrag** wordt op de server berekend uit pakket, formaten en kortingscode. De pagina stuurt geen bedrag mee; dat is in de test bevestigd.
+- **De betaling** wordt vastgesteld via Mollie zelf (webhook of opvragen), niet via het adres waarop de klant terugkomt.
+- **Downloadlinks** hebben een lange willekeurige code en verlopen.
+- **Naam en e-mailadres** worden ontdaan van regeleinden voordat ze in een e-mail komen.
+- **De sleutel van Mollie** en wachtwoorden staan niet in de webmap en nooit in een openbare repository.
+- **Foutmeldingen** tonen geen paden of code.
+- **Bestellen** heeft een rem op het aantal pogingen per verbinding.
+
+Deze repository is openbaar. Zet de servercode er dus niet in zonder eerst de sleutels te verwijderen of de repository besloten te maken.
 
 ## Wat de pagina van de server verwacht
 

@@ -1,0 +1,86 @@
+<?php
+/* Rem op herhaalde pogingen. Bedoeld tegen het raden van kortingscodes.
+
+   Plaatsen: zet dit bestand naast korting.php en voeg bovenaan korting.php, direct na de
+   regel met <?php, deze twee regels toe:
+
+       require_once __DIR__ . '/hm-rem.php';
+       hm_rem('korting', 15, 600);
+
+   Dat betekent: hooguit 15 pogingen per 10 minuten vanaf dezelfde verbinding. Daarna krijgt
+   de bezoeker de melding "Te veel pogingen" en stopt korting.php. Bestellen blijft gewoon
+   mogelijk, want bestel.php controleert de code zelf.
+
+   Wat er wordt bijgehouden: geen IP-adres, alleen een onomkeerbare code ervan, met de
+   tijdstippen van de pogingen. Dat vervalt vanzelf na afloop van de periode.
+
+   Bij een storing in dit bestand wordt de bezoeker altijd doorgelaten: de rem mag nooit
+   een klant tegenhouden doordat hij zelf stuk is. */
+
+declare(strict_types=1);
+
+function hm_rem(string $naam, int $max, int $seconden, ?string $melding = null): void
+{
+    $teVeel = false;
+    try {
+        $map = __DIR__ . '/hm-meting/rem';
+        if (!is_dir($map)) {
+            if (!@mkdir($map, 0755, true) && !is_dir($map)) {
+                return;
+            }
+            $boven = dirname($map);
+            if (!is_file($boven . '/.htaccess')) {
+                @file_put_contents($boven . '/.htaccess', "Require all denied\n");
+            }
+            if (!is_file($boven . '/index.html')) {
+                @file_put_contents($boven . '/index.html', '');
+            }
+        }
+        /* eigen geheim per site, zodat de codes niet terug te rekenen zijn naar een adres */
+        $zoutBestand = $map . '/.zout';
+        $zout = is_file($zoutBestand) ? (string) @file_get_contents($zoutBestand) : '';
+        if (strlen($zout) < 32) {
+            $zout = bin2hex(random_bytes(32));
+            @file_put_contents($zoutBestand, $zout, LOCK_EX);
+        }
+        $sleutel = hash('sha256', $zout . '|' . preg_replace('/[^a-z0-9]/', '', strtolower($naam)) . '|' . ($_SERVER['REMOTE_ADDR'] ?? ''));
+        $nu = time();
+        $f = @fopen($map . '/' . $sleutel, 'c+');
+        if (!$f) {
+            return;
+        }
+        if (flock($f, LOCK_EX)) {
+            $tijden = array_values(array_filter(
+                array_map('intval', explode("\n", (string) stream_get_contents($f))),
+                static fn(int $t): bool => $t > $nu - $seconden
+            ));
+            $teVeel = count($tijden) >= $max;
+            if (!$teVeel) {
+                $tijden[] = $nu;
+            }
+            ftruncate($f, 0);
+            rewind($f);
+            fwrite($f, implode("\n", $tijden));
+            flock($f, LOCK_UN);
+        }
+        fclose($f);
+        /* af en toe opruimen wat ouder is dan een dag */
+        if (random_int(1, 50) === 1) {
+            foreach (glob($map . '/*') ?: [] as $oud) {
+                if (is_file($oud) && filemtime($oud) < $nu - 86400) {
+                    @unlink($oud);
+                }
+            }
+        }
+    } catch (\Throwable $e) {
+        return;
+    }
+    if ($teVeel) {
+        http_response_code(429);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        header('Retry-After: ' . $seconden);
+        echo json_encode(['ok' => false, 'fout' => $melding ?? 'Te veel pogingen. Probeer het over tien minuten opnieuw.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}

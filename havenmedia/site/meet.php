@@ -28,6 +28,8 @@ const HM_MEET_MAX_BYTES = 5 * 1024 * 1024;   // per maandbestand, als rem op mis
 function hm_meet_schoon($waarde): string
 {
     $tekst = preg_replace('/[^\p{L}\p{N} ._\-]/u', '', (string) $waarde) ?? '';
+    /* een waarde begint altijd met een letter of cijfer, zodat een rekenblad hem nooit als formule leest */
+    $tekst = ltrim($tekst, " ._-");
     return mb_substr(trim($tekst), 0, 60);
 }
 
@@ -81,9 +83,10 @@ if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) 
         http_response_code(405);
         exit;
     }
-    /* alleen meldingen van de eigen site */
-    $herkomst = $_SERVER['HTTP_ORIGIN'] ?? '';
-    if ($herkomst !== '' && parse_url($herkomst, PHP_URL_HOST) !== preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? '')) {
+    /* alleen meldingen van de eigen site: de browser moet zeggen dat het verzoek van deze site komt */
+    $eigen = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? '');
+    $herkomst = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
+    if ($herkomst === '' || parse_url($herkomst, PHP_URL_HOST) !== $eigen) {
         http_response_code(204);
         exit;
     }

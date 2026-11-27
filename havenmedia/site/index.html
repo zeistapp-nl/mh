@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Inhoudsbeleid: deze pagina laadt alleen van de eigen site. Uitzonderingen: voorbeeldplaatjes (i.ytimg.com) en video's (youtube-nocookie.com) van YouTube. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://i.ytimg.com; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <title>Marketingvideo laten maken vanaf € 149 | Haven Media</title>
 <meta name="description" content="Iets te vertellen over je bedrijf? Wij maken van jouw foto's en video's een marketingvideo of bedrijfsvideo. Vanaf € 149 excl. btw, binnen 2 tot 3 werkdagen.">
 <meta property="og:type" content="website">
@@ -946,6 +948,7 @@ let hmVariant = "";
   <h3>Cookies en meten</h3>
   <p>Deze website gebruikt geen tracking-cookies. We tellen wel hoe vaak de pagina en de knoppen worden gebruikt. Dat gebeurt zonder cookies en zonder gegevens die naar jou te herleiden zijn: we slaan geen IP-adres op.</p>
   <p>Kies je in het bestelformulier voor het onthouden van je bedrijfsgegevens, dan bewaart je eigen browser die op jouw apparaat. Wij ontvangen ze pas als je een bestelling plaatst. Je kunt ze altijd wissen in het formulier.</p>
+  <p>Om misbruik te voorkomen houdt de server bij hoe vaak vanaf één verbinding een kortingscode wordt geprobeerd. Daarvoor bewaren we geen IP-adres, alleen een onomkeerbare code ervan, hooguit een dag.</p>
   <p>Een deel van de voorbeeldvideo's staat op YouTube. De voorbeeldplaatjes daarvan worden bij Google opgehaald. De video zelf laadt pas als je op afspelen klikt.</p>
 </dialog>
 
@@ -965,6 +968,12 @@ const HERKOMST_MEESTUREN = false;
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const euro = v => (Math.round(v * 100) / 100).toFixed(2).replace(".", ",").replace(",00", "");
+/* tekst die van de server komt wordt als gewone tekst getoond, nooit als opmaak of script */
+const schoon = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* doorsturen na het bestellen mag alleen naar een beveiligd adres of naar de eigen site */
+const veiligAdres = u => { try { const d = new URL(u, location.href); return d.protocol === "https:" || d.origin === location.origin ? d.href : null; } catch { return null; } };
+/* bestanden die nooit beeldmateriaal zijn; de server hoort dit ook zelf te controleren */
+const GEEN_BEELD = /\.(php\d?|phtml|phar|exe|msi|bat|cmd|com|scr|sh|js|mjs|html?|jar|py|pl|cgi|aspx?|jsp|htaccess)$/i;
 
 /* herkomst en meten */
 const utm = (() => { const q = new URLSearchParams(location.search), o = {}; ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(k => { const v = q.get(k); if (v) o[k] = v.slice(0, 60); }); return o; })();
@@ -1071,8 +1080,9 @@ function reken() {
   const n = formaten.filter(b => b.checked).length, extra = Math.max(0, n - 1), som = prijs + extra * EXTRA_FORMAAT;
   let netto = som, ktekst = "";
   if (korting) {
-    const kb = Math.max(0, Math.min(korting.type === "procent" ? Math.round(som * korting.waarde) / 100 : korting.waarde, som - 1));
-    netto = som - kb; ktekst = "<br>Kortingscode " + korting.code + ": " + korting.label + ", − € " + euro(kb) + " excl. btw";
+    const waarde = Number(korting.waarde) || 0;
+    const kb = Math.max(0, Math.min(korting.type === "procent" ? Math.round(som * waarde) / 100 : waarde, som - 1));
+    netto = som - kb; ktekst = "<br>Kortingscode " + schoon(korting.code) + ": " + schoon(korting.label) + ", − € " + euro(kb) + " excl. btw";
   }
   const incl = (netto * (1 + BTW)).toFixed(2).replace(".", ",");
   const html = "<strong>Totaal € " + euro(netto) + "</strong>excl. btw, € " + incl + " incl. btw" + (extra ? " (video € " + prijs + " + " + extra + (extra > 1 ? " extra formaten" : " extra formaat") + " € " + extra * EXTRA_FORMAAT + ")" : "") + ktekst;
@@ -1120,6 +1130,8 @@ function controleerStap1() {
   if (!formaten.some(b => b.checked)) { zeg(m, "fout", "Kies minimaal één beeldformaat."); formaten[0].focus(); return false; }
   const fout = markeer([$("#onderwerp"), $("#beschrijving")]);
   if (fout) { zeg(m, "fout", "Vertel wat je onder de aandacht wilt brengen en wat je bedrijf doet."); fout.focus(); return false; }
+  const vreemd = [...fileInput.files].find(f => GEEN_BEELD.test(f.name));
+  if (vreemd) { zeg(m, "fout", "Het bestand " + vreemd.name + " is geen foto, video of logo. Haal het weg en probeer het opnieuw."); return false; }
   const mb = [...fileInput.files].reduce((t, f) => t + f.size, 0) / 1048576;
   if (mb > MAX_UPLOAD_MB) { zeg(m, "fout", "Je bestanden zijn samen " + Math.round(mb) + " MB. Het maximum is " + MAX_UPLOAD_MB + " MB. Stuur minder of kleinere bestanden mee."); return false; }
   zeg(m, "", ""); return true;
@@ -1162,7 +1174,11 @@ form.addEventListener("submit", e => {
   x.onerror = () => { klaar(); zeg(m, "fout", "Versturen is niet gelukt. Controleer je verbinding en probeer het opnieuw."); };
   x.onload = () => {
     let r = null; try { r = JSON.parse(x.responseText); } catch { }
-    if (x.status === 200 && r && r.betaal) { meet("verstuurd", pakket); verstuur.textContent = "Door naar betalen"; window.location.href = r.betaal; return; }
+    if (x.status === 200 && r && r.betaal) {
+      const doel = veiligAdres(r.betaal);
+      if (!doel) { klaar(); zeg(m, "fout", "Er ging iets mis bij het doorsturen naar de betaling. Neem contact op via WhatsApp of info@havenmedia.nl."); return; }
+      meet("verstuurd", pakket); verstuur.textContent = "Door naar betalen"; window.location.href = doel; return;
+    }
     klaar();
     if (x.status === 200 && r && r.ok) { meet("aanvraag", pakket); form.reset(); korting = null; toonBestanden(); reken(); naarStap(1); try { const o = JSON.parse(localStorage.getItem(ONTHOUD) || "null"); if (o) { onthoudVelden.forEach(k => { if (o[k]) form.elements[k].value = o[k]; }); onthoud.checked = true; } } catch { } zeg($("#melding1"), "goed", r.melding || "Bedankt, je aanvraag is binnen."); return; }
     zeg(m, "fout", (r && r.fout) || "Versturen is niet gelukt. Probeer het later opnieuw.");

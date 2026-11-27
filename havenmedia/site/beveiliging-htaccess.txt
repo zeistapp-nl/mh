@@ -1,0 +1,31 @@
+# ===== Beveiliging Haven Media =====
+# Plak dit blok bovenaan het bestaande bestand .htaccess in de hoofdmap van de site.
+# Overschrijf het bestaande bestand niet: er kunnen al regels in staan die de site nodig heeft.
+# Geeft de site hierna een foutpagina, haal het blok dan weer weg. Je hosting staat dan een van
+# de regels niet toe.
+
+<IfModule mod_headers.c>
+  # de site mag niet in een kader op een andere site getoond worden
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+  # de site gebruikt geen camera, microfoon of locatie
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # verberg welke versie van PHP er draait
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # Alleen aanzetten NADAT het certificaat is hersteld. Haal dan het hekje voor de volgende regel weg.
+  # Staat dit aan terwijl het certificaat nog fout gaat, dan kunnen bezoekers de site niet meer openen.
+  # Header always set Strict-Transport-Security "max-age=15552000"
+</IfModule>
+
+# geen toegang tot verborgen bestanden, reservekopieen en gegevensbestanden
+<FilesMatch "(^\.|~$|\.(bak|old|orig|save|swp|tmp|sql|log|ini|inc|csv|sh|zip|gz|tar)$)">
+  Require all denied
+</FilesMatch>
+
+# de reservekopie van de oude homepage blijft op de server, maar is van buitenaf niet te openen
+<Files "index-oud.html">
+  Require all denied
+</Files>
+# ===== einde beveiliging =====
