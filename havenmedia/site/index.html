@@ -127,6 +127,7 @@ h3{font-size:clamp(22px,1.8vw,25px);font-weight:640;letter-spacing:-.012em;line-
 .speel:hover::before{border-left-color:var(--licht)}
 .film-hoofd .speel{left:auto;right:16px;bottom:auto;top:16px}
 .film-bij .speel{width:44px;height:44px;left:auto;right:10px;bottom:auto;top:10px}
+.film-bij .film-naam{font-size:18px;left:12px;right:64px;top:10px}
 .film-bij .speel::before{border-left-width:12px;border-top-width:8px;border-bottom-width:8px;margin-left:3px}
 .stil{position:absolute;z-index:3;right:16px;bottom:16px;min-height:32px;padding:0 10px;background:var(--inkt);color:var(--grond);border:0;font:600 14px/1 var(--tekst);cursor:pointer}
 .film .speler{position:absolute;inset:0;z-index:4;width:100%;height:100%;border:0;background:#000}
@@ -442,8 +443,8 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
   <div class="maat">
     <div class="opening-tekst">
       <p class="aanhef">Marketingvideo's voor ondernemers</p>
-      <h1><span class="vraag">Iets te vertellen over je bedrijf?</span> <span class="antwoord">Wij maken er een video van.</span></h1>
-      <p class="lead">Een nieuwe aanbieding, een vacature of een evenement. Jij stuurt je foto's en video's, wij schrijven de tekst en maken er een marketingvideo van die bij je bedrijf past.</p>
+      <h1><span class="vraag" id="h-vraag">Iets te vertellen over je bedrijf?</span> <span class="antwoord" id="h-antwoord">Wij maken er een video van.</span></h1>
+      <p class="lead" id="h-lead">Een nieuwe aanbieding, een vacature of een evenement. Jij stuurt je foto's en video's, wij schrijven de tekst en maken er een marketingvideo van die bij je bedrijf past.</p>
       <div class="acties">
         <a class="knop" href="#bestellen" data-bestel="opening">Bestel je video</a>
         <a class="tekstlink" href="#voorbeelden">Bekijk eerst voorbeelden</a>
@@ -457,12 +458,12 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
           <button class="speel" type="button" aria-label="Speel de video van Sinterfair Zeist af met geluid"></button>
           <button class="stil" type="button" id="stil" hidden>Pauzeer</button>
         </div>
-        <div class="film liggend film-bij" data-video="media/muziekwinkel.mp4" data-naam="Muziekwinkel Zeist">
+        <div class="film liggend film-bij" id="h-bij" data-video="media/muziekwinkel.mp4" data-naam="Muziekwinkel Zeist">
           <img src="media/muziekwinkel-960.jpg" alt="Beeld uit de video voor Muziekwinkel Zeist" width="960" height="540">
           <button class="speel" type="button" aria-label="Speel de video van Muziekwinkel Zeist af"></button>
         </div>
       </div>
-      <figcaption>Sinterfair Zeist kondigde zijn evenement aan in 27 seconden. Links: Muziekwinkel Zeist, 22 seconden.</figcaption>
+      <figcaption id="h-bijschrift">Sinterfair Zeist kondigde zijn evenement aan in 27 seconden. Links: Muziekwinkel Zeist, 22 seconden.</figcaption>
     </figure>
     <dl class="feiten">
       <div><dt>vaste prijs, excl. btw</dt><dd>Vanaf € 149</dd></div>
@@ -471,6 +472,70 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
     </dl>
   </div>
 </section>
+
+<script>
+/* Kop per advertentie. Een link als havenmedia.nl/?v=actie laat de opening aansluiten op de advertentie
+   en zet de bijpassende voorbeelden vooraan. Zonder ?v= of met een onbekende waarde verandert er niets. */
+const VARIANTEN = {
+  actie: {
+    vraag: "Een actie die gezien moet worden?", antwoord: "Wij maken er een video van.",
+    lead: "Een aanbieding, uitverkoop of seizoensactie. Jij stuurt je foto's en video's, wij schrijven de tekst en maken er een actievideo van die bij je bedrijf past.",
+    doel: "actie",
+    bij: { yt: "6rkakQPh1TQ", naam: "Giant Store Zeist", beeld: "https://i.ytimg.com/vi/6rkakQPh1TQ/maxresdefault.jpg", tekst: "Links: de Black Friday-actie van Giant Store Zeist, 25 seconden." }
+  },
+  vacature: {
+    vraag: "Een vacature die opvalt?", antwoord: "Wij maken er een video van.",
+    lead: "Laat zien wie je zoekt en hoe het is om bij je te werken. Jij stuurt je foto's en video's, wij schrijven de tekst en maken er een vacaturevideo van.",
+    doel: "vacature",
+    bij: { yt: "vLbIJAS-4oA", naam: "Profile Verkade", beeld: "https://i.ytimg.com/vi/vLbIJAS-4oA/maxresdefault.jpg", tekst: "Links: de vacaturevideo van Profile Verkade, 30 seconden." }
+  },
+  evenement: {
+    vraag: "Een evenement aan te kondigen?", antwoord: "Wij maken er een video van.",
+    lead: "Een open dag, proeverij of braderie. Jij stuurt je foto's en video's, wij maken er een video van met datum, plek en wat er te doen is.",
+    doel: "evenement"
+  },
+  fotos: {
+    vraag: "Stuur je foto's op.", antwoord: "Wij maken er een marketingvideo van.",
+    lead: "Foto's van je zaak, je producten of je team zijn genoeg. Wij bepalen de boodschap, schrijven de tekst en maken er een video van die bij je bedrijf past."
+  },
+  tijd: {
+    vraag: "Geen tijd om zelf video's te maken?", antwoord: "Wij doen het voor je, vanaf € 149.",
+    lead: "Jij stuurt je foto's en video's en vertelt in een paar zinnen waar het over gaat. Wij schrijven de tekst en maken de video. Je bent er zelf maar een paar minuten mee bezig.",
+    bij: { video: "media/bakfietsadviseur.mp4", naam: "De Bakfietsadviseur", beeld: "media/bakfietsadviseur-960.jpg", tekst: "Links: De Bakfietsadviseur, 22 seconden." }
+  },
+  draaidag: {
+    vraag: "Een marketingvideo zonder draaidag?", antwoord: "Binnen 2 tot 3 werkdagen in huis.",
+    lead: "Geen filmploeg en geen afspraak op locatie. We werken met de foto's en video's die je al hebt, schrijven de tekst en maken de video."
+  }
+};
+let hmVariant = "";
+(() => {
+  const el = id => document.getElementById(id), bij = el("h-bij");
+  const std = { vraag: el("h-vraag").textContent, antwoord: el("h-antwoord").textContent, lead: el("h-lead").textContent, bijschrift: el("h-bijschrift").textContent, bij: bij.innerHTML, video: bij.dataset.video, naam: bij.dataset.naam };
+  window.pasVariantToe = naam => {
+    const v = Object.prototype.hasOwnProperty.call(VARIANTEN, naam) ? VARIANTEN[naam] : null;
+    hmVariant = v ? naam : "";
+    el("h-vraag").textContent = v ? v.vraag : std.vraag;
+    el("h-antwoord").textContent = v ? v.antwoord : std.antwoord;
+    el("h-lead").textContent = v ? v.lead : std.lead;
+    bij.innerHTML = std.bij; bij.classList.remove("speelt");
+    delete bij.dataset.yt; bij.dataset.video = std.video; bij.dataset.naam = std.naam;
+    if (v && v.bij) {
+      const img = bij.querySelector("img");
+      img.src = v.bij.beeld; img.alt = "Beeld uit de video voor " + v.bij.naam;
+      bij.dataset.naam = v.bij.naam;
+      bij.querySelector(".speel").setAttribute("aria-label", "Speel de video van " + v.bij.naam + " af");
+      if (v.bij.yt) {
+        delete bij.dataset.video; bij.dataset.yt = v.bij.yt;
+        const t = document.createElement("span"); t.className = "film-naam"; t.setAttribute("aria-hidden", "true"); t.textContent = v.bij.naam; bij.prepend(t);
+      } else bij.dataset.video = v.bij.video;
+    }
+    el("h-bijschrift").textContent = v && v.bij ? std.bijschrift.split(" Links:")[0] + " " + v.bij.tekst : std.bijschrift;
+    return v;
+  };
+  pasVariantToe(new URLSearchParams(location.search).get("v") || "");
+})();
+</script>
 
 <section class="deel" aria-labelledby="k-voorbeelden">
   <span class="anker" id="voorbeelden"></span><span class="anker" id="werk"></span>
@@ -911,7 +976,7 @@ function meet(naam, detail) {
   for (const k in utm) d.append(k, utm[k]);
   try { navigator.sendBeacon(MEET_ENDPOINT, d); } catch { }
 }
-meet("bezoek");
+meet("bezoek", hmVariant);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-bestel]"); if (b) meet("bestelknop", b.dataset.bestel);
   const w = e.target.closest("[data-wa]"); if (w) meet("whatsapp", w.dataset.wa);
@@ -971,6 +1036,10 @@ document.addEventListener("click", e => { const k = e.target.closest(".speel"); 
 
 /* voorbeelden per doel */
 const werken = $("#werken"), meerwerk = $("#meerwerk");
+/* voorbeelden die bij de advertentie passen komen vooraan te staan */
+const werkVolgorde = $$("#werken .werk");
+function ordenVoorbeelden(doel) { [...werkVolgorde.filter(w => doel && w.dataset.doel === doel), ...werkVolgorde.filter(w => !doel || w.dataset.doel !== doel)].forEach(w => werken.appendChild(w)); }
+if (hmVariant && VARIANTEN[hmVariant].doel) ordenVoorbeelden(VARIANTEN[hmVariant].doel);
 const toonAlles = () => { werken.classList.remove("ingekort"); meerwerk.hidden = true; };
 meerwerk.addEventListener("click", toonAlles);
 $$(".kiezers button").forEach(b => b.addEventListener("click", () => {

@@ -41,6 +41,21 @@ Instellingen staan bovenaan het script in `index.html`:
 | `MEET_ENDPOINT` | Adres van de anonieme telling. Leeg laten om niet te meten |
 | `HERKOMST_MEESTUREN` | Zet op `true` zodra `bestel.php` het veld `herkomst` (UTM-codes) verwerkt |
 
+## Kop per advertentie
+
+Zet `?v=` in de link van een advertentie en de opening sluit aan op die advertentie. De bijpassende voorbeelden komen vooraan te staan. Zonder `?v=` of met een onbekende waarde verandert er niets.
+
+| Link | Kop |
+|---|---|
+| `/?v=actie` | Een actie die gezien moet worden? Wij maken er een video van. |
+| `/?v=vacature` | Een vacature die opvalt? Wij maken er een video van. |
+| `/?v=evenement` | Een evenement aan te kondigen? Wij maken er een video van. |
+| `/?v=fotos` | Stuur je foto's op. Wij maken er een marketingvideo van. |
+| `/?v=tijd` | Geen tijd om zelf video's te maken? Wij doen het voor je, vanaf € 149. |
+| `/?v=draaidag` | Een marketingvideo zonder draaidag? Binnen 2 tot 3 werkdagen in huis. |
+
+Combineer met de codes voor de meting, bijvoorbeeld `/?v=actie&utm_source=meta&utm_medium=paid&utm_campaign=actievideo&utm_content=giant`. De variant komt mee in de telling als detail bij `bezoek`. De teksten staan in `VARIANTEN`, direct na de opening in `index.html`.
+
 ## Meten
 
 `meet.php` telt anoniem: bezoek, video afgespeeld, klik op bestelknop, pakket gekozen, stap 2 bereikt, formulier verstuurd, aanvraag op maat en klik op WhatsApp. Geen cookies, geen IP-adres. De regels komen in `hm-meting/JJJJ-MM.csv` (puntkomma-gescheiden, te openen in Excel of Google Sheets). Die map wordt automatisch aangemaakt en met `.htaccess` afgesloten.
