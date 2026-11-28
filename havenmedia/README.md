@@ -133,3 +133,32 @@ De oorspronkelijke video's (`media/*.mp4`) staan niet in deze repository, wel op
 cd site
 php -S localhost:8000
 ```
+
+## Optimalisatie na de audit (voorstel, niet live)
+
+Stand 28 november 2026. `site/index.html` vanaf commit `58f17fd` is de voorgestelde versie. Live staat `1e3832d`.
+
+| Onderdeel | Voorstel | Status |
+|---|---|---|
+| Lengte | Telefoon 9.400 px (was 14.491), desktop 6.907 px (was 10.892). Acht onderdelen | Lokaal getest |
+| Bestellen | Stap 1 kiezen, stap 2 gegevens en betalen. Verhaal en beeld daarna via een persoonlijke link (`aanleveren.php`) | Lokaal getest |
+| Prijzen | Eén bron: `prijzen.php`. Een actie verloopt vanzelf op pagina en betaling | Lokaal getest |
+| Herkomst | Advertentiecodes, kop en landingspagina gaan mee met de bestelling | Lokaal getest |
+| Meta | Pixel alleen met toestemming en alleen als er een Pixel-ID in de serverinstellingen staat. Aankoop ook vanaf de server | Getest tegen een nabootsing, niet tegen Meta |
+| Advertentiepagina | `?v=` geeft een korte pagina met twee of drie passende voorbeelden | Lokaal getest |
+| Opening | Showreel van tien seconden. De bestanden staan nog niet in deze repository | Wacht op akkoord |
+| Afbeeldingen | WebP op de eigen site, geen plaatjes meer van YouTube | Lokaal getest |
+| Dashboard | `dashboard.php`, achter een eigen sleutel | Lokaal getest |
+| Bundels | Alleen uitgewerkt | Niet gebouwd |
+| Klantbeoordelingen | Geen echte reactie met toestemming beschikbaar | Geblokkeerd |
+
+Getest in een lokale nabootsing van de hosting met nagebootste diensten: 82 servercontroles en 97 paginacontroles, alle geslaagd. Niet getest: echte Mollie, het echte adres van Meta, mailbezorging, echte telefoons.
+
+De pagina werkt alleen samen met de nieuwe serverbestanden. Die staan niet in deze repository, omdat ze publiek is. Het plaatsingsplan, de beslissingen en de uitwerkingen zitten in het ontwikkelpakket.
+
+Links voor advertenties in de voorgestelde versie:
+
+```
+/?v=actie&utm_source=meta&utm_medium=paid&utm_campaign=...&utm_term=...&utm_content=...&ad_id=...
+/?pakket=kort&soort=actie        kiest alvast lengte en onderwerp
+```
