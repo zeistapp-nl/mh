@@ -40,9 +40,19 @@ function order_lees(string $id): ?array {
     return is_array($o) ? $o : null;
 }
 
+/* Schrijft de bestelling in een keer weg: eerst naar een tijdelijk bestand, dan op zijn plek gezet.
+   Een ander verzoek dat op hetzelfde moment leest, ziet zo altijd een hele bestelling en nooit een half bestand. */
 function order_schrijf(array $o): void {
     $f = order_dir($o['id']) . '/order.json';
-    file_put_contents($f, json_encode($o, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    $json = json_encode($o, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $tijdelijk = $f . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (@file_put_contents($tijdelijk, $json, LOCK_EX) !== false) {
+        @chmod($tijdelijk, 0600);
+        if (@rename($tijdelijk, $f)) return;
+        @unlink($tijdelijk);
+    }
+    /* lukt dat niet (bijvoorbeeld een volle schijf), dan rechtstreeks, zoals voorheen */
+    file_put_contents($f, $json, LOCK_EX);
     @chmod($f, 0600);
 }
 
@@ -203,6 +213,150 @@ function schoon(string $v, int $max): string {
 }
 function regel(string $v, int $max): string { return schoon(str_replace("\n", ' ', $v), $max); }
 
+/* Start een betaling bij Mollie voor deze bestelling. Geeft het adres van de betaalpagina, of '' als het niet lukt. */
+function mollie_start(array &$o): string {
+    $p = mollie('POST', '/payments', [
+        'amount'      => ['currency' => 'EUR', 'value' => number_format((float)$o['incl'], 2, '.', '')],
+        'description' => 'Haven Media bestelling ' . $o['id'],
+        'redirectUrl' => cfg('SITE_URL') . '/bedankt.php?o=' . $o['id'] . '&t=' . $o['token'],
+        'webhookUrl'  => cfg('SITE_URL') . '/webhook.php',
+        'locale'      => 'nl_NL',
+        'metadata'    => ['order' => $o['id']],
+    ]);
+    $naar = (string)($p['_links']['checkout']['href'] ?? '');
+    if (!empty($p['_fout']) || $naar === '') return '';
+    $o['mollie_id'] = (string)$p['id'];
+    $o['betaal_url'] = $naar;
+    return $naar;
+}
+
+/* ---------- Toepassingen: waar de video voor is ---------- */
+function toepassingen(): array {
+    return [
+        'actie'     => 'Actie of aanbieding',
+        'product'   => 'Product of dienst',
+        'vacature'  => 'Vacature',
+        'evenement' => 'Evenement',
+        'bedrijf'   => 'Bedrijfspresentatie',
+        'uitleg'    => 'Uitleg',
+        'anders'    => 'Iets anders',
+    ];
+}
+
+/* ---------- Herkomst: via welke advertentie of link kwam deze klant binnen ---------- */
+/* Alleen gegevens over de link, niet over de persoon. Onbekende velden vallen weg. */
+function herkomst_schoon(string $ruw): array {
+    $in = json_decode($ruw, true);
+    if (!is_array($in)) return [];
+    $uit = [];
+    foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'advertentie', 'advertentieset', 'campagne', 'variant', 'landingspagina', 'verwijzer', 'binnen'] as $k) {
+        if (!isset($in[$k]) || !is_scalar($in[$k])) continue;
+        $v = preg_replace('/[^\p{L}\p{N} ._\-\/:?=&+%|,{}()]/u', '', regel((string)$in[$k], 150)) ?? '';
+        if ($v !== '') $uit[$k] = $v;
+    }
+    return $uit;
+}
+function herkomst_tekst(array $h): string {
+    if (!$h) return 'onbekend (rechtstreeks of zonder codes in de link)';
+    $namen = ['utm_source' => 'bron', 'utm_medium' => 'medium', 'utm_campaign' => 'campagne', 'utm_content' => 'advertentie', 'utm_term' => 'term',
+              'advertentie' => 'advertentie-id', 'advertentieset' => 'advertentieset-id', 'campagne' => 'campagne-id', 'variant' => 'kop op de pagina',
+              'landingspagina' => 'binnengekomen op', 'verwijzer' => 'via site', 'binnen' => 'eerste bezoek'];
+    $r = [];
+    foreach ($h as $k => $v) $r[] = ($namen[$k] ?? $k) . ' ' . $v;
+    return implode('; ', $r);
+}
+
+/* ---------- Een bestelling tegelijk aanmaken ---------- */
+/* Voorkomt dat twee gelijke verzendingen (dubbele klik, haperende verbinding) twee bestellingen worden. */
+function bestel_slot() {
+    $h = fopen(HM_DATA . '/.bestel-slot', 'c');
+    if ($h) flock($h, LOCK_EX);
+    return $h;
+}
+function bestel_slot_los($h): void { if ($h) { flock($h, LOCK_UN); fclose($h); } }
+
+/* Zoekt een recente bestelling met dezelfde sleutel van het formulier. */
+function order_met_sleutel(string $sleutel): ?array {
+    if (!preg_match('/^[a-f0-9]{16,64}$/', $sleutel)) return null;
+    $mappen = glob(HM_ORDERS . '/HM-*', GLOB_ONLYDIR) ?: [];
+    usort($mappen, fn($a, $b) => filemtime($b) <=> filemtime($a));
+    foreach (array_slice($mappen, 0, 40) as $dir) {
+        if (time() - filemtime($dir) > 1800) break;
+        $o = order_lees(basename($dir));
+        if ($o && ($o['sleutel'] ?? '') === $sleutel) return $o;
+    }
+    return null;
+}
+
+/* Hoe vaak een kortingscode vastzit in een bestelling die nog niet betaald is (korter dan een uur geleden). */
+function korting_gereserveerd(string $code): int {
+    $n = 0;
+    foreach (glob(HM_ORDERS . '/HM-*', GLOB_ONLYDIR) ?: [] as $dir) {
+        if (time() - filemtime($dir) > 3600) continue;
+        $o = order_lees(basename($dir));
+        if ($o && $o['status'] === 'open' && ($o['korting']['code'] ?? '') === $code) $n++;
+    }
+    return $n;
+}
+
+/* ---------- Bestanden van de klant opslaan, bij de bestelling of later via de aanleverlink ---------- */
+/* Zet de bestanden buiten de webmap, geeft ze een eigen naam en vult $o['bestanden'] aan.
+   Geeft de namen terug van wat niet is opgeslagen. */
+function upload_verwerk(array &$o, ?array $f): array {
+    $geweigerd = [];
+    if (!$f || !is_array($f['name'] ?? null)) return $geweigerd;
+    $dir = order_dir($o['id']) . '/bestanden';
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true)) return array_map('strval', $f['name']);
+    $o['bestanden'] = $o['bestanden'] ?? [];
+    $volg = 0;
+    foreach ($o['bestanden'] as $b) $volg = max($volg, (int)substr((string)$b['opslag'], 0, 2));
+    foreach ($f['name'] as $i => $origineel) {
+        if ($f['error'][$i] === UPLOAD_ERR_NO_FILE) continue;
+        $origineel = (string)$origineel;
+        if (count($o['bestanden']) >= (int)cfg('MAX_BESTANDEN')) { $geweigerd[] = $origineel; continue; }
+        $ext = strtolower(pathinfo($origineel, PATHINFO_EXTENSION));
+        if ($f['error'][$i] !== UPLOAD_ERR_OK || !in_array($ext, cfg('TOEGESTAAN'), true)) { $geweigerd[] = $origineel; continue; }
+        $basis = preg_replace('/[^A-Za-z0-9._-]+/', '_', pathinfo($origineel, PATHINFO_FILENAME)) ?: 'bestand';
+        $doel = sprintf('%02d_%s.%s', ++$volg, substr($basis, 0, 60), $ext);
+        if (!move_uploaded_file($f['tmp_name'][$i], $dir . '/' . $doel)) { $geweigerd[] = $origineel; $volg--; continue; }
+        @chmod($dir . '/' . $doel, 0600);
+        $o['bestanden'][] = ['naam' => regel($origineel, 150), 'opslag' => $doel, 'bytes' => (int)$f['size'][$i]];
+    }
+    return $geweigerd;
+}
+
+function aanlever_link(array $o): string { return cfg('SITE_URL') . '/aanleveren.php?o=' . $o['id'] . '&t=' . $o['token']; }
+function is_aangeleverd(array $o): bool { return trim((string)($o['onderwerp'] ?? '')) !== ''; }
+
+/* ---------- Meta: aankoop melden via de Conversions API ---------- */
+/* Alleen als de klant daar toestemming voor gaf en de instellingen zijn ingevuld. Geeft terug wat er is gebeurd. */
+function meta_aankoop(array $o): array {
+    $pixel = (string)cfg('META_PIXEL_ID'); $token = (string)cfg('META_CAPI_TOKEN');
+    if ($pixel === '' || $token === '') return ['verstuurd' => false, 'reden' => 'niet ingesteld'];
+    if (empty($o['meten']['toestemming'])) return ['verstuurd' => false, 'reden' => 'geen toestemming'];
+    $gebruiker = ['em' => [hash('sha256', strtolower(trim($o['email'])))], 'country' => [hash('sha256', 'nl')]];
+    foreach (['ip' => 'client_ip_address', 'ua' => 'client_user_agent', 'fbc' => 'fbc', 'fbp' => 'fbp'] as $k => $naam) {
+        if (!empty($o['meten'][$k])) $gebruiker[$naam] = $o['meten'][$k];
+    }
+    $gebeurtenis = [
+        'event_name' => 'Purchase', 'event_time' => time(), 'event_id' => $o['id'], 'action_source' => 'website',
+        'event_source_url' => cfg('SITE_URL') . '/bedankt.php',
+        'user_data' => $gebruiker,
+        'custom_data' => ['currency' => 'EUR', 'value' => round((float)$o['excl'], 2), 'order_id' => $o['id'],
+                          'content_type' => 'product', 'content_ids' => [$o['pakket']], 'content_name' => $o['pakket_naam'], 'num_items' => 1],
+    ];
+    $body = ['data' => [$gebeurtenis], 'access_token' => $token];
+    if ((string)cfg('META_TEST_EVENT_CODE') !== '') $body['test_event_code'] = (string)cfg('META_TEST_EVENT_CODE');
+    $basis = rtrim((string)(cfg('META_API') ?: 'https://graph.facebook.com'), '/');
+    $ch = curl_init($basis . '/' . (cfg('META_API_VERSIE') ?: 'v21.0') . '/' . rawurlencode($pixel) . '/events');
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_POST => true,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_SLASHES)]);
+    $antwoord = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    $gelukt = $code >= 200 && $code < 300;
+    if (!$gelukt) error_log('Haven Media: melding aan Meta mislukt, code ' . $code . ' ' . (is_string($antwoord) ? substr($antwoord, 0, 200) : ''));
+    return ['verstuurd' => $gelukt, 'code' => $code, 'event_id' => $o['id'], 'waarde' => round((float)$o['excl'], 2), 'op' => date('c')];
+}
+
 function order_tekst(array $o): string {
     $r = [];
     $r[] = 'Bestelnummer: ' . $o['id'];
@@ -213,18 +367,20 @@ function order_tekst(array $o): string {
     $r[] = 'Factuuradres: ' . $o['adres'] . ', ' . $o['postcode'] . ' ' . $o['plaats'];
     if (!empty($o['btwnummer'])) $r[] = 'Btw-nummer:   ' . $o['btwnummer'];
     $r[] = 'Pakket:       ' . $o['pakket_naam'];
+    if (!empty($o['toepassing'])) $r[] = 'Voor:         ' . (toepassingen()[$o['toepassing']] ?? $o['toepassing']);
     $r[] = 'Formaten:     ' . implode(', ', $o['formaten']);
     if ($o['pakket'] !== 'anders') {
         if (!empty($o['korting'])) $r[] = 'Kortingscode: ' . $o['korting']['code'] . ' (' . $o['korting']['label'] . ', - ' . euro($o['korting']['bedrag']) . ' excl. btw)';
         $r[] = 'Bedrag:       ' . euro($o['excl']) . ' excl. btw, ' . euro($o['incl']) . ' incl. btw';
     }
-    $r[] = 'Promotie:     ' . ($o['promotie'] ? 'ja, video mag als voorbeeld gebruikt worden' : 'nee');
-    $r[] = '';
-    $r[] = 'Over het bedrijf:';
-    $r[] = $o['beschrijving'];
-    $r[] = '';
-    $r[] = 'Waar de video over moet gaan:';
-    $r[] = $o['onderwerp'];
+    $r[] = 'Als voorbeeld gebruiken: ' . (!empty($o['promotie']) ? 'ja, de video mag als voorbeeld gebruikt worden' : 'nee');
+    if (is_aangeleverd($o)) {
+        $r[] = '';
+        $r[] = 'Waar de video over moet gaan:';
+        $r[] = $o['onderwerp'];
+        if (trim((string)($o['beschrijving'] ?? '')) !== '') { $r[] = ''; $r[] = 'Over het bedrijf:'; $r[] = $o['beschrijving']; }
+        if (trim((string)($o['wensen'] ?? '')) !== '') { $r[] = ''; $r[] = 'Wensen en huisstijl:'; $r[] = $o['wensen']; }
+    }
     return implode("\n", $r);
 }
 
@@ -240,6 +396,7 @@ function order_afronden(string $id): ?array {
             $o['mollie_status'] = (string)($p['status'] ?? '');
             if ($o['mollie_status'] === 'paid') { $o['status'] = 'betaald'; $o['betaald_op'] = date('c'); }
             elseif (in_array($o['mollie_status'], ['canceled', 'expired', 'failed'], true)) { $o['status'] = 'niet_betaald'; }
+            elseif ($o['status'] === 'niet_betaald') { $o['status'] = 'open'; }   /* opnieuw betalen gestart */
             order_schrijf($o);
         }
     }
@@ -257,6 +414,18 @@ function order_afronden(string $id): ?array {
         $o['gemaild'] = date('c');
         order_schrijf($o);
     }
+    /* de eigen teller: een aankoop telt pas hier, na bevestiging door de betaaldienst, en maar een keer */
+    if ($o && $o['status'] === 'betaald' && empty($o['aankoop_geteld']) && function_exists('hm_meet')) {
+        hm_meet('aankoop', (string)$o['pakket'], (array)($o['herkomst'] ?? []), (string)($o['herkomst']['variant'] ?? ''), (string)round((float)$o['excl']));
+        $o['aankoop_geteld'] = date('c');
+        order_schrijf($o);
+    }
+    /* Meta: alleen met toestemming van de klant, een keer; daarna gaan adres en browserkenmerk uit de bestelling */
+    if ($o && $o['status'] === 'betaald' && empty($o['meta_aankoop'])) {
+        $o['meta_aankoop'] = meta_aankoop($o);
+        if (isset($o['meten'])) { unset($o['meten']['ip'], $o['meten']['ua']); }
+        order_schrijf($o);
+    }
     flock($slot, LOCK_UN); fclose($slot);
     return $o;
 }
@@ -269,21 +438,40 @@ function order_mails(array $o, bool $betaald): void {
     }
     $kop = $betaald ? 'Nieuwe betaalde bestelling' : 'Nieuwe aanvraag op maat (nog geen betaling)';
     $tekst = $kop . "\n\n" . order_tekst($o) . "\n\n"
-           . ($links ? "Aangeleverde bestanden (" . count($links) . "):\n" . implode("\n", $links) : 'Geen bestanden aangeleverd.')
+           . (is_aangeleverd($o) ? '' : "Inhoud en beeld: nog niet aangeleverd. De klant heeft een persoonlijke link gekregen; je krijgt een mail zodra er iets binnen is.\n\n")
+           . ($links ? "Aangeleverde bestanden (" . count($links) . "):\n" . implode("\n", $links) : 'Nog geen bestanden aangeleverd.')
            . (!empty($o['geweigerd']) ? "\n\nNiet opgeslagen (verkeerd type of mislukt): " . implode(', ', $o['geweigerd']) : '')
            . (!empty($o['wefact']) ? "\n\nWeFact: " . $o['wefact']['melding'] : '')
+           . "\n\nHerkomst: " . herkomst_tekst((array)($o['herkomst'] ?? []))
            . "\n\nDe bestanden worden " . cfg('BEWAAR_DAGEN') . " dagen na de bestelling automatisch gewist.";
     hm_mail((string)cfg('MAIL_NAAR'), $kop . ': ' . $o['bedrijf'] . ' (' . $o['id'] . ')', $tekst, $o['email']);
 
     if ($betaald) {
-        $klant = "Beste " . $o['naam'] . ",\n\nBedankt voor je bestelling bij Haven Media. Je betaling is binnen.\n"
-               . "Je ontvangt je video binnen 2 tot 3 werkdagen per e-mail. Eén correctieronde is inbegrepen.\n\n"
+        $klant = "Beste " . $o['naam'] . ",\n\nBedankt voor je bestelling bij Haven Media. Je betaling is binnen.\n\n"
+               . (is_aangeleverd($o)
+                    ? "We gaan aan de slag. Je ontvangt je video binnen 2 tot 3 werkdagen per e-mail. Eén correctieronde is inbegrepen.\n\nNog iets vergeten of extra beeld? Dat kan via je persoonlijke link:\n" . aanlever_link($o) . "\n\n"
+                    : "Nu nog je verhaal en je beeld. Vertel in een paar zinnen waar de video over moet gaan en stuur je foto's en video's mee. Dat doe je via je persoonlijke link:\n" . aanlever_link($o) . "\n\nJe video is klaar binnen 2 tot 3 werkdagen nadat wij je materiaal hebben. Eén correctieronde is inbegrepen.\n\n")
                . order_tekst($o) . "\n\nAangeleverde bestanden: " . count($o['bestanden'])
-               . "\n\nVragen of nog iets vergeten? Beantwoord deze mail.\n\nHaven Media\n" . cfg('SITE_URL');
+               . "\n\nVragen? Beantwoord deze mail.\n\nHaven Media\n" . cfg('SITE_URL');
         hm_mail($o['email'], 'Je bestelling bij Haven Media (' . $o['id'] . ')', $klant);
     } else {
         $klant = "Beste " . $o['naam'] . ",\n\nBedankt voor je aanvraag bij Haven Media. Je ontvangt eerst een voorstel met prijs per e-mail.\n\n"
                . order_tekst($o) . "\n\nHaven Media\n" . cfg('SITE_URL');
         hm_mail($o['email'], 'Je aanvraag bij Haven Media (' . $o['id'] . ')', $klant);
     }
+}
+
+/* Mail aan Haven Media zodra de klant via de aanleverlink iets heeft gestuurd. */
+function aanlever_mail(array $o, array $nieuw): void {
+    $links = [];
+    foreach ($o['bestanden'] as $i => $b) {
+        if (!in_array($b['opslag'], $nieuw, true)) continue;
+        $links[] = '- ' . $b['naam'] . ' (' . number_format($b['bytes'] / 1048576, 1, ',', '.') . ' MB)' . "\n  "
+                 . cfg('SITE_URL') . '/download.php?o=' . $o['id'] . '&t=' . $o['token'] . '&f=' . $i;
+    }
+    $tekst = "Materiaal binnen voor bestelling " . $o['id'] . " van " . $o['bedrijf'] . ".\n\n" . order_tekst($o) . "\n\n"
+           . ($links ? "Nieuw aangeleverd (" . count($links) . "):\n" . implode("\n", $links) : 'Geen nieuwe bestanden, alleen tekst.')
+           . "\n\nTotaal aantal bestanden bij deze bestelling: " . count($o['bestanden']) . "."
+           . "\n\nDe levertijd van 2 tot 3 werkdagen gaat nu in.";
+    hm_mail((string)cfg('MAIL_NAAR'), 'Materiaal binnen: ' . $o['bedrijf'] . ' (' . $o['id'] . ')', $tekst, $o['email']);
 }

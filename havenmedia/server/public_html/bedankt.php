@@ -1,51 +1,61 @@
 <?php
-/* Pagina waar de klant na het betalen bij Mollie op terugkomt. */
+/* Pagina waar de klant na het betalen bij Mollie op terugkomt. Laat zien of het gelukt is en wat de
+   volgende stap is: aanleveren, of opnieuw betalen zonder alles opnieuw in te vullen. */
 declare(strict_types=1);
 require dirname(__DIR__) . '/hm-data/lib.php';
+require_once __DIR__ . '/meet.php';
+require_once __DIR__ . '/hm-pagina.php';
 
 $id = (string)($_GET['o'] ?? ''); $t = (string)($_GET['t'] ?? '');
 $o = order_lees($id);
 if ($o && $o['token'] !== '' && hash_equals($o['token'], $t)) { $o = order_afronden($id) ?: $o; } else { $o = null; }
 $status = $o['status'] ?? 'onbekend';
-header('X-Robots-Tag: noindex');
-header('Cache-Control: no-store');
-$e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-if ($status === 'betaald') {
-    $kop = 'Bedankt, je bestelling is binnen.';
-    $tekst = 'Je betaling van ' . euro($o['incl']) . ' is ontvangen. Je krijgt een bevestiging op ' . $e($o['email']) . ' en je video volgt binnen 2 tot 3 werkdagen. Geen bevestiging gezien? Kijk dan even in je spammap.';
-} elseif ($status === 'open') {
-    $kop = 'Je betaling wordt nog verwerkt.';
-    $tekst = 'Dat duurt meestal maar even. Zodra de betaling binnen is krijg je een bevestiging per e-mail. Je kunt deze pagina over een minuut verversen.';
-} elseif ($status === 'niet_betaald') {
-    $kop = 'De betaling is niet gelukt.';
-    $tekst = 'Er is niets afgeschreven. Je kunt de bestelling opnieuw plaatsen via het formulier.';
-} else {
-    $kop = 'Bestelling niet gevonden.';
-    $tekst = 'Deze link klopt niet of is verlopen. Mail naar ' . $e((string)cfg('MAIL_NAAR')) . ' als je hulp nodig hebt.';
+$e = fn(string $s): string => hm_e($s);
+$q = $o ? '?o=' . rawurlencode($o['id']) . '&amp;t=' . rawurlencode($o['token']) : '';
+
+/* Meta: de aankoop ook vanuit de browser melden, een keer, met hetzelfde nummer als de melding van de server.
+   Alleen als de klant op de site toestemming gaf voor meten en er een Pixel is ingesteld. */
+$pixel = '';
+if ($o && $status === 'betaald' && !empty($o['meten']['toestemming']) && (string)cfg('META_PIXEL_ID') !== '' && empty($o['pixel_getoond'])) {
+    $o['pixel_getoond'] = date('c');
+    order_schrijf($o);
+    $pixel = '<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");'
+           . 'fbq("init",' . json_encode((string)cfg('META_PIXEL_ID')) . ');fbq("track","PageView");'
+           . 'fbq("track","Purchase",' . json_encode(['value' => round((float)$o['excl'], 2), 'currency' => 'EUR', 'content_type' => 'product', 'content_ids' => [$o['pakket']], 'num_items' => 1]) . ',{eventID:' . json_encode($o['id']) . '});</script>';
 }
-?><!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title><?= $e($kop) ?> | Haven Media</title>
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=2">
-<style>
-@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
-*{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:grid;place-items:center;padding:24px;background:#fff linear-gradient(104deg,#fff 0 56%,#E9C96B 56% 100%);color:#44536B;font:17.5px/1.62 "Hanken Grotesk",system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
-main{background:#fff;border:1.5px solid #0B2545;padding:44px 40px 40px;max-width:560px;width:100%}
-img{height:36px;width:auto;margin-bottom:30px}
-h1{font:560 clamp(30px,6vw,38px)/1.1 "Newsreader",Georgia,serif;letter-spacing:-.02em;color:#0B2545;margin-bottom:16px;text-wrap:balance}
-p{margin-bottom:12px;overflow-wrap:anywhere}
-.nr{font-size:15px;font-weight:600;color:#0B2545;margin-top:22px;padding-top:14px;border-top:1px solid rgba(11,37,69,.2)}
-a.btn{display:inline-block;margin-top:14px;background:#E9C96B;color:#0B2545;border:1.5px solid #0B2545;text-decoration:none;font:600 16.5px/1.2 "Hanken Grotesk",system-ui,sans-serif;padding:15px 26px}
-a.btn:hover{background:#0B2545;color:#E9C96B}
-a.btn:focus-visible{outline:3px solid #0B2545;outline-offset:3px}
-@media (max-width:520px){body{padding:16px}main{padding:30px 22px 28px}}
-</style></head><body><main>
-<img src="media/logo.png?v=2" alt="Haven Media" width="242" height="36">
-<h1><?= $e($kop) ?></h1>
-<p><?= $tekst ?></p>
+
+hm_pagina_kop(match ($status) { 'betaald' => 'Bedankt, je bestelling is binnen', 'open' => 'Je betaling wordt nog verwerkt', 'niet_betaald' => 'De betaling is niet gelukt', default => 'Bestelling niet gevonden' }, $pixel);
+?><main>
+<img class="logo" src="media/logo.png?v=2" alt="Haven Media" width="242" height="36">
+<?php if ($status === 'betaald'): ?>
+<h1>Bedankt, je bestelling is binnen.</h1>
+<p>Je betaling van <?= $e(euro((float)$o['incl'])) ?> is ontvangen. Je krijgt een bevestiging op <?= $e($o['email']) ?>. Niets gezien? Kijk dan even in je spammap.</p>
+<?php   if (!is_aangeleverd($o)): ?>
+<div class="stap">
+<h2>Nu nog je verhaal en je beeld</h2>
+<p>Vertel in een paar zinnen waar de video over moet gaan en stuur je foto's en video's mee. Je video is klaar binnen 2 tot 3 werkdagen nadat wij je materiaal hebben.</p>
+<a class="btn" href="aanleveren.php<?= $q ?>">Lever je verhaal en beeld aan</a>
+<p class="klein" style="margin:12px 0 0">Liever later? De link staat ook in je bevestigingsmail.</p>
+</div>
+<?php   else: ?>
+<p>We gaan aan de slag. Je video volgt binnen 2 tot 3 werkdagen. Eén correctieronde is inbegrepen.</p>
+<div class="rij"><a class="btn open" href="aanleveren.php<?= $q ?>">Nog iets aanleveren</a><a href="/">Terug naar de site</a></div>
+<?php   endif; ?>
+<?php elseif ($status === 'open'): ?>
+<h1>Je betaling wordt nog verwerkt.</h1>
+<p>Dat duurt meestal maar even. Zodra de betaling binnen is krijg je een bevestiging per e-mail. Je kunt deze pagina over een minuut verversen.</p>
+<p class="klein">Betaling afgebroken? Je bestelling staat nog klaar.</p>
+<div class="rij"><a class="btn open" href="opnieuw.php<?= $q ?>">Opnieuw betalen</a><a href="/">Terug naar de site</a></div>
+<?php elseif ($status === 'niet_betaald'): ?>
+<h1>De betaling is niet gelukt.</h1>
+<p>Er is niets afgeschreven. Je bestelling staat nog klaar; je hoeft niets opnieuw in te vullen.</p>
+<?php   if (isset($_GET['storing'])): ?><p class="melding fout">De betaalpagina is op dit moment niet bereikbaar. Probeer het over een paar minuten opnieuw.</p><?php endif; ?>
+<div class="rij"><a class="btn" href="opnieuw.php<?= $q ?>">Opnieuw betalen</a><a href="/">Terug naar de site</a></div>
+<?php else: ?>
+<h1>Bestelling niet gevonden.</h1>
+<p>Deze link klopt niet of is verlopen. Mail naar <?= $e((string)cfg('MAIL_NAAR')) ?> als je hulp nodig hebt.</p>
+<a class="btn" href="/">Terug naar de site</a>
+<?php endif; ?>
 <?php if ($o): ?><p class="nr">Bestelnummer <?= $e($o['id']) ?></p><?php endif; ?>
-<a class="btn" href="/<?= $status === 'niet_betaald' ? '#contact' : '' ?>"><?= $status === 'niet_betaald' ? 'Terug naar het formulier' : 'Terug naar de site' ?></a>
-</main></body></html>
+</main>
+<?php hm_pagina_voet();

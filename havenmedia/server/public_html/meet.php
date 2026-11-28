@@ -2,20 +2,20 @@
 /* Anonieme telling voor havenmedia.nl.
 
    Wat dit doet: elke keer dat de pagina een gebeurtenis meldt (bezoek, video afgespeeld,
-   klik op een bestelknop, pakket gekozen, stap 2 bereikt, formulier verstuurd, klik op
-   WhatsApp) komt er één regel bij in hm-meting/JJJJ-MM.csv.
+   tarieven bekeken, klik op een bestelknop, pakket gekozen, bestelstap bereikt, formulier
+   verstuurd, klik op WhatsApp) komt er één regel bij in hm-meting/JJJJ-MM.csv. De server
+   voegt zelf een regel toe bij een bevestigde betaling en bij aangeleverd materiaal.
 
    Wat dit niet doet: geen cookies, geen IP-adres, geen browserkenmerken, geen gegevens
    uit het bestelformulier. Een regel is niet naar een persoon te herleiden.
 
-   Kolommen: datum; uur; gebeurtenis; detail; utm_source; utm_medium; utm_campaign; utm_content
+   Kolommen: datum; uur; gebeurtenis; detail; utm_source; utm_medium; utm_campaign; utm_content;
+             utm_term; variant; waarde
+   (regels van voor december 2026 hebben alleen de eerste acht kolommen)
 
-   Aankopen tellen: een aankoop mag alleen tellen als de betaling is bevestigd. Dat weet
-   alleen de server. Zet daarom in bedankt.php, op de plek waar vaststaat dat de bestelling
-   betaald is en alleen de eerste keer dat de klant die pagina ziet:
-
-       require_once __DIR__ . '/meet.php';
-       hm_meet('aankoop', $pakket);          // bijvoorbeeld 'kort', 'standaard' of 'compleet'
+   Aankopen tellen: een aankoop telt alleen als de betaaldienst de betaling heeft bevestigd.
+   Dat gebeurt op de server, in order_afronden() in hm-data/lib.php, en maar een keer per bestelling.
+   De waarde is het bedrag exclusief btw, in hele euro's.
 
    De map hm-meting wordt bij de eerste regel aangemaakt. Staat er naast de webmap een map
    hm-data, dan komt hm-meting daar ook naast te staan en is hij van buitenaf niet bereikbaar.
@@ -23,8 +23,8 @@
 
 declare(strict_types=1);
 
-const HM_MEET_BROWSER = ['bezoek', 'video', 'bestelknop', 'pakket', 'stap2', 'verstuurd', 'aanvraag', 'whatsapp'];
-const HM_MEET_SERVER = ['aankoop'];
+const HM_MEET_BROWSER = ['bezoek', 'video', 'tarieven', 'voorbeeldknop', 'bestelknop', 'pakket', 'stap2', 'verstuurd', 'aanvraag', 'whatsapp', 'toestemming'];
+const HM_MEET_SERVER = ['aankoop', 'aangeleverd'];
 const HM_MEET_MAX_BYTES = 5 * 1024 * 1024;   // per maandbestand, als rem op misbruik
 
 function hm_meet_schoon($waarde): string
@@ -50,7 +50,7 @@ function hm_meet_map(): string
     return $binnen;
 }
 
-function hm_meet(string $gebeurtenis, string $detail = '', array $utm = []): bool
+function hm_meet(string $gebeurtenis, string $detail = '', array $utm = [], string $variant = '', string $waarde = ''): bool
 {
     if (!in_array($gebeurtenis, HM_MEET_BROWSER, true) && !in_array($gebeurtenis, HM_MEET_SERVER, true)) {
         return false;
@@ -72,6 +72,9 @@ function hm_meet(string $gebeurtenis, string $detail = '', array $utm = []): boo
         hm_meet_schoon($utm['utm_medium'] ?? ''),
         hm_meet_schoon($utm['utm_campaign'] ?? ''),
         hm_meet_schoon($utm['utm_content'] ?? ''),
+        hm_meet_schoon($utm['utm_term'] ?? ''),
+        hm_meet_schoon($variant),
+        hm_meet_schoon($waarde),
     ];
     $f = @fopen($bestand, 'ab');
     if (!$f) {
@@ -111,7 +114,7 @@ if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) 
     }
     $gebeurtenis = (string) ($_POST['e'] ?? '');
     if (in_array($gebeurtenis, HM_MEET_BROWSER, true)) {
-        hm_meet($gebeurtenis, (string) ($_POST['d'] ?? ''), $_POST);
+        hm_meet($gebeurtenis, (string) ($_POST['d'] ?? ''), $_POST, (string) ($_POST['v'] ?? ''));
     }
     http_response_code(204);
 }
