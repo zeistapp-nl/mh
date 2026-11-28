@@ -9,6 +9,7 @@ Werk voor de herpositionering en het redesign van havenmedia.nl. **De nieuwe hom
 | Map | Inhoud |
 |---|---|
 | `site/` | De homepage. Tot en met commit `1e3832d` gelijk aan live, daarna de voorgestelde versie |
+| `server/` | De servercode: eerst zoals live op 28 november 2026, daarna het voorstel. Zonder sleutels |
 | `proeven/` | De vier typografische proefontwerpen uit fase 2 |
 | `fonts/` | Lettertypen van de proefontwerpen met hun licenties (SIL OFL 1.1) |
 
@@ -154,7 +155,7 @@ Stand 28 november 2026. `site/index.html` vanaf commit `58f17fd` is de voorgeste
 
 Getest in een lokale nabootsing van de hosting met nagebootste diensten: 82 servercontroles en 97 paginacontroles, alle geslaagd. Niet getest: echte Mollie, het echte adres van Meta, mailbezorging, echte telefoons.
 
-De pagina werkt alleen samen met de nieuwe serverbestanden. Die staan niet in deze repository, omdat ze publiek is. Het plaatsingsplan, de beslissingen en de uitwerkingen zitten in het ontwikkelpakket.
+De pagina werkt alleen samen met de nieuwe serverbestanden. Die staan in `server/`, zonder de bestanden met sleutels, kortingscodes en de lopende actie. Het plaatsingsplan, de beslissingen en de uitwerkingen zitten in het ontwikkelpakket.
 
 Links voor advertenties in de voorgestelde versie:
 
