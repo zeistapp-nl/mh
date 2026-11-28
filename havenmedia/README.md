@@ -2,7 +2,7 @@
 
 Werk voor de herpositionering en het redesign van havenmedia.nl. **De nieuwe homepage staat sinds 28 november 2026 live**, met de beveiliging hieronder.
 
-> **Let op: `site/index.html` loopt voor op de live site.** Live staat de versie van commit `1e3832d`. Wat er nu in `site/` staat is de optimalisatie na de onafhankelijke audit (kortere pagina, bestellen en aanleveren gescheiden, één prijsbron, herkomst bij de bestelling, Meta-meting met toestemming). Die versie is alleen lokaal getest en **wordt pas geplaatst na akkoord van Martijn**. Ze werkt alleen samen met de nieuwe serverbestanden (`bestel.php`, `prijzen.php`, `aanleveren.php`, `opnieuw.php` en de aangevulde `lib.php`); de pagina los plaatsen kan dus niet. Zie het hoofdstuk Optimalisatie onderaan.
+> **Live sinds 28 november 2026, 18:09 uur:** de optimalisatie na de audit, commit `2eb7355`. Pagina (`site/`) en servercode (`server/`) in deze repository zijn gelijk aan wat op de server staat. Zie het hoofdstuk Optimalisatie onderaan voor wat er is vervangen en hoe je terugdraait.
 
 ## Mappen
 
@@ -135,29 +135,50 @@ cd site
 php -S localhost:8000
 ```
 
-## Optimalisatie na de audit (voorstel, niet live)
+## Optimalisatie na de audit (live sinds 28 november 2026, 18:09 uur)
 
-Stand 28 november 2026. `site/index.html` vanaf commit `58f17fd` is de voorgestelde versie. Live staat `1e3832d`.
+Geplaatst na akkoord van Martijn, commit `2eb7355`. Eerst getest in een proefomgeving op de server met Mollie in testmodus.
 
-| Onderdeel | Voorstel | Status |
+### Wat er op de server is vervangen
+
+| Bestand | Wijziging | Reservekopie in `hm-meting/` (buiten de webmap) |
 |---|---|---|
-| Lengte | Telefoon 9.400 px (was 14.491), desktop 6.907 px (was 10.892). Acht onderdelen | Lokaal getest |
-| Bestellen | Stap 1 kiezen, stap 2 gegevens en betalen. Verhaal en beeld daarna via een persoonlijke link (`aanleveren.php`) | Lokaal getest |
-| Prijzen | Eén bron: `prijzen.php`. Een actie verloopt vanzelf op pagina en betaling | Lokaal getest |
-| Herkomst | Advertentiecodes, kop en landingspagina gaan mee met de bestelling | Lokaal getest |
-| Meta | Pixel alleen met toestemming en alleen als er een Pixel-ID in de serverinstellingen staat. Aankoop ook vanaf de server | Getest tegen een nabootsing, niet tegen Meta |
-| Advertentiepagina | `?v=` geeft een korte pagina met twee of drie passende voorbeelden | Lokaal getest |
-| Opening | Showreel van tien seconden met fragmenten van vier klanten. Akkoord van Martijn op 28 november 2026 | Lokaal getest |
-| Afbeeldingen | WebP op de eigen site, geen plaatjes meer van YouTube | Lokaal getest |
-| Dashboard | `dashboard.php`, achter een eigen sleutel | Lokaal getest |
+| `hm-data/lib.php` | Vervangen | `lib-voor-optimalisatie-2026-11-28.php.txt` |
+| `bestel.php`, `bedankt.php`, `meet.php`, `webhook.php` | Vervangen | `<naam>-voor-optimalisatie-2026-11-28.php.txt` |
+| `index.html` | Vervangen | `index-voor-optimalisatie-2026-11-28.html.txt` |
+| `prijzen.php`, `aanleveren.php`, `opnieuw.php`, `hm-pagina.php`, `dashboard.php` | Nieuw | – |
+| `media/showreel.*` en de WebP-afbeeldingen | Nieuw | – |
+
+Niet aangeraakt: `config.php`, `wefact-config.php`, `kortingscodes.php`, `actie.php`, `korting.php`, `download.php`, `hm-rem.php`, `opruimen.php`, `.htaccess`.
+
+### Terugdraaien
+
+| Wat | Hoe |
+|---|---|
+| Alleen de pagina | Zet `hm-meting/index-voor-optimalisatie-2026-11-28.html.txt` terug als `public_html/index.html`. De oude pagina werkt ook met de nieuwe servercode |
+| Pagina en server | Zet ook de vijf reservekopieën van de PHP-bestanden terug op hun plek. De nieuwe bestanden mogen blijven staan |
+
+### Stand per onderdeel
+
+| Onderdeel | Wat | Status |
+|---|---|---|
+| Lengte | Telefoon 9.400 px (was 14.491), desktop 6.907 px (was 10.892). Acht onderdelen | Live |
+| Bestellen | Stap 1 kiezen, stap 2 gegevens en betalen. Verhaal en beeld daarna via een persoonlijke link (`aanleveren.php`) | Live |
+| Prijzen | Eén bron: `prijzen.php`. Een actie verloopt vanzelf op pagina en betaling | Live |
+| Herkomst | Advertentiecodes, kop en landingspagina gaan mee met de bestelling | Live |
+| Meta | Pixel alleen met toestemming en alleen als er een Pixel-ID in de serverinstellingen staat. Aankoop ook vanaf de server | Live, maar slapend tot er een Pixel-ID is ingesteld. Alleen getest tegen een nabootsing |
+| Advertentiepagina | `?v=` geeft een korte pagina met twee of drie passende voorbeelden | Live |
+| Opening | Showreel van tien seconden met fragmenten van vier klanten. Akkoord van Martijn op 28 november 2026 | Live |
+| Afbeeldingen | WebP op de eigen site, geen plaatjes meer van YouTube | Live |
+| Dashboard | `dashboard.php`, achter een eigen sleutel | Live, maar uit tot er een sleutel is ingesteld |
 | Bundels | Alleen uitgewerkt | Niet gebouwd |
 | Klantbeoordelingen | Geen echte reactie met toestemming beschikbaar | Geblokkeerd |
 
-Getest in een lokale nabootsing van de hosting met nagebootste diensten: 82 servercontroles en 97 paginacontroles, alle geslaagd. Niet getest: echte Mollie, het echte adres van Meta, mailbezorging, echte telefoons.
+Getest in een lokale nabootsing van de hosting (85 servercontroles en 103 paginacontroles, alle geslaagd) en daarna in een proefomgeving op de server met Mollie in testmodus, op een iPhone: bestellen, betalen, aanleveren met foto, mails, teruggaan en opnieuw bestellen. Niet getest: het echte adres van Meta (er is nog geen Pixel ingesteld).
 
 De pagina werkt alleen samen met de nieuwe serverbestanden. Die staan in `server/`, zonder de bestanden met sleutels, kortingscodes en de lopende actie. Het plaatsingsplan, de beslissingen en de uitwerkingen zitten in het ontwikkelpakket.
 
-Links voor advertenties in de voorgestelde versie:
+Links voor advertenties:
 
 ```
 /?v=actie&utm_source=meta&utm_medium=paid&utm_campaign=...&utm_term=...&utm_content=...&ad_id=...
