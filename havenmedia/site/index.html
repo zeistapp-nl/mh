@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Inhoudsbeleid: deze pagina laadt alleen van de eigen site. Uitzonderingen: voorbeeldplaatjes (i.ytimg.com) en video's (youtube-nocookie.com) van YouTube,
+<!-- Inhoudsbeleid: deze pagina laadt alleen van de eigen site. Uitzonderingen: video's van YouTube (youtube-nocookie.com), die pas laden bij een klik op afspelen,
      en de Meta Pixel (connect.facebook.net, www.facebook.com), die pas laadt nadat de bezoeker daar toestemming voor geeft. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' https://i.ytimg.com https://www.facebook.com; media-src 'self'; font-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src https://www.youtube-nocookie.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.facebook.com; media-src 'self'; font-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src https://www.youtube-nocookie.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <title>Marketingvideo laten maken vanaf € 149 | Haven Media</title>
 <meta name="description" content="Iets te vertellen over je bedrijf? Wij maken van jouw foto's en video's een marketingvideo of bedrijfsvideo. Vanaf € 149 excl. btw, binnen 2 tot 3 werkdagen.">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preload" as="font" type="font/woff2" href="fonts/newsreader.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/hanken-grotesk.woff2" crossorigin>
-<link rel="preload" as="image" href="media/opening.jpg" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="media/showreel.webp" fetchpriority="high">
 <style>
 /* Lettertypen: Newsreader voor koppen en bedragen, Hanken Grotesk voor tekst en knoppen. Twee variabele bestanden, lokaal.
    De terugvalletters zijn op breedte afgesteld, zodat tekst niet verspringt tijdens het laden. */
@@ -129,7 +129,6 @@ h3{font-size:clamp(23px,1.9vw,26px);font-weight:520;letter-spacing:-.01em;line-h
 .speel::before{content:"";border-left:15px solid var(--inkt);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
 .speel:hover{background:var(--inkt)}
 .speel:hover::before{border-left-color:var(--licht)}
-.film-hoofd .speel{left:auto;right:16px;bottom:auto;top:16px}
 .film-bij .speel{width:44px;height:44px;left:auto;right:10px;bottom:auto;top:10px}
 .film-bij .film-naam{font-size:19px;left:12px;right:64px;top:10px}
 .film-bij .speel::before{border-left-width:12px;border-top-width:8px;border-bottom-width:8px;margin-left:3px}
@@ -356,7 +355,6 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
   .opening-beeld .film-bij{left:0;width:58%;box-shadow:0 0 0 5px var(--grond)}
   .opening-beeld figcaption{width:auto;margin:14px 0 0;min-height:0}
   .speel{width:48px;height:48px;left:12px;bottom:12px}
-  .film-hoofd .speel{right:12px;top:12px}
   .film-bij .speel{right:8px;top:8px;left:auto;bottom:auto}
   .stil{right:12px;bottom:12px}
   .feiten{grid-template-columns:1fr;row-gap:10px;margin-top:34px;padding-top:16px}
@@ -491,17 +489,16 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
     <figure class="opening-beeld">
       <div class="straal" aria-hidden="true"></div>
       <div class="films">
-        <div class="film staand film-hoofd" data-video="media/sinterfair.mp4" data-naam="Sinterfair Zeist">
-          <video class="sfeer" muted loop playsinline preload="none" poster="media/opening.jpg" data-src="media/opening.mp4" aria-label="Beeld uit de video voor Sinterfair Zeist" width="540" height="960"></video>
-          <button class="speel" type="button" aria-label="Speel de video van Sinterfair Zeist af met geluid"></button>
+        <div class="film staand film-hoofd">
+          <video class="sfeer" muted loop playsinline preload="none" poster="media/showreel.webp" data-src="media/showreel.mp4" aria-label="Fragmenten uit video's voor Sinterfair Zeist, MAgH, De Bakfietsadviseur en Bureau Bergop" width="540" height="960"></video>
           <button class="stil" type="button" id="stil" hidden>Pauzeer</button>
         </div>
         <div class="film liggend film-bij" id="h-bij" data-video="media/muziekwinkel.mp4" data-naam="Muziekwinkel Zeist">
-          <img src="media/muziekwinkel-960.jpg" alt="Beeld uit de video voor Muziekwinkel Zeist" width="960" height="540">
+          <img src="media/muziekwinkel-960.webp" alt="Beeld uit de video voor Muziekwinkel Zeist" width="960" height="540">
           <button class="speel" type="button" aria-label="Speel de video van Muziekwinkel Zeist af"></button>
         </div>
       </div>
-      <figcaption id="h-bijschrift">Sinterfair Zeist kondigde zijn evenement aan in 27 seconden. Links: Muziekwinkel Zeist, 22 seconden.</figcaption>
+      <figcaption id="h-bijschrift">Fragmenten uit video's voor Sinterfair Zeist, MAgH, De Bakfietsadviseur en Bureau Bergop. Links: Muziekwinkel Zeist, 22 seconden.</figcaption>
     </figure>
     <dl class="feiten">
       <div><dt>vaste prijs, excl. btw</dt><dd>Vanaf <span data-vanaf>€ 149</span></dd></div>
@@ -520,13 +517,13 @@ const VARIANTEN = {
     vraag: "Een actie die gezien moet worden?", antwoord: "Wij maken er een video van.",
     lead: "Een aanbieding, uitverkoop of seizoensactie. Jij stuurt je foto's en video's, wij schrijven de tekst en maken er een actievideo van die bij je bedrijf past.",
     soort: "actie", toon: ["giant", "fietsenschuur"],
-    bij: { yt: "6rkakQPh1TQ", naam: "Giant Store Zeist", beeld: "https://i.ytimg.com/vi/6rkakQPh1TQ/maxresdefault.jpg", tekst: "Links: de Black Friday-actie van Giant Store Zeist, 25 seconden." }
+    bij: { yt: "6rkakQPh1TQ", naam: "Giant Store Zeist", beeld: "media/giant-960.webp", tekst: "Links: de Black Friday-actie van Giant Store Zeist, 25 seconden." }
   },
   vacature: {
     vraag: "Een vacature die opvalt?", antwoord: "Wij maken er een video van.",
     lead: "Laat zien wie je zoekt en hoe het is om bij je te werken. Jij stuurt je foto's en video's, wij schrijven de tekst en maken er een vacaturevideo van.",
     soort: "vacature", toon: ["verkade", "giant"],
-    bij: { yt: "vLbIJAS-4oA", naam: "Profile Verkade", beeld: "https://i.ytimg.com/vi/vLbIJAS-4oA/maxresdefault.jpg", tekst: "Links: de vacaturevideo van Profile Verkade, 30 seconden." }
+    bij: { yt: "vLbIJAS-4oA", naam: "Profile Verkade", beeld: "media/verkade-960.webp", tekst: "Links: de vacaturevideo van Profile Verkade, 30 seconden." }
   },
   evenement: {
     vraag: "Een evenement aan te kondigen?", antwoord: "Wij maken er een video van.",
@@ -542,7 +539,7 @@ const VARIANTEN = {
     vraag: "Geen tijd om zelf video's te maken?", antwoord: "Wij doen het voor je, vanaf {vanaf}.",
     lead: "Jij stuurt je foto's en video's en vertelt in een paar zinnen waar het over gaat. Wij schrijven de tekst en maken de video. Je bent er zelf maar een paar minuten mee bezig.",
     toon: ["giant", "verkade"],
-    bij: { video: "media/bakfietsadviseur.mp4", naam: "De Bakfietsadviseur", beeld: "media/bakfietsadviseur-960.jpg", tekst: "Links: De Bakfietsadviseur, 22 seconden." }
+    bij: { video: "media/bakfietsadviseur.mp4", naam: "De Bakfietsadviseur", beeld: "media/bakfietsadviseur-960.webp", tekst: "Links: De Bakfietsadviseur, 22 seconden." }
   },
   draaidag: {
     vraag: "Een marketingvideo zonder draaidag?", antwoord: "Binnen 2 tot 3 werkdagen in huis.",
@@ -592,7 +589,7 @@ let hmVariant = "";
       <article class="werk" id="w-verkade">
         <div class="film liggend" data-yt="vLbIJAS-4oA" data-naam="Profile Verkade">
           <span class="film-naam" aria-hidden="true">Profile Verkade</span>
-          <img src="https://i.ytimg.com/vi/vLbIJAS-4oA/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+          <img src="media/verkade-960.webp" alt="" loading="lazy" width="960" height="540">
           <button class="speel" type="button" aria-label="Speel de video van Profile Verkade af"></button>
         </div>
         <p class="doel">Vacature</p>
@@ -603,7 +600,7 @@ let hmVariant = "";
       <article class="werk" id="w-giant">
         <div class="film liggend" data-yt="6rkakQPh1TQ" data-naam="Giant Store Zeist">
           <span class="film-naam" aria-hidden="true">Giant Store Zeist</span>
-          <img src="https://i.ytimg.com/vi/6rkakQPh1TQ/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+          <img src="media/giant-960.webp" alt="" loading="lazy" width="960" height="540">
           <button class="speel" type="button" aria-label="Speel de video van Giant Store Zeist af"></button>
         </div>
         <p class="doel">Actie</p>
@@ -614,7 +611,7 @@ let hmVariant = "";
       <article class="werk" id="w-fietsenschuur" hidden>
         <div class="film liggend" data-yt="OmEgAXCv6sU" data-naam="Fietsenschuur">
           <span class="film-naam" aria-hidden="true">Fietsenschuur</span>
-          <img src="https://i.ytimg.com/vi/OmEgAXCv6sU/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+          <img src="media/fietsenschuur-960.webp" alt="" loading="lazy" width="960" height="540">
           <button class="speel" type="button" aria-label="Speel de video van de Fietsenschuur af"></button>
         </div>
         <p class="doel">Actie</p>
@@ -624,7 +621,7 @@ let hmVariant = "";
       </article>
       <article class="werk smal" id="w-sinterfair">
         <div class="film staand knop-boven" data-video="media/sinterfair.mp4" data-naam="Sinterfair Zeist">
-          <img src="media/sinterfair-feed-720.jpg" alt="" loading="lazy" width="576" height="720">
+          <img src="media/sinterfair-feed-720.webp" alt="" loading="lazy" width="576" height="720">
           <button class="speel" type="button" aria-label="Speel de video van Sinterfair Zeist af"></button>
         </div>
         <p class="doel">Evenement</p>
@@ -634,7 +631,7 @@ let hmVariant = "";
       </article>
       <article class="werk smal" id="w-bergop">
         <div class="film feed" data-video="media/bergop.mp4" data-naam="Bureau Bergop">
-          <img src="media/bergop.jpg" alt="" loading="lazy" width="864" height="1080">
+          <img src="media/bergop.webp" alt="" loading="lazy" width="864" height="1080">
           <button class="speel" type="button" aria-label="Speel de video van Bureau Bergop af"></button>
         </div>
         <p class="doel">Uitleg</p>
@@ -644,7 +641,7 @@ let hmVariant = "";
       </article>
       <article class="werk smal" id="w-magh">
         <div class="film feed" data-video="media/magh.mp4" data-naam="MAgH">
-          <img src="media/magh.jpg" alt="" loading="lazy" width="864" height="1080">
+          <img src="media/magh.webp" alt="" loading="lazy" width="864" height="1080">
           <button class="speel" type="button" aria-label="Speel de video van MAgH af"></button>
         </div>
         <p class="doel">Bedrijfsvideo</p>
@@ -655,7 +652,7 @@ let hmVariant = "";
       <article class="werk smal" id="w-ovmz">
         <div class="film feed" data-yt="rfq-OPyRo0s" data-naam="OVMZ">
           <span class="film-naam" aria-hidden="true">OVMZ</span>
-          <img src="https://i.ytimg.com/vi/rfq-OPyRo0s/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+          <img src="media/ovmz-960.webp" alt="" loading="lazy" width="960" height="540">
           <button class="speel" type="button" aria-label="Speel de video van OVMZ af"></button>
         </div>
         <p class="doel">Open dag</p>
@@ -739,7 +736,7 @@ let hmVariant = "";
   <span class="anker" id="over"></span>
   <div class="maat">
     <figure class="maker">
-      <img src="media/martijn.jpg" alt="Martijn van Haven Media" width="720" height="900" loading="lazy">
+      <img src="media/martijn.webp" alt="Martijn van Haven Media" width="660" height="825" loading="lazy">
       <blockquote>Jij hoeft geen video-expert te zijn. Stuur je foto's en video's, ik maak er een video van die werkt.<cite>Martijn, Haven Media</cite></blockquote>
     </figure>
     <div class="deel-inhoud">
@@ -942,7 +939,7 @@ let hmVariant = "";
   <p>Alleen als je daar op de site ja op zegt, gebruiken we de Meta Pixel. Meta (Facebook en Instagram) plaatst dan cookies en ziet welke pagina's je bekijkt en of je bestelt. Na een betaling geven we in dat geval ook vanaf onze server door dat er besteld is, met het bedrag en een onleesbaar gemaakte versie van je e-mailadres. Zeg je nee, dan gebeurt dit niet. Je keuze pas je aan via Cookiekeuze onderaan de pagina.</p>
   <p>Kies je in het bestelformulier voor het onthouden van je bedrijfsgegevens, dan bewaart je eigen browser die op jouw apparaat. Wij ontvangen ze pas als je een bestelling plaatst.</p>
   <p>Om misbruik te voorkomen houdt de server bij hoe vaak vanaf één verbinding wordt besteld of een kortingscode wordt geprobeerd. Daarvoor bewaren we geen IP-adres, alleen een onomkeerbare code ervan, hooguit een dag.</p>
-  <p>Een deel van de voorbeeldvideo's staat op YouTube. De voorbeeldplaatjes daarvan worden bij Google opgehaald. De video zelf laadt pas als je op afspelen klikt.</p>
+  <p>Een deel van de voorbeeldvideo's staat op YouTube. Zo'n video laadt pas als je op afspelen klikt. Tot dat moment gaat er niets naar Google.</p>
 </dialog>
 
 <script>
