@@ -14,8 +14,9 @@ Werk voor de herpositionering en het redesign van havenmedia.nl. **De nieuwe hom
 
 | Bestand op de server | Wijziging |
 |---|---|
-| `index.html` | Vervangen door de nieuwe homepage. De vorige versie staat ernaast als `index-oud.html` en is van buitenaf niet te openen |
-| `fonts/bricolage-grotesque.woff2`, `fonts/source-sans-3.woff2` | Nieuw |
+| `index.html` | Vervangen door de nieuwe homepage, later dezelfde dag opnieuw met de typografie van proef 2. De vorige versie staat ernaast als `index-oud.html` en is van buitenaf niet te openen |
+| `fonts/newsreader.woff2`, `fonts/hanken-grotesk.woff2` | Nieuw. De lettertypen van de site: Newsreader voor koppen en bedragen, Hanken Grotesk voor tekst en knoppen (typografie van proef 2) |
+| `fonts/bricolage-grotesque.woff2`, `fonts/source-sans-3.woff2` | Staan nog op de server van de eerste plaatsing (proef 1), worden niet meer gebruikt en mogen weg |
 | `media/opening.mp4`, `media/opening.jpg`, `media/muziekwinkel-960.jpg`, `media/bakfietsadviseur-960.jpg`, `media/og-marketingvideo.jpg` | Nieuw |
 | `meet.php`, `hm-rem.php` | Nieuw |
 | `.htaccess` | Beveiligingsblok onderaan toegevoegd; de bestaande regels zijn ongewijzigd |
