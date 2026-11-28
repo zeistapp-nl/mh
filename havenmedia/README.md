@@ -17,13 +17,17 @@ Werk voor de herpositionering en het redesign van havenmedia.nl. **De nieuwe hom
 | `index.html` | Vervangen door de nieuwe homepage, later dezelfde dag opnieuw met de typografie van proef 2. De vorige versie staat ernaast als `index-oud.html` en is van buitenaf niet te openen |
 | `fonts/newsreader.woff2`, `fonts/hanken-grotesk.woff2` | Nieuw. De lettertypen van de site: Newsreader voor koppen en bedragen, Hanken Grotesk voor tekst en knoppen (typografie van proef 2) |
 | `fonts/bricolage-grotesque.woff2`, `fonts/source-sans-3.woff2` | Staan nog op de server van de eerste plaatsing (proef 1), worden niet meer gebruikt en mogen weg |
-| `media/opening.mp4`, `media/opening.jpg`, `media/muziekwinkel-960.jpg`, `media/bakfietsadviseur-960.jpg`, `media/og-marketingvideo.jpg` | Nieuw |
+| `media/opening.mp4`, `media/opening.jpg`, `media/muziekwinkel-960.jpg`, `media/bakfietsadviseur-960.jpg`, `media/og-marketingvideo.jpg`, `media/sinterfair-feed-720.jpg` | Nieuw. De deelafbeelding (`og-marketingvideo.jpg`) is opnieuw gemaakt in de letters van proef 2 |
 | `meet.php`, `hm-rem.php` | Nieuw |
 | `.htaccess` | Beveiligingsblok onderaan toegevoegd; de bestaande regels zijn ongewijzigd |
 | `korting.php` | Drie regels toegevoegd: de rem |
 | `bestel.php` | Zes regels toegevoegd: de rem. Het origineel staat buiten de webmap als `hm-meting/bestel-origineel-2026-11-28.php.txt` |
 | `sitemap.xml` | Datum bijgewerkt |
 | `hm-meting/` (naast `hm-data/`, buiten de webmap) | Nieuw: telling per maand en de gegevens van de rem |
+
+De voorbeeldvakken zijn in elke rij even hoog: een smal vak krijgt de hoogte van een liggend vak ernaast. Het vak van Sinterfair toont daarom het beeld in feedformaat; de video zelf blijft staand.
+
+`bedankt.php` gebruikt nog de letters en de vorm van de oude site (Bricolage Grotesque, Instrument Sans, afgeronde knop). Dat is niet aangepast.
 
 Niet aangeraakt: `bedankt.php`, `download.php`, `webhook.php`, alles in `hm-data/`, de bestaande bestanden in `media/` en `fonts/` (`fonts/bricolage.woff2` en `fonts/instrument-sans.woff2` zijn in gebruik door `bedankt.php`).
 
