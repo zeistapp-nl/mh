@@ -17,7 +17,9 @@
        require_once __DIR__ . '/meet.php';
        hm_meet('aankoop', $pakket);          // bijvoorbeeld 'kort', 'standaard' of 'compleet'
 
-   De map hm-meting wordt bij de eerste regel aangemaakt en met .htaccess afgesloten. */
+   De map hm-meting wordt bij de eerste regel aangemaakt. Staat er naast de webmap een map
+   hm-data, dan komt hm-meting daar ook naast te staan en is hij van buitenaf niet bereikbaar.
+   Anders komt hij in de webmap en wordt hij met .htaccess afgesloten. */
 
 declare(strict_types=1);
 
@@ -33,18 +35,29 @@ function hm_meet_schoon($waarde): string
     return mb_substr(trim($tekst), 0, 60);
 }
 
+function hm_meet_map(): string
+{
+    $boven = dirname(__DIR__);
+    $buiten = $boven . '/hm-meting';
+    if (is_dir($buiten) || (is_dir($boven . '/hm-data') && is_writable($boven) && @mkdir($buiten, 0755))) {
+        return $buiten;
+    }
+    $binnen = __DIR__ . '/hm-meting';
+    if (!is_dir($binnen) && @mkdir($binnen, 0755)) {
+        @file_put_contents($binnen . '/.htaccess', "Require all denied\n");
+        @file_put_contents($binnen . '/index.html', '');
+    }
+    return $binnen;
+}
+
 function hm_meet(string $gebeurtenis, string $detail = '', array $utm = []): bool
 {
     if (!in_array($gebeurtenis, HM_MEET_BROWSER, true) && !in_array($gebeurtenis, HM_MEET_SERVER, true)) {
         return false;
     }
-    $map = __DIR__ . '/hm-meting';
+    $map = hm_meet_map();
     if (!is_dir($map)) {
-        if (!@mkdir($map, 0755) && !is_dir($map)) {
-            return false;
-        }
-        @file_put_contents($map . '/.htaccess', "Require all denied\n");
-        @file_put_contents($map . '/index.html', '');
+        return false;
     }
     $bestand = $map . '/' . date('Y-m') . '.csv';
     if (is_file($bestand) && filesize($bestand) > HM_MEET_MAX_BYTES) {

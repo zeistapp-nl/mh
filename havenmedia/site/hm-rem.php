@@ -23,18 +23,19 @@ function hm_rem(string $naam, int $max, int $seconden, ?string $melding = null):
 {
     $teVeel = false;
     try {
-        $map = __DIR__ . '/hm-meting/rem';
-        if (!is_dir($map)) {
-            if (!@mkdir($map, 0755, true) && !is_dir($map)) {
-                return;
+        /* liefst buiten de webmap, naast hm-data; anders in de webmap, afgesloten met .htaccess */
+        $boven = dirname(__DIR__);
+        $basis = $boven . '/hm-meting';
+        if (!is_dir($basis) && !(is_dir($boven . '/hm-data') && is_writable($boven) && @mkdir($basis, 0755))) {
+            $basis = __DIR__ . '/hm-meting';
+            if (!is_dir($basis) && @mkdir($basis, 0755)) {
+                @file_put_contents($basis . '/.htaccess', "Require all denied\n");
+                @file_put_contents($basis . '/index.html', '');
             }
-            $boven = dirname($map);
-            if (!is_file($boven . '/.htaccess')) {
-                @file_put_contents($boven . '/.htaccess', "Require all denied\n");
-            }
-            if (!is_file($boven . '/index.html')) {
-                @file_put_contents($boven . '/index.html', '');
-            }
+        }
+        $map = $basis . '/rem';
+        if (!is_dir($map) && !@mkdir($map, 0755) && !is_dir($map)) {
+            return;
         }
         /* eigen geheim per site, zodat de codes niet terug te rekenen zijn naar een adres */
         $zoutBestand = $map . '/.zout';
