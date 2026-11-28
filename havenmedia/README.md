@@ -147,7 +147,7 @@ Stand 28 november 2026. `site/index.html` vanaf commit `58f17fd` is de voorgeste
 | Herkomst | Advertentiecodes, kop en landingspagina gaan mee met de bestelling | Lokaal getest |
 | Meta | Pixel alleen met toestemming en alleen als er een Pixel-ID in de serverinstellingen staat. Aankoop ook vanaf de server | Getest tegen een nabootsing, niet tegen Meta |
 | Advertentiepagina | `?v=` geeft een korte pagina met twee of drie passende voorbeelden | Lokaal getest |
-| Opening | Showreel van tien seconden. De bestanden staan nog niet in deze repository | Wacht op akkoord |
+| Opening | Showreel van tien seconden met fragmenten van vier klanten. Akkoord van Martijn op 28 november 2026 | Lokaal getest |
 | Afbeeldingen | WebP op de eigen site, geen plaatjes meer van YouTube | Lokaal getest |
 | Dashboard | `dashboard.php`, achter een eigen sleutel | Lokaal getest |
 | Bundels | Alleen uitgewerkt | Niet gebouwd |
