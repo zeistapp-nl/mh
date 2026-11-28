@@ -2,11 +2,13 @@
 
 Werk voor de herpositionering en het redesign van havenmedia.nl. **De nieuwe homepage staat sinds 28 november 2026 live**, met de beveiliging hieronder.
 
+> **Let op: `site/index.html` loopt voor op de live site.** Live staat de versie van commit `1e3832d`. Wat er nu in `site/` staat is de optimalisatie na de onafhankelijke audit (kortere pagina, bestellen en aanleveren gescheiden, één prijsbron, herkomst bij de bestelling, Meta-meting met toestemming). Die versie is alleen lokaal getest en **wordt pas geplaatst na akkoord van Martijn**. Ze werkt alleen samen met de nieuwe serverbestanden (`bestel.php`, `prijzen.php`, `aanleveren.php`, `opnieuw.php` en de aangevulde `lib.php`); de pagina los plaatsen kan dus niet. Zie het hoofdstuk Optimalisatie onderaan.
+
 ## Mappen
 
 | Map | Inhoud |
 |---|---|
-| `site/` | De nieuwe homepage zoals hij live staat |
+| `site/` | De homepage. Tot en met commit `1e3832d` gelijk aan live, daarna de voorgestelde versie |
 | `proeven/` | De vier typografische proefontwerpen uit fase 2 |
 | `fonts/` | Lettertypen van de proefontwerpen met hun licenties (SIL OFL 1.1) |
 

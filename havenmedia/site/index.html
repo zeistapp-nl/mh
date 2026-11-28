@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Inhoudsbeleid: deze pagina laadt alleen van de eigen site. Uitzonderingen: voorbeeldplaatjes (i.ytimg.com) en video's (youtube-nocookie.com) van YouTube. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://i.ytimg.com; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<!-- Inhoudsbeleid: deze pagina laadt alleen van de eigen site. Uitzonderingen: voorbeeldplaatjes (i.ytimg.com) en video's (youtube-nocookie.com) van YouTube,
+     en de Meta Pixel (connect.facebook.net, www.facebook.com), die pas laadt nadat de bezoeker daar toestemming voor geeft. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' https://i.ytimg.com https://www.facebook.com; media-src 'self'; font-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src https://www.youtube-nocookie.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <title>Marketingvideo laten maken vanaf € 149 | Haven Media</title>
 <meta name="description" content="Iets te vertellen over je bedrijf? Wij maken van jouw foto's en video's een marketingvideo of bedrijfsvideo. Vanaf € 149 excl. btw, binnen 2 tot 3 werkdagen.">
 <meta property="og:type" content="website">
@@ -138,7 +139,7 @@ h3{font-size:clamp(23px,1.9vw,26px);font-weight:520;letter-spacing:-.01em;line-h
 
 /* vaste indeling van een onderdeel: smalle kolom met de kop, brede kolom met de inhoud */
 .deel{border-top:1px solid var(--lijn)}
-.deel>.maat{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:96px;padding-bottom:104px}
+.deel>.maat{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:76px;padding-bottom:80px}
 .deel-kop{grid-column:1 / span 4}
 .deel-kop p{color:var(--zacht);margin-top:22px;max-width:24em}
 .deel-kop .knop{margin-top:34px}
@@ -151,10 +152,6 @@ h3{font-size:clamp(23px,1.9vw,26px);font-weight:520;letter-spacing:-.01em;line-h
 /* voorbeelden */
 .werk-kop{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-bottom:44px}
 .werk-kop p{color:var(--zacht);margin-top:16px;max-width:30em}
-.kiezers{display:flex;flex-wrap:wrap;gap:6px 22px;font:600 16px/1.2 var(--tekst)}
-.kiezers button{min-height:44px;padding:0 2px;background:none;border:0;border-bottom:2.5px solid transparent;cursor:pointer}
-.kiezers button:hover{border-bottom-color:var(--lijn)}
-.kiezers button[aria-pressed="true"]{border-bottom-color:var(--inkt)}
 .werken{--gat:24px;grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,1fr);gap:48px var(--gat);align-items:start}
 .werk{grid-column:span 6;min-width:0}
 .werk.smal{grid-column:span 3}
@@ -163,9 +160,8 @@ h3{font-size:clamp(23px,1.9vw,26px);font-weight:520;letter-spacing:-.01em;line-h
 .film.knop-boven .speel{left:auto;right:16px;bottom:auto;top:16px}
 .werk .doel{font:600 15px/1.3 var(--tekst);margin-top:14px}
 .werk h3{font-size:23px;margin-top:4px}
-.werk p.wat{color:var(--zacht);font-size:16px;line-height:1.45;margin-top:6px;max-width:30em}
+.werk p.wat{color:var(--zacht);font-size:16px;line-height:1.45;margin-top:4px;max-width:30em}
 .meer{grid-column:1 / -1;margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px}
-.meer-werk{display:none}
 
 /* rijen met lijnen: toepassingen, branches, stappen, vragen */
 .rijen{border-top:1.5px solid var(--inkt)}
@@ -180,11 +176,6 @@ h3{font-size:clamp(23px,1.9vw,26px);font-weight:520;letter-spacing:-.01em;line-h
 .stappen>li{counter-increment:stap;display:grid;grid-template-columns:64px 1fr;column-gap:20px;padding:22px 0 24px;border-bottom:1px solid var(--lijn)}
 .stappen>li::before{content:counter(stap);font:360 47px/1 var(--kop);letter-spacing:-.02em;font-variant-numeric:lining-nums}
 .stappen p{color:var(--zacht);margin-top:6px;max-width:31em}
-.wie{display:grid;grid-template-columns:1fr 1.5fr;column-gap:40px;margin-top:44px}
-.wie h3{font-size:21px;padding-bottom:10px;border-bottom:1.5px solid var(--inkt)}
-.wie li{padding:9px 0 10px;border-bottom:1px solid var(--lijn);font-size:16.5px;line-height:1.4}
-.wie .wij ul{columns:2;column-gap:28px}
-.wie .wij li{break-inside:avoid}
 
 /* tarieven */
 .kaart{border-top:1.5px solid var(--papier)}
@@ -196,11 +187,6 @@ h3{font-size:clamp(23px,1.9vw,26px);font-weight:520;letter-spacing:-.01em;line-h
 .kaart .keuze{display:block;margin-top:8px;font:600 15px/1.3 var(--tekst);letter-spacing:0;color:var(--licht)}
 .kaart li.aanrader::before{content:"";position:absolute;left:-24px;top:26px;bottom:28px;width:5px;background:var(--licht)}
 .voetnoot{margin-top:22px;font-size:15px;line-height:1.5;color:var(--op-inkt);max-width:44em}
-.inbegrepen{margin-top:30px;padding-top:20px;border-top:1px solid var(--lijn-licht)}
-.inbegrepen h3{font-size:21px}
-.inbegrepen ul{columns:2;column-gap:28px;margin-top:10px;color:var(--op-inkt);font-size:16.5px;line-height:1.4}
-.inbegrepen li{padding:5px 0 5px 18px;position:relative;break-inside:avoid}
-.inbegrepen li::before{content:"";position:absolute;left:0;top:.8em;width:9px;height:2px;background:var(--licht)}
 .deel.donker .knop{border-color:var(--licht)}
 .deel.donker .knop:hover{background:var(--papier);color:var(--inkt);border-color:var(--papier)}
 
@@ -220,9 +206,6 @@ h3{font-size:clamp(23px,1.9vw,26px);font-weight:520;letter-spacing:-.01em;line-h
 .vragen details p{color:var(--zacht);max-width:34em;padding-bottom:22px}
 
 /* bestellen */
-.zekerheden{margin-top:26px}
-.zekerheden li{padding:9px 0 10px;border-bottom:1px solid var(--lijn);font-size:16.5px;line-height:1.4}
-.zekerheden li:first-child{border-top:1px solid var(--lijn)}
 .overleg{margin-top:34px}
 .overleg p{margin-top:0}
 .overleg .knop{margin-top:14px}
@@ -280,6 +263,52 @@ input:focus-visible,textarea:focus-visible{outline-offset:1px}
 .code-rij{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
 .honing{position:absolute;left:-9999px}
 
+/* korte pagina voor een advertentie (havenmedia.nl/?v=...): alleen wat nodig is om te bestellen */
+.land .niet-land,.land .kop nav a:not(.knop){display:none!important}
+.alleen-land{display:none!important}
+.land .alleen-land{display:block!important}
+.land .voet .alleen-land{display:inline-block!important}
+
+/* vervolgstap bij een voorbeeld */
+.werk .kies{display:inline-block;margin-top:8px;padding:5px 0;font:600 15.5px/1.3 var(--tekst);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.werk .kies:hover{text-decoration-thickness:2.5px}
+
+/* toepassingen: de hele rij is een link naar het bestelformulier */
+.rijen.klik>li{display:block;padding:0}
+.rijen.klik a{display:grid;grid-template-columns:236px 1fr auto;column-gap:28px;align-items:baseline;padding:16px 0 18px;text-decoration:none}
+.rijen.klik a:hover h3{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.rijen.klik .past::after{content:"\2192";display:inline-block;margin-left:12px;font-weight:400}
+
+/* tarieven: prijs met knop */
+.koop{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.voetnoot a{color:var(--papier);font-weight:600}
+
+/* bestelformulier: onderwerp als keuzeknoppen, advies over het formaat, alvast aanleveren, wat er daarna gebeurt */
+.soorten{display:flex;flex-wrap:wrap;gap:8px}
+.soorten label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--lijn);border-radius:2px;font-size:16px;line-height:1.2;cursor:pointer}
+.soorten input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.soorten label:has(input:checked){border-color:var(--inkt);background:var(--licht-zacht);box-shadow:inset 0 -3px 0 var(--licht)}
+.soorten label:has(input:focus-visible){outline:3px solid var(--inkt);outline-offset:3px}
+.vink.advies{margin-top:12px;font-size:16px}
+.bedrag.aanvraag{font:400 16px/1.2 var(--tekst)}
+.alvast{margin-top:22px;border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn)}
+.alvast summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 15px;font:600 16px/1.3 var(--tekst)}
+.alvast summary::-webkit-details-marker{display:none}
+.alvast summary::after{content:"+";font:400 22px/1 var(--tekst);flex:none}
+.alvast[open] summary::after{content:"\2212"}
+.alvast[open]{padding-bottom:18px}
+.alvast .veld:first-of-type{margin-top:12px}
+.vervolg{margin-top:20px;padding:14px 16px 15px;background:var(--papier);font-size:15.5px;line-height:1.45;counter-reset:vervolg}
+.vervolg li{counter-increment:vervolg;display:grid;grid-template-columns:24px 1fr;padding:2px 0}
+.vervolg li::before{content:counter(vervolg) ".";font-weight:600}
+
+/* toestemming voor het meten van advertenties: twee gelijke knoppen */
+.metenbalk{position:fixed;right:16px;bottom:16px;z-index:70;width:min(520px,calc(100% - 32px));padding:18px 20px 20px;background:var(--grond);border:1.5px solid var(--inkt);box-shadow:0 10px 34px rgba(11,37,69,.2)}
+.metenbalk p{font-size:15.5px;line-height:1.45;color:var(--zacht)}
+.metenbalk b{color:var(--inkt)}
+.metenbalk .knoppen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.voetknop{background:none;border:0;padding:3px 0;font:inherit;font-weight:600;color:var(--papier);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
 /* voet */
 .voet{background:var(--inkt);color:var(--op-inkt);font-size:15px;line-height:1.5}
 .voet .maat{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-top:44px;padding-bottom:52px}
@@ -314,7 +343,7 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
   .kop .maat{height:64px}
   .merk img{height:28px}
   .kop nav a:not(.knop){display:none}
-  .opening .maat{display:block;padding-top:22px;padding-bottom:52px}
+  .opening .maat{display:block;padding-top:22px;padding-bottom:42px}
   .aanhef{margin-bottom:10px}
   .lead{margin-top:14px;font-size:17.5px}
   .acties{margin-top:20px;gap:14px 24px}
@@ -330,28 +359,26 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
   .film-hoofd .speel{right:12px;top:12px}
   .film-bij .speel{right:8px;top:8px;left:auto;bottom:auto}
   .stil{right:12px;bottom:12px}
-  .feiten{grid-template-columns:1fr;row-gap:12px;margin-top:46px;padding-top:18px}
+  .feiten{grid-template-columns:1fr;row-gap:10px;margin-top:34px;padding-top:16px}
   .feiten>div{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:12px}
   .feiten dd{flex:0 0 160px}
   .feiten dt{margin-top:0}
-  .deel>.maat{display:block;padding-top:60px;padding-bottom:64px}
-  .deel-inhoud{margin-top:32px}
-  .werk-kop{margin-bottom:30px}
-  .werken{--gat:16px;gap:36px var(--gat)}
+  .deel>.maat{display:block;padding-top:42px;padding-bottom:46px}
+  .deel-inhoud{margin-top:26px}
+  .werk-kop{margin-bottom:26px}
+  .werken{--gat:16px;gap:30px var(--gat)}
   .werk{grid-column:span 12}
   .werk.smal{grid-column:span 6}
   .werk.smal h3{font-size:20px}
-  .werken.ingekort .werk:nth-child(n+7){display:none}
-  .meer-werk{display:inline-flex}
   .rijen>li,.rijen>div,.rijen.twee>li,.rijen.twee>div{display:block;padding:18px 0 20px}
   .rijen p{margin-top:6px}
   .rijen .past{display:block;margin-top:8px}
   .stappen>li{grid-template-columns:44px 1fr;column-gap:12px}
   .stappen>li::before{font-size:38px}
-  .wie{grid-template-columns:1fr;row-gap:30px}
-  .wie .wij ul,.inbegrepen ul{columns:1}
   .kaart>li{grid-template-columns:1fr auto;row-gap:8px;padding:22px 0 24px}
   .kaart>li p{grid-column:1 / -1;grid-row:2}
+  .koop{display:contents}
+  .kaart .koop .knop{grid-column:1 / -1;grid-row:3;justify-self:start;margin-top:6px}
   .kaart li.aanrader::before{left:-12px;top:24px;bottom:26px;width:4px}
   .maker{margin-bottom:8px}
   .maker img{max-width:220px}
@@ -361,8 +388,18 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
   .formaten{grid-template-columns:1fr}
   .formaten label{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}
   .formaten i{margin:0 0 0 auto}
-  .keuzes label{grid-template-columns:26px 1fr;row-gap:2px}
-  .keuzes .bedrag{grid-column:2}
+  .rijen.klik>li{padding:0}
+  .rijen.klik a{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:13px 0 15px}
+  .rijen.klik p{grid-column:1 / -1;grid-row:2;margin-top:2px}
+  .rijen.klik .past{display:inline;margin-top:0}
+  .maker{display:grid;grid-template-columns:104px 1fr;column-gap:16px;align-items:start}
+  .maker blockquote{margin-top:0;font-size:18.5px}
+  .keuzes label{grid-template-columns:26px 1fr auto}
+  .keuzes .bedrag{text-align:right}
+  .keuzes .bedrag s{display:block;margin-right:0}
+  .overleg .mail:not(.alleen-land){display:none}
+  .werk .kies{font-size:15px}
+  .metenbalk{left:10px;right:10px;bottom:82px;width:auto;padding:14px 16px 16px}
   .voet{padding-bottom:76px}
   dialog{padding:24px 20px}
   .balk{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 56px;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--grond);border-top:1.5px solid var(--inkt);transform:translateY(110%);transition:transform .2s}
@@ -386,7 +423,7 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
   "logo": "https://havenmedia.nl/media/logo.png",
   "sameAs": ["https://www.youtube.com/@havenmedia_nl"],
   "image": "https://havenmedia.nl/media/og-marketingvideo.jpg",
-  "description": "Haven Media maakt van aangeleverde foto's en video's korte marketingvideo's en bedrijfsvideo's van 15 tot 60 seconden, geleverd binnen 2 tot 3 werkdagen.",
+  "description": "Haven Media maakt van aangeleverde foto's en video's korte marketingvideo's en bedrijfsvideo's van 15 tot 60 seconden, geleverd binnen 2 tot 3 werkdagen na aanlevering van het beeld.",
   "areaServed": {"@type": "Country", "name": "Nederland"},
   "priceRange": "€149 - €299",
   "vatID": "NL005211417B21",
@@ -406,17 +443,12 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-   {"@type": "Question", "name": "Wat kost een marketingvideo of bedrijfsvideo?", "acceptedAnswer": {"@type": "Answer", "text": "Een video van ongeveer 15 seconden kost €149, 30 seconden €199 en 60 seconden €299. De prijzen zijn per video in één beeldformaat, exclusief btw en inclusief één correctieronde. Dezelfde video in een extra beeldformaat kost €49."}},
    {"@type": "Question", "name": "Ik heb weinig beeldmateriaal. Kan het dan ook?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Een paar goede foto's is vaak genoeg. Is er te weinig beeld, dan vullen we de video aan met getekende scènes en tekst in jouw huisstijl."}},
    {"@type": "Question", "name": "Ik weet niet welke tekst erin moet.", "acceptedAnswer": {"@type": "Answer", "text": "Dat hoeft ook niet. Je vertelt in een paar zinnen waar de video over gaat. Wij bepalen de boodschap en schrijven de tekst."}},
-   {"@type": "Question", "name": "Kan ik mijn eigen huisstijl gebruiken?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. We gebruiken je logo en de kleuren van je website. Stuur je logo mee met je bestelling."}},
-   {"@type": "Question", "name": "Kan ik de video als advertentie gebruiken?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Je kunt de video inzetten op je website en social media, ook als betaalde advertentie. Kies het beeldformaat dat bij het kanaal past."}},
-   {"@type": "Question", "name": "Welke beeldformaten zijn er?", "acceptedAnswer": {"@type": "Answer", "text": "Liggend 16:9 (1920 × 1080 pixels) voor je website en YouTube, feedformaat 4:5 (1080 × 1350) voor Instagram en Facebook, of staand 9:16 (1080 × 1920) voor Reels, Stories en TikTok. Eén formaat is inbegrepen, elk extra formaat kost €49."}},
+   {"@type": "Question", "name": "Wanneer ontvang ik mijn video?", "acceptedAnswer": {"@type": "Answer", "text": "Binnen 2 tot 3 werkdagen nadat je verhaal en je beeld bij ons binnen zijn. Die stuur je na het bestellen via je persoonlijke link."}},
    {"@type": "Question", "name": "Kan ik nog iets laten aanpassen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Bij elke video is één correctieronde inbegrepen."}},
-   {"@type": "Question", "name": "Wanneer ontvang ik mijn video?", "acceptedAnswer": {"@type": "Answer", "text": "Binnen 2 tot 3 werkdagen nadat je bestelling, je beeldmateriaal en je betaling binnen zijn."}},
-   {"@type": "Question", "name": "Komt er iemand bij mij filmen?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Haven Media maakt de video met het beeldmateriaal dat je zelf aanlevert. Er is geen afspraak of draaidag nodig, het hele proces gaat online."}},
-   {"@type": "Question", "name": "Hoe betaal ik?", "acceptedAnswer": {"@type": "Answer", "text": "Je betaalt bij je bestelling, via Mollie."}},
-   {"@type": "Question", "name": "Voor wie maakt Haven Media video's?", "acceptedAnswer": {"@type": "Answer", "text": "Voor ondernemers, winkels, horeca, dienstverleners en verenigingen. Haven Media werkt vanuit de regio Utrecht voor klanten in heel Nederland, omdat alles online gaat."}}
+   {"@type": "Question", "name": "Welk beeldformaat heb ik nodig?", "acceptedAnswer": {"@type": "Answer", "text": "Liggend 16:9 voor je website en YouTube, feedformaat 4:5 voor Instagram en Facebook, staand 9:16 voor Reels, Stories en TikTok. Je mag de video ook als betaalde advertentie gebruiken. Weet je het niet, dan kies je bij het bestellen voor advies. Eén formaat is inbegrepen, elk extra formaat kost €49."}},
+   {"@type": "Question", "name": "Wat kost een marketingvideo en hoe betaal ik?", "acceptedAnswer": {"@type": "Answer", "text": "Een video van ongeveer 15 seconden kost €149, 30 seconden €199 en 60 seconden €299, exclusief btw. Je betaalt bij het bestellen, veilig via Mollie."}}
   ]
  }
 ]
@@ -426,7 +458,7 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
 <a class="spring" href="#inhoud">Naar de inhoud</a>
 
 <div class="actiebalk" id="actiebalk" hidden>
-  <div class="maat"><span id="actietekst"></span><a href="#bestellen" data-bestel="actiebalk" data-kies="kort">Bestel nu</a></div>
+  <div class="maat"><span id="actietekst"></span><a href="#bestellen" id="actieknop" data-bestel="actiebalk" data-kies="kort">Bestel nu</a></div>
 </div>
 
 <header class="kop">
@@ -434,9 +466,8 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
     <a class="merk" href="#top" aria-label="Haven Media, naar boven"><img src="media/logo.png?v=2" alt="Haven Media" width="283" height="42"></a>
     <nav aria-label="Hoofdmenu">
       <a href="#voorbeelden">Voorbeelden</a>
-      <a href="#toepassingen">Toepassingen</a>
-      <a href="#zo-werkt-het">Zo werkt het</a>
       <a href="#tarieven">Tarieven</a>
+      <a href="#zo-werkt-het">Zo werkt het</a>
       <a href="#vragen">Vragen</a>
       <a class="knop klein" href="#bestellen" data-bestel="menu">Bestel je video</a>
     </nav>
@@ -454,7 +485,7 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
       <p class="lead" id="h-lead">Een nieuwe aanbieding, een vacature of een evenement. Jij stuurt je foto's en video's, wij schrijven de tekst en maken er een marketingvideo van die bij je bedrijf past.</p>
       <div class="acties">
         <a class="knop" href="#bestellen" data-bestel="opening">Bestel je video</a>
-        <a class="tekstlink" href="#voorbeelden">Bekijk eerst voorbeelden</a>
+        <a class="tekstlink" href="#voorbeelden">Bekijk voorbeelden</a>
       </div>
     </div>
     <figure class="opening-beeld">
@@ -473,46 +504,50 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
       <figcaption id="h-bijschrift">Sinterfair Zeist kondigde zijn evenement aan in 27 seconden. Links: Muziekwinkel Zeist, 22 seconden.</figcaption>
     </figure>
     <dl class="feiten">
-      <div><dt>vaste prijs, excl. btw</dt><dd>Vanaf € 149</dd></div>
+      <div><dt>vaste prijs, excl. btw</dt><dd>Vanaf <span data-vanaf>€ 149</span></dd></div>
       <div><dt>wij werken met jouw beeld</dt><dd>Geen draaidag</dd></div>
-      <div><dt>van bestelling tot video</dt><dd>2 tot 3 werkdagen</dd></div>
+      <div><dt>nadat wij je beeld hebben</dt><dd>2 tot 3 werkdagen</dd></div>
     </dl>
   </div>
 </section>
 
 <script>
-/* Kop per advertentie. Een link als havenmedia.nl/?v=actie laat de opening aansluiten op de advertentie
-   en zet de bijpassende voorbeelden vooraan. Zonder ?v= of met een onbekende waarde verandert er niets. */
+/* Kop per advertentie. Een link als havenmedia.nl/?v=actie laat de opening aansluiten op de advertentie en
+   toont een korte pagina met alleen wat nodig is om te bestellen. "toon" zijn de voorbeelden die dan blijven staan.
+   Zonder ?v= of met een onbekende waarde verandert er niets. */
 const VARIANTEN = {
   actie: {
     vraag: "Een actie die gezien moet worden?", antwoord: "Wij maken er een video van.",
     lead: "Een aanbieding, uitverkoop of seizoensactie. Jij stuurt je foto's en video's, wij schrijven de tekst en maken er een actievideo van die bij je bedrijf past.",
-    doel: "actie",
+    soort: "actie", toon: ["giant", "fietsenschuur"],
     bij: { yt: "6rkakQPh1TQ", naam: "Giant Store Zeist", beeld: "https://i.ytimg.com/vi/6rkakQPh1TQ/maxresdefault.jpg", tekst: "Links: de Black Friday-actie van Giant Store Zeist, 25 seconden." }
   },
   vacature: {
     vraag: "Een vacature die opvalt?", antwoord: "Wij maken er een video van.",
     lead: "Laat zien wie je zoekt en hoe het is om bij je te werken. Jij stuurt je foto's en video's, wij schrijven de tekst en maken er een vacaturevideo van.",
-    doel: "vacature",
+    soort: "vacature", toon: ["verkade", "giant"],
     bij: { yt: "vLbIJAS-4oA", naam: "Profile Verkade", beeld: "https://i.ytimg.com/vi/vLbIJAS-4oA/maxresdefault.jpg", tekst: "Links: de vacaturevideo van Profile Verkade, 30 seconden." }
   },
   evenement: {
     vraag: "Een evenement aan te kondigen?", antwoord: "Wij maken er een video van.",
     lead: "Een open dag, proeverij of braderie. Jij stuurt je foto's en video's, wij maken er een video van met datum, plek en wat er te doen is.",
-    doel: "evenement"
+    soort: "evenement", toon: ["sinterfair", "ovmz", "giant"]
   },
   fotos: {
     vraag: "Stuur je foto's op.", antwoord: "Wij maken er een marketingvideo van.",
-    lead: "Foto's van je zaak, je producten of je team zijn genoeg. Wij bepalen de boodschap, schrijven de tekst en maken er een video van die bij je bedrijf past."
+    lead: "Foto's van je zaak, je producten of je team zijn genoeg. Wij bepalen de boodschap, schrijven de tekst en maken er een video van die bij je bedrijf past.",
+    toon: ["sinterfair", "magh", "giant"]
   },
   tijd: {
-    vraag: "Geen tijd om zelf video's te maken?", antwoord: "Wij doen het voor je, vanaf € 149.",
+    vraag: "Geen tijd om zelf video's te maken?", antwoord: "Wij doen het voor je, vanaf {vanaf}.",
     lead: "Jij stuurt je foto's en video's en vertelt in een paar zinnen waar het over gaat. Wij schrijven de tekst en maken de video. Je bent er zelf maar een paar minuten mee bezig.",
+    toon: ["giant", "verkade"],
     bij: { video: "media/bakfietsadviseur.mp4", naam: "De Bakfietsadviseur", beeld: "media/bakfietsadviseur-960.jpg", tekst: "Links: De Bakfietsadviseur, 22 seconden." }
   },
   draaidag: {
     vraag: "Een marketingvideo zonder draaidag?", antwoord: "Binnen 2 tot 3 werkdagen in huis.",
-    lead: "Geen filmploeg en geen afspraak op locatie. We werken met de foto's en video's die je al hebt, schrijven de tekst en maken de video."
+    lead: "Geen filmploeg en geen afspraak op locatie. We werken met de foto's en video's die je al hebt, schrijven de tekst en maken de video.",
+    toon: ["verkade", "giant"]
   }
 };
 let hmVariant = "";
@@ -522,8 +557,9 @@ let hmVariant = "";
   window.pasVariantToe = naam => {
     const v = Object.prototype.hasOwnProperty.call(VARIANTEN, naam) ? VARIANTEN[naam] : null;
     hmVariant = v ? naam : "";
+    document.documentElement.classList.toggle("land", !!v);
     el("h-vraag").textContent = v ? v.vraag : std.vraag;
-    el("h-antwoord").textContent = v ? v.antwoord : std.antwoord;
+    el("h-antwoord").textContent = (v ? v.antwoord : std.antwoord).replace("{vanaf}", "€ 149");
     el("h-lead").textContent = v ? v.lead : std.lead;
     bij.innerHTML = std.bij; bij.classList.remove("speelt");
     delete bij.dataset.yt; bij.dataset.video = std.video; bij.dataset.naam = std.naam;
@@ -550,19 +586,10 @@ let hmVariant = "";
     <div class="werk-kop">
       <div>
         <h2 id="k-voorbeelden">Dit maakten we voor andere ondernemers</h2>
-        <p>Bij elke video staat wat de ondernemer onder de aandacht wilde brengen.</p>
-      </div>
-      <div class="kiezers" role="group" aria-label="Toon voorbeelden per doel">
-        <button type="button" data-doel="alles" aria-pressed="true">Alles</button>
-        <button type="button" data-doel="actie" aria-pressed="false">Actie</button>
-        <button type="button" data-doel="vacature" aria-pressed="false">Vacature</button>
-        <button type="button" data-doel="evenement" aria-pressed="false">Evenement</button>
-        <button type="button" data-doel="kennismaking" aria-pressed="false">Kennismaking</button>
-        <button type="button" data-doel="uitleg" aria-pressed="false">Uitleg</button>
       </div>
     </div>
-    <div class="werken ingekort" id="werken">
-      <article class="werk" data-doel="vacature">
+    <div class="werken" id="werken">
+      <article class="werk" id="w-verkade">
         <div class="film liggend" data-yt="vLbIJAS-4oA" data-naam="Profile Verkade">
           <span class="film-naam" aria-hidden="true">Profile Verkade</span>
           <img src="https://i.ytimg.com/vi/vLbIJAS-4oA/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
@@ -570,9 +597,10 @@ let hmVariant = "";
         </div>
         <p class="doel">Vacature</p>
         <h3>Profile Verkade zocht een bandenspecialist</h3>
-        <p class="wat">Een baan in Zeist, ook voor wie nog geen ervaring heeft. 30 seconden, liggend.</p>
+        <p class="wat">30 seconden, liggend.</p>
+        <a class="kies" href="#bestellen" data-soort="vacature" data-voorbeeld="Profile Verkade">Ik wil ook een vacaturevideo</a>
       </article>
-      <article class="werk" data-doel="actie">
+      <article class="werk" id="w-giant">
         <div class="film liggend" data-yt="6rkakQPh1TQ" data-naam="Giant Store Zeist">
           <span class="film-naam" aria-hidden="true">Giant Store Zeist</span>
           <img src="https://i.ytimg.com/vi/6rkakQPh1TQ/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
@@ -580,64 +608,10 @@ let hmVariant = "";
         </div>
         <p class="doel">Actie</p>
         <h3>Giant Store Zeist had een Black Friday-actie</h3>
-        <p class="wat">Een korte actievideo voor website en social media. 25 seconden, liggend.</p>
+        <p class="wat">25 seconden, liggend.</p>
+        <a class="kies" href="#bestellen" data-soort="actie" data-voorbeeld="Giant Store Zeist">Ik wil ook een actievideo</a>
       </article>
-      <article class="werk smal" data-doel="evenement">
-        <div class="film staand knop-boven" data-video="media/sinterfair.mp4" data-naam="Sinterfair Zeist">
-          <img src="media/sinterfair-feed-720.jpg" alt="" loading="lazy" width="576" height="720">
-          <button class="speel" type="button" aria-label="Speel de video van Sinterfair Zeist af"></button>
-        </div>
-        <p class="doel">Evenement</p>
-        <h3>Sinterfair Zeist</h3>
-        <p class="wat">Een gratis dag uit met ruim 275 kramen, drie podia en straattheater. 27 seconden, staand.</p>
-      </article>
-      <article class="werk smal" data-doel="uitleg">
-        <div class="film feed" data-video="media/bergop.mp4" data-naam="Bureau Bergop">
-          <img src="media/bergop.jpg" alt="" loading="lazy" width="864" height="1080">
-          <button class="speel" type="button" aria-label="Speel de video van Bureau Bergop af"></button>
-        </div>
-        <p class="doel">Uitleg</p>
-        <h3>Bureau Bergop</h3>
-        <p class="wat">Hoe je bedrijf beter gevonden wordt. Gemaakt met getekende scènes, zonder eigen beeld. 25 seconden.</p>
-      </article>
-      <article class="werk smal" data-doel="kennismaking">
-        <div class="film feed" data-video="media/magh.mp4" data-naam="MAgH">
-          <img src="media/magh.jpg" alt="" loading="lazy" width="864" height="1080">
-          <button class="speel" type="button" aria-label="Speel de video van MAgH af"></button>
-        </div>
-        <p class="doel">Kennismaking</p>
-        <h3>MAgH</h3>
-        <p class="wat">Een ondernemerscollectief in Bunnik nodigt uit om kennis te maken. 28 seconden.</p>
-      </article>
-      <article class="werk smal" data-doel="evenement">
-        <div class="film feed" data-yt="rfq-OPyRo0s" data-naam="OVMZ">
-          <span class="film-naam" aria-hidden="true">OVMZ</span>
-          <img src="https://i.ytimg.com/vi/rfq-OPyRo0s/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
-          <button class="speel" type="button" aria-label="Speel de video van OVMZ af"></button>
-        </div>
-        <p class="doel">Evenement</p>
-        <h3>OVMZ</h3>
-        <p class="wat">Openbaar vmbo en mavo in Zeist kondigt de open dagen aan. 23 seconden.</p>
-      </article>
-      <article class="werk" data-doel="kennismaking">
-        <div class="film liggend" data-video="media/bakfietsadviseur.mp4" data-naam="De Bakfietsadviseur">
-          <img src="media/bakfietsadviseur-960.jpg" alt="" loading="lazy" width="960" height="540">
-          <button class="speel" type="button" aria-label="Speel de video van De Bakfietsadviseur af"></button>
-        </div>
-        <p class="doel">Kennismaking</p>
-        <h3>De Bakfietsadviseur komt bij je langs</h3>
-        <p class="wat">Een verzekeringsadviseur die zonder provisie werkt en op de bakfiets bij klanten thuis komt. 22 seconden, liggend.</p>
-      </article>
-      <article class="werk" data-doel="kennismaking">
-        <div class="film liggend" data-video="media/muziekwinkel.mp4" data-naam="Muziekwinkel Zeist">
-          <img src="media/muziekwinkel-960.jpg" alt="" loading="lazy" width="960" height="540">
-          <button class="speel" type="button" aria-label="Speel de video van Muziekwinkel Zeist af"></button>
-        </div>
-        <p class="doel">Kennismaking</p>
-        <h3>Muziekwinkel Zeist laat zien wat er te koop is</h3>
-        <p class="wat">Instrumenten kopen, huren en laten repareren, met persoonlijk advies. 22 seconden, liggend.</p>
-      </article>
-      <article class="werk" data-doel="actie">
+      <article class="werk" id="w-fietsenschuur" hidden>
         <div class="film liggend" data-yt="OmEgAXCv6sU" data-naam="Fietsenschuur">
           <span class="film-naam" aria-hidden="true">Fietsenschuur</span>
           <img src="https://i.ytimg.com/vi/OmEgAXCv6sU/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
@@ -645,83 +619,71 @@ let hmVariant = "";
         </div>
         <p class="doel">Actie</p>
         <h3>De Fietsenschuur bracht zijn actie onder de aandacht</h3>
-        <p class="wat">Een Black Friday-actievideo voor website en social media. 20 seconden, liggend.</p>
+        <p class="wat">20 seconden, liggend.</p>
+        <a class="kies" href="#bestellen" data-soort="actie" data-voorbeeld="Fietsenschuur">Ik wil ook een actievideo</a>
       </article>
-      <article class="werk" data-doel="uitleg">
-        <div class="film liggend" data-yt="9g20FWp7MuU" data-naam="DENKDOKTER">
-          <span class="film-naam" aria-hidden="true">DENKDOKTER</span>
-          <img src="https://i.ytimg.com/vi/9g20FWp7MuU/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
-          <button class="speel" type="button" aria-label="Speel de video van DENKDOKTER af"></button>
+      <article class="werk smal" id="w-sinterfair">
+        <div class="film staand knop-boven" data-video="media/sinterfair.mp4" data-naam="Sinterfair Zeist">
+          <img src="media/sinterfair-feed-720.jpg" alt="" loading="lazy" width="576" height="720">
+          <button class="speel" type="button" aria-label="Speel de video van Sinterfair Zeist af"></button>
+        </div>
+        <p class="doel">Evenement</p>
+        <h3>Sinterfair Zeist</h3>
+        <p class="wat">Een gratis dag uit met 275 kramen. 27 seconden.</p>
+        <a class="kies" href="#bestellen" data-soort="evenement" data-voorbeeld="Sinterfair Zeist">Ik wil ook een evenementen&shy;video</a>
+      </article>
+      <article class="werk smal" id="w-bergop">
+        <div class="film feed" data-video="media/bergop.mp4" data-naam="Bureau Bergop">
+          <img src="media/bergop.jpg" alt="" loading="lazy" width="864" height="1080">
+          <button class="speel" type="button" aria-label="Speel de video van Bureau Bergop af"></button>
         </div>
         <p class="doel">Uitleg</p>
-        <h3>DENKDOKTER legt uit: een gedachte is nog geen feit</h3>
-        <p class="wat">Over het onderzoeken van je gedachten. 31 seconden, liggend.</p>
+        <h3>Bureau Bergop</h3>
+        <p class="wat">Getekende scènes, zonder eigen beeld. 25 seconden.</p>
+        <a class="kies" href="#bestellen" data-soort="uitleg" data-voorbeeld="Bureau Bergop">Ik wil ook een uitlegvideo</a>
+      </article>
+      <article class="werk smal" id="w-magh">
+        <div class="film feed" data-video="media/magh.mp4" data-naam="MAgH">
+          <img src="media/magh.jpg" alt="" loading="lazy" width="864" height="1080">
+          <button class="speel" type="button" aria-label="Speel de video van MAgH af"></button>
+        </div>
+        <p class="doel">Bedrijfsvideo</p>
+        <h3>MAgH</h3>
+        <p class="wat">Ondernemers in Bunnik stellen zich voor. 28 seconden.</p>
+        <a class="kies" href="#bestellen" data-soort="bedrijf" data-voorbeeld="MAgH">Ik wil ook een bedrijfsvideo</a>
+      </article>
+      <article class="werk smal" id="w-ovmz">
+        <div class="film feed" data-yt="rfq-OPyRo0s" data-naam="OVMZ">
+          <span class="film-naam" aria-hidden="true">OVMZ</span>
+          <img src="https://i.ytimg.com/vi/rfq-OPyRo0s/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+          <button class="speel" type="button" aria-label="Speel de video van OVMZ af"></button>
+        </div>
+        <p class="doel">Open dag</p>
+        <h3>OVMZ</h3>
+        <p class="wat">De open dagen van een school in Zeist. 23 seconden.</p>
+        <a class="kies" href="#bestellen" data-soort="evenement" data-voorbeeld="OVMZ">Ik wil ook een evenementen&shy;video</a>
       </article>
     </div>
-    <p class="meer"><button class="knop open meer-werk" type="button" id="meerwerk">Toon alle tien voorbeelden</button><a class="tekstlink" href="https://www.youtube.com/@havenmedia_nl" target="_blank" rel="noopener">Meer video's op ons YouTube-kanaal</a></p>
+    <p class="meer niet-land"><a class="tekstlink" href="https://www.youtube.com/@havenmedia_nl" target="_blank" rel="noopener">Meer video's op ons YouTube-kanaal</a></p>
   </div>
 </section>
 
-<section class="deel papier" aria-labelledby="k-toepassingen">
+<section class="deel papier niet-land" aria-labelledby="k-toepassingen">
   <span class="anker" id="toepassingen"></span>
   <div class="maat">
     <div class="deel-kop">
       <h2 id="k-toepassingen">Wat wil jij onder de aandacht brengen?</h2>
-      <p>Je zoekt geen video van dertig seconden. Je wilt dat mensen weten van je actie, je vacature of je open dag. Vertel waar het over gaat, dan maken wij de video.</p>
+      <p>Kies waar je video over gaat. Wij maken er één duidelijke boodschap van.</p>
     </div>
     <div class="deel-inhoud">
-      <ul class="rijen">
-        <li><h3>Actievideo</h3><p>Een aanbieding of seizoensactie die mensen deze week nog moeten zien. Voor Instagram, Facebook en je nieuwsbrief.</p><span class="past">15 of 30 sec</span></li>
-        <li><h3>Vacaturevideo</h3><p>Laat zien wie je zoekt en hoe het is om bij je te werken. Voor je vacaturepagina, LinkedIn en vacaturesites.</p><span class="past">30 sec</span></li>
-        <li><h3>Evenementen&shy;video</h3><p>Kondig je open dag, proeverij of braderie aan, met datum, plek en wat er te doen is.</p><span class="past">15 of 30 sec</span></li>
-        <li><h3>Productvideo</h3><p>Een nieuw product of een nieuwe dienst in beeld, zodat klanten meteen begrijpen wat ze eraan hebben.</p><span class="past">30 of 60 sec</span></li>
-        <li><h3>Bedrijfsvideo</h3><p>Wie je bent, wat je doet en waarom klanten voor je kiezen. Voor je homepage en je pagina over ons.</p><span class="past">30 of 60 sec</span></li>
-        <li><h3>Uitlegvideo</h3><p>Het antwoord op de vraag die je klanten het vaakst stellen. Voor je website en als link in je mail.</p><span class="past">30 of 60 sec</span></li>
-        <li><h3>Seizoensvideo</h3><p>Kerst, de zomer, de start van het schooljaar. Een korte video die past bij het moment.</p><span class="past">15 of 30 sec</span></li>
-        <li><h3>Promotievideo</h3><p>Zet je winkel, praktijk of dienst in de etalage, ook buiten je eigen volgers.</p><span class="past">30 sec</span></li>
-        <li><h3>Advertentie voor social media</h3><p>Eén boodschap in staand of feedformaat, gemaakt om als betaalde advertentie in te zetten.</p><span class="past">15 sec</span></li>
+      <ul class="rijen klik">
+        <li><a href="#bestellen" data-soort="actie" data-bestel="toepassing"><h3>Actievideo</h3><p>Voor een aanbieding of seizoensactie.</p><span class="past">15 of 30 sec</span></a></li>
+        <li><a href="#bestellen" data-soort="vacature" data-bestel="toepassing"><h3>Vacaturevideo</h3><p>Laat zien wie je zoekt.</p><span class="past">30 sec</span></a></li>
+        <li><a href="#bestellen" data-soort="evenement" data-bestel="toepassing"><h3>Evenementen&shy;video</h3><p>Open dag, proeverij of braderie.</p><span class="past">15 of 30 sec</span></a></li>
+        <li><a href="#bestellen" data-soort="product" data-bestel="toepassing"><h3>Productvideo</h3><p>Een nieuw product of een nieuwe dienst.</p><span class="past">30 of 60 sec</span></a></li>
+        <li><a href="#bestellen" data-soort="bedrijf" data-bestel="toepassing"><h3>Bedrijfsvideo</h3><p>Wie je bent en wat je doet.</p><span class="past">30 of 60 sec</span></a></li>
+        <li><a href="#bestellen" data-soort="uitleg" data-bestel="toepassing"><h3>Uitlegvideo</h3><p>Het antwoord op een veelgestelde vraag.</p><span class="past">30 of 60 sec</span></a></li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<section class="deel" aria-labelledby="k-jaar">
-  <div class="maat">
-    <div class="deel-kop">
-      <h2 id="k-jaar">Het hele jaar door iets te vertellen</h2>
-      <p>Een video hoeft geen eenmalig project te zijn. Dit zijn momenten waarvoor je er in jouw branche een kunt bestellen.</p>
-    </div>
-    <div class="deel-inhoud">
-      <div class="rijen twee">
-        <div><h3>Horeca</h3><p>Valentijnsmenu, paasbrunch, zomerterras, nieuwe kaart, kerstarrangement.</p></div>
-        <div><h3>Winkel</h3><p>Nieuwe collectie, productintroductie, uitverkoop, koopzondag, feestdagen.</p></div>
-        <div><h3>Dienstverlening</h3><p>Nieuwe dienst, vacature, veelgestelde vraag, klantverhaal, nieuwe collega.</p></div>
-        <div><h3>Beauty, wellness en sport</h3><p>Nieuwe behandeling, introductieaanbieding, proefles, ledenwerving.</p></div>
-        <div><h3>Winkelcentrum en vereniging</h3><p>Evenement, campagne, ondernemer in beeld, informatie voor bezoekers.</p></div>
-      </div>
-      <p class="naschrift zacht">Bestel je vaker? Dan hoef je je bedrijfsgegevens maar één keer in te vullen.</p>
-    </div>
-  </div>
-</section>
-
-<section class="deel papier" aria-labelledby="k-werkt">
-  <span class="anker" id="zo-werkt-het"></span><span class="anker" id="werkwijze"></span>
-  <div class="maat">
-    <div class="deel-kop">
-      <h2 id="k-werkt">Zo werkt het</h2>
-      <p>Geen afspraken, geen draaidag. Alles gaat online, dus je bent er zelf maar een paar minuten mee bezig.</p>
-    </div>
-    <div class="deel-inhoud">
-      <ol class="stappen">
-        <li><div><h3>Vertel waar het over gaat</h3><p>Je vult het bestelformulier in: wat je bedrijf doet en wat je onder de aandacht wilt brengen. Een paar zinnen is genoeg.</p></div></li>
-        <li><div><h3>Stuur je beeld mee</h3><p>Foto's, korte video's en je logo, zoals je ze hebt. Foto's van je telefoon zijn ook bruikbaar.</p></div></li>
-        <li><div><h3>Wij maken de video</h3><p>We bepalen de boodschap, schrijven de tekst, kiezen het beeld, zetten er muziek onder en sluiten af met een duidelijke oproep. In jouw kleuren en met jouw logo.</p></div></li>
-        <li><div><h3>Je ontvangt je video</h3><p>Binnen 2 tot 3 werkdagen na ontvangst van je bestelling, je beeld en je betaling. Wil je iets anders? Eén correctieronde is inbegrepen.</p></div></li>
-      </ol>
-      <div class="wie">
-        <div><h3>Dit doe jij</h3><ul><li>Het formulier invullen</li><li>Je beeld meesturen</li><li>Online betalen</li></ul></div>
-        <div class="wij"><h3>Dit doen wij</h3><ul><li>Je bedrijf en website bekijken</li><li>De boodschap bepalen</li><li>De tekst schrijven</li><li>Het beeld kiezen</li><li>Je huisstijl verwerken</li><li>Muziek toevoegen</li><li>Afsluiten met een oproep</li><li>Het formaat voor je kanaal</li></ul></div>
-      </div>
     </div>
   </div>
 </section>
@@ -731,45 +693,49 @@ let hmVariant = "";
   <div class="maat">
     <div class="deel-kop">
       <h2 id="k-tarieven">Drie vaste tarieven</h2>
-      <p>Je betaalt per video. Geen offerte, geen abonnement en geen verrassingen achteraf.</p>
-      <a class="knop" href="#bestellen" data-bestel="tarieven">Bestel je video</a>
+      <p>Je betaalt per video. Geen offerte en geen abonnement.</p>
     </div>
     <div class="deel-inhoud">
       <ul class="kaart">
-        <li data-pakket="kort">
+        <li>
           <h3>Kort<small>± 15 seconden</small></h3>
           <p>Eén boodschap: een actie, een aankondiging of een advertentie.</p>
-          <span class="prijs" data-prijs-kort>€ 149</span>
+          <div class="koop"><span class="prijs" data-prijs="kort">€ 149</span><a class="knop klein" href="#bestellen" data-kies="kort" data-bestel="tarieven">Kies Kort</a></div>
         </li>
-        <li class="aanrader" data-pakket="standaard">
+        <li class="aanrader">
           <h3>Standaard<small>± 30 seconden</small><span class="keuze">Onze aanrader</span></h3>
-          <p>Past bij de meeste marketingvideo's: actie, vacature, product of kennismaking.</p>
-          <span class="prijs">€ 199</span>
+          <p>Past bij de meeste video's: actie, vacature, product of evenement.</p>
+          <div class="koop"><span class="prijs" data-prijs="standaard">€ 199</span><a class="knop klein" href="#bestellen" data-kies="standaard" data-bestel="tarieven">Kies Standaard</a></div>
         </li>
-        <li data-pakket="compleet">
+        <li>
           <h3>Compleet<small>± 60 seconden</small></h3>
           <p>Meer ruimte voor uitleg, je team of een rondgang door de zaak.</p>
-          <span class="prijs">€ 299</span>
+          <div class="koop"><span class="prijs" data-prijs="compleet">€ 299</span><a class="knop klein" href="#bestellen" data-kies="compleet" data-bestel="tarieven">Kies Compleet</a></div>
         </li>
       </ul>
-      <p class="voetnoot">Alle prijzen zijn per video in één beeldformaat, exclusief btw en inclusief 1 correctieronde. Dezelfde video in een extra beeldformaat: € 49 per formaat. Betaling bij bestelling via Mollie. Andere lengtes en formaten zijn mogelijk op aanvraag.</p>
-      <div class="inbegrepen">
-        <h3>Bij elke video inbegrepen</h3>
-        <ul>
-          <li>Boodschap en tekst</li>
-          <li>Montage van jouw beeld</li>
-          <li>Je logo en je kleuren</li>
-          <li>Muziek</li>
-          <li>Een slot met een duidelijke oproep</li>
-          <li>1 beeldformaat naar keuze</li>
-          <li>1 correctieronde</li>
-        </ul>
-      </div>
+      <p class="voetnoot">Per video in één beeldformaat, exclusief btw. Inbegrepen: de tekst, de montage, je logo en kleuren, muziek en 1 correctieronde. Dezelfde video in een extra beeldformaat: <span data-extra>€ 49</span>. Een andere lengte nodig? <a href="#bestellen" data-kies="anders" data-bestel="tarieven">Vraag een voorstel aan</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="deel" aria-labelledby="k-waarom">
+<section class="deel papier" aria-labelledby="k-werkt">
+  <span class="anker" id="zo-werkt-het"></span><span class="anker" id="werkwijze"></span>
+  <div class="maat">
+    <div class="deel-kop">
+      <h2 id="k-werkt">Zo werkt het</h2>
+      <p>Alles gaat online. Je bent er zelf een paar minuten mee bezig.</p>
+    </div>
+    <div class="deel-inhoud">
+      <ol class="stappen">
+        <li><div><h3>Kies je video en bestel</h3><p>Je kiest de lengte en het beeldformaat en rekent af. Dat kost je twee minuten.</p></div></li>
+        <li><div><h3>Stuur je verhaal en je beeld</h3><p>Na het betalen krijg je een persoonlijke link. Daar vertel je kort waar het over gaat en stuur je je foto's, video's en logo mee. Telefoonfoto's zijn prima.</p></div></li>
+        <li><div><h3>Wij maken je video</h3><p>We schrijven de tekst, kiezen het beeld en zetten er muziek onder. Binnen 2 tot 3 werkdagen nadat wij je beeld hebben is je video klaar. Eén correctieronde is inbegrepen.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="deel niet-land" aria-labelledby="k-waarom">
   <span class="anker" id="over"></span>
   <div class="maat">
     <figure class="maker">
@@ -777,13 +743,11 @@ let hmVariant = "";
       <blockquote>Jij hoeft geen video-expert te zijn. Stuur je foto's en video's, ik maak er een video van die werkt.<cite>Martijn, Haven Media</cite></blockquote>
     </figure>
     <div class="deel-inhoud">
-      <h2 id="k-waarom">Wat je aan Haven Media hebt</h2>
-      <div class="rijen twee" style="margin-top:34px">
+      <h2 id="k-waarom">Je werkt rechtstreeks met Martijn</h2>
+      <div class="rijen twee" style="margin-top:30px">
+        <div><h3>Eén aanspreekpunt</h3><p>Van bestelling tot video heb je contact met Martijn zelf. Een vraag stel je via WhatsApp of mail.</p></div>
         <div><h3>Je hoeft geen marketeer te zijn</h3><p>Wij maken van jouw verhaal één duidelijke boodschap en schrijven de tekst.</p></div>
-        <div><h3>Geen draaidag, geen filmploeg</h3><p>We werken met het beeld dat je al hebt. Er komt niemand over de vloer.</p></div>
-        <div><h3>Vooraf weet je wat het kost</h3><p>Drie vaste tarieven. Je hoeft geen offerte aan te vragen.</p></div>
-        <div><h3>Snel genoeg voor een actie</h3><p>Binnen 2 tot 3 werkdagen heb je je video.</p></div>
-        <div><h3>Eén aanspreekpunt</h3><p>Je hebt persoonlijk contact met Martijn, van bestelling tot video.</p></div>
+        <div><h3>Voor ondernemers in heel Nederland</h3><p>Winkels, horeca, dienstverleners en verenigingen. Haven Media werkt vanuit de regio Utrecht en alles gaat online.</p></div>
       </div>
     </div>
   </div>
@@ -791,27 +755,21 @@ let hmVariant = "";
 
 <!-- Klantbeoordelingen: dit onderdeel komt hier zodra er echte beoordelingen zijn, met naam en toestemming van de klant. -->
 
-<section class="deel papier" aria-labelledby="k-vragen">
+<section class="deel papier niet-land" aria-labelledby="k-vragen">
   <span class="anker" id="vragen"></span>
   <div class="maat">
     <div class="deel-kop">
       <h2 id="k-vragen">Veelgestelde vragen</h2>
-      <p>Staat je vraag er niet bij? Stuur Martijn een WhatsApp-bericht.</p>
-      <a class="knop open" href="https://wa.me/31639576517?text=VIDEO" target="_blank" rel="noopener" data-wa="vragen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp 06 39 57 65 17</a>
+      <p>Staat je vraag er niet bij? <a href="https://wa.me/31639576517?text=VIDEO" target="_blank" rel="noopener" data-wa="vragen">Stuur Martijn een WhatsApp-bericht</a>.</p>
     </div>
     <div class="deel-inhoud">
       <div class="vragen">
         <details><summary>Ik heb weinig beeldmateriaal. Kan het dan ook?</summary><p>Ja. Een paar goede foto's is vaak genoeg. Is er te weinig beeld, dan vullen we de video aan met getekende scènes en tekst in jouw huisstijl. Kijk maar naar het voorbeeld van Bureau Bergop.</p></details>
         <details><summary>Ik weet niet welke tekst erin moet.</summary><p>Dat hoeft ook niet. Je vertelt in een paar zinnen waar de video over gaat. Wij bepalen de boodschap en schrijven de tekst.</p></details>
-        <details><summary>Kan ik mijn eigen huisstijl gebruiken?</summary><p>Ja. We gebruiken je logo en de kleuren van je website. Stuur je logo mee met je bestelling.</p></details>
-        <details><summary>Kan ik de video als advertentie gebruiken?</summary><p>Ja. Je kunt de video inzetten op je website en social media, ook als betaalde advertentie. Kies het beeldformaat dat bij het kanaal past.</p></details>
-        <details><summary>Welke beeldformaten zijn er?</summary><p>Liggend 16:9 (1920 × 1080 pixels) voor je website en YouTube, feedformaat 4:5 (1080 × 1350) voor Instagram en Facebook, of staand 9:16 (1080 × 1920) voor Reels, Stories en TikTok. Eén formaat is inbegrepen, elk extra formaat kost € 49. Andere lengtes en formaten zijn mogelijk op aanvraag.</p></details>
+        <details><summary>Wanneer ontvang ik mijn video?</summary><p>Binnen 2 tot 3 werkdagen nadat je verhaal en je beeld bij ons binnen zijn. Die stuur je na het bestellen via je persoonlijke link.</p></details>
         <details><summary>Kan ik nog iets laten aanpassen?</summary><p>Ja. Bij elke video is één correctieronde inbegrepen.</p></details>
-        <details><summary>Wanneer ontvang ik mijn video?</summary><p>Binnen 2 tot 3 werkdagen nadat je bestelling, je beeldmateriaal en je betaling binnen zijn.</p></details>
-        <details><summary>Komt er iemand bij mij filmen?</summary><p>Nee. Haven Media maakt de video met het beeldmateriaal dat je zelf aanlevert. Er is geen afspraak of draaidag nodig, het hele proces gaat online.</p></details>
-        <details><summary>Wat kost een video?</summary><p>Een video van ongeveer 15 seconden kost € 149, 30 seconden € 199 en 60 seconden € 299. De prijzen zijn per video in één beeldformaat, exclusief btw en inclusief één correctieronde. Dezelfde video in een extra beeldformaat kost € 49.</p></details>
-        <details><summary>Hoe betaal ik?</summary><p>Je betaalt bij je bestelling, via Mollie.</p></details>
-        <details><summary>Voor wie maakt Haven Media video's?</summary><p>Voor ondernemers, winkels, horeca, dienstverleners en verenigingen. Haven Media werkt vanuit de regio Utrecht voor klanten in heel Nederland, omdat alles online gaat.</p></details>
+        <details><summary>Welk beeldformaat heb ik nodig?</summary><p>Liggend 16:9 voor je website en YouTube, feedformaat 4:5 voor Instagram en Facebook, staand 9:16 voor Reels, Stories en TikTok. Je mag de video ook als betaalde advertentie gebruiken. Weet je het niet, dan kies je bij het bestellen voor advies. Eén formaat is inbegrepen, elk extra formaat kost <span data-extra>€ 49</span>.</p></details>
+        <details><summary>Wat kost een marketingvideo en hoe betaal ik?</summary><p>Een video van ongeveer 15 seconden kost <span data-nu="kort">€ 149</span>, 30 seconden <span data-nu="standaard">€ 199</span> en 60 seconden <span data-nu="compleet">€ 299</span>, exclusief btw. Je betaalt bij het bestellen, veilig via Mollie.</p></details>
       </div>
     </div>
   </div>
@@ -822,66 +780,80 @@ let hmVariant = "";
   <div class="maat">
     <div class="deel-kop">
       <h2 id="k-bestellen">Bestel je video</h2>
-      <p>Vertel waar het over gaat en stuur je beeld mee. Meer hebben we niet nodig om te beginnen.</p>
-      <ul class="zekerheden">
-        <li>Vaste prijs, vanaf € 149 excl. btw</li>
-        <li>Je video binnen 2 tot 3 werkdagen</li>
-        <li>1 correctieronde inbegrepen</li>
-        <li>Veilig betalen via Mollie</li>
-      </ul>
+      <p>Kies je video en reken af. Je verhaal en je beeld stuur je daarna, via je persoonlijke link.</p>
       <div class="overleg">
         <p><b>Eerst even overleggen?</b> Stuur Martijn een berichtje, dan denkt hij met je mee.</p>
-        <a class="knop open" href="https://wa.me/31639576517?text=VIDEO" target="_blank" rel="noopener" data-wa="bestellen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp 06 39 57 65 17</a>
+        <a class="knop open" href="https://wa.me/31639576517?text=VIDEO" target="_blank" rel="noopener" data-wa="bestellen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
         <a class="mail" href="mailto:info@havenmedia.nl">info@havenmedia.nl</a>
+        <a class="mail alleen-land" href="./#vragen">Veelgestelde vragen en meer voorbeelden</a>
       </div>
     </div>
     <div class="deel-inhoud">
       <form id="form" novalidate>
         <fieldset id="stap1">
-          <legend class="sr">Stap 1 van 2: je video</legend>
-          <div class="stapkop" aria-hidden="true"><b>Je video</b><span>Stap 1 van 2</span></div>
+          <legend class="sr">Stap 1 van 2: kies je video</legend>
+          <div class="stapkop" aria-hidden="true"><b>Kies je video</b><span>Stap 1 van 2</span></div>
+
+          <fieldset class="groep" id="soortkeuze">
+            <legend>Waar gaat je video over? <small>(mag je overslaan)</small></legend>
+            <div class="soorten">
+              <label><input type="radio" name="toepassing" value="actie"><span>Actie of aanbieding</span></label>
+              <label><input type="radio" name="toepassing" value="vacature"><span>Vacature</span></label>
+              <label><input type="radio" name="toepassing" value="evenement"><span>Evenement</span></label>
+              <label><input type="radio" name="toepassing" value="product"><span>Product of dienst</span></label>
+              <label><input type="radio" name="toepassing" value="bedrijf"><span>Mijn bedrijf</span></label>
+              <label><input type="radio" name="toepassing" value="uitleg"><span>Uitleg</span></label>
+              <label><input type="radio" name="toepassing" value="anders"><span>Iets anders</span></label>
+            </div>
+          </fieldset>
 
           <fieldset class="groep" id="pakketkeuze">
-            <legend>Pakket</legend>
+            <legend>Lengte</legend>
             <div class="keuzes">
-              <label><input type="radio" name="pakket" value="kort" data-prijs="149" required><span><b>Kort</b>, ± 15 seconden<small>Eén boodschap: een actie, een aankondiging of een advertentie.</small></span><span class="bedrag" data-bedrag-kort>€ 149</span></label>
-              <label><input type="radio" name="pakket" value="standaard" data-prijs="199"><span><b>Standaard</b>, ± 30 seconden<small>Past bij de meeste marketingvideo's. Onze aanrader.</small></span><span class="bedrag">€ 199</span></label>
-              <label><input type="radio" name="pakket" value="compleet" data-prijs="299"><span><b>Compleet</b>, ± 60 seconden<small>Meer ruimte voor uitleg, je team of een rondgang.</small></span><span class="bedrag">€ 299</span></label>
-              <label><input type="radio" name="pakket" value="anders" data-anders="1"><span><b>Andere lengte of formaten</b><small>Je ontvangt eerst een voorstel.</small></span><span class="bedrag" style="font:400 16px/1.2 var(--tekst)">op aanvraag</span></label>
+              <label><input type="radio" name="pakket" value="kort" required><span><b>Kort</b>, ± 15 sec<small>Eén boodschap: een actie, een aankondiging of een advertentie.</small></span><span class="bedrag" data-prijs="kort">€ 149</span></label>
+              <label><input type="radio" name="pakket" value="standaard"><span><b>Standaard</b>, ± 30 sec<small>Past bij de meeste video's. Onze aanrader.</small></span><span class="bedrag" data-prijs="standaard">€ 199</span></label>
+              <label><input type="radio" name="pakket" value="compleet"><span><b>Compleet</b>, ± 60 sec<small>Meer ruimte voor uitleg, je team of een rondgang.</small></span><span class="bedrag" data-prijs="compleet">€ 299</span></label>
+              <label><input type="radio" name="pakket" value="anders"><span><b>Andere lengte</b><small>Je ontvangt eerst een voorstel.</small></span><span class="bedrag aanvraag">op aanvraag</span></label>
             </div>
           </fieldset>
 
           <fieldset class="groep" id="formaatkeuze">
-            <legend>Beeldformaat <small id="fhint">Kies eerst een pakket</small></legend>
+            <legend>Beeldformaat <small id="fhint">1 formaat inbegrepen, elk extra formaat € 49</small></legend>
             <div class="formaten">
               <label><input type="checkbox" name="formaat[]" value="Liggend 16:9"><span><b>Liggend 16:9</b>Website, YouTube</span><i style="width:44px;height:25px"></i></label>
               <label><input type="checkbox" name="formaat[]" value="Feed 4:5"><span><b>Feed 4:5</b>Instagram, Facebook</span><i style="width:28px;height:35px"></i></label>
               <label><input type="checkbox" name="formaat[]" value="Staand 9:16"><span><b>Staand 9:16</b>Reels, Stories, TikTok</span><i style="width:22px;height:39px"></i></label>
             </div>
+            <label class="vink advies"><input type="checkbox" name="formaat[]" value="Advies gevraagd" id="advies"><span>Weet ik nog niet. Adviseer mij welk formaat bij mijn kanaal past.</span></label>
           </fieldset>
 
-          <label class="veld"><span>Wat wil je onder de aandacht brengen?</span><textarea name="onderwerp" id="onderwerp" required placeholder="Bijvoorbeeld een nieuwe aanbieding, een vacature, een evenement of je bedrijf in het algemeen. Wat moeten mensen weten, en wat wil je dat ze daarna doen?"></textarea></label>
-          <label class="veld"><span>Wat doet je bedrijf, en voor wie?</span><textarea name="beschrijving" id="beschrijving" required style="min-height:84px" placeholder="Een paar zinnen is genoeg."></textarea></label>
+          <label class="veld" id="andersveld" hidden><span>Wat heb je nodig?</span><textarea name="wensen" id="wensen" placeholder="Bijvoorbeeld een video van 45 seconden, of een serie van drie korte video's."></textarea></label>
 
-          <div class="veld">
-            <span id="uploadlabel">Foto's en video's meesturen</span>
-            <label class="sleep" for="bestanden" id="sleep"><b>Kies bestanden</b> of sleep ze hierheen<small>Foto's en eventueel korte video's van je bedrijf, je logo mag er ook bij. Samen maximaal 200 MB.</small></label>
-            <input class="sr" id="bestanden" name="bestanden[]" type="file" accept="image/*,video/*,.heic,.pdf" multiple aria-labelledby="uploadlabel">
-            <ul class="bestanden" id="lijst"></ul>
-          </div>
+          <details class="alvast" id="alvast">
+            <summary>Ik heb mijn verhaal en beeld al klaar</summary>
+            <p class="klein zacht">Dit hoeft nu niet. Na het betalen krijg je een persoonlijke link om alles te sturen.</p>
+            <label class="veld"><span>Wat wil je onder de aandacht brengen?</span><textarea name="onderwerp" id="onderwerp" placeholder="Wat moeten mensen weten, en wat wil je dat ze daarna doen? Een paar zinnen is genoeg."></textarea></label>
+            <div class="veld">
+              <span id="uploadlabel">Foto's en video's meesturen</span>
+              <label class="sleep" for="bestanden" id="sleep"><b>Kies bestanden</b> of sleep ze hierheen<small>Foto's, korte video's en je logo. Samen maximaal 200 MB.</small></label>
+              <input class="sr" id="bestanden" name="bestanden[]" type="file" accept="image/*,video/*,.heic,.pdf" multiple aria-labelledby="uploadlabel">
+              <ul class="bestanden" id="lijst"></ul>
+            </div>
+            <label class="vink"><input type="checkbox" name="toestemming" value="ja" id="toestemming"><span>Ik geef Haven Media toestemming om mijn aangeleverde materialen, teksten, afbeeldingen en foto's te gebruiken voor het maken van de video. Ik verklaar dat ik dit materiaal mag gebruiken en dat de personen die herkenbaar in beeld zijn daarmee akkoord zijn.</span></label>
+            <label class="vink"><input type="checkbox" name="promotie" value="ja"><span>Haven Media mag de gemaakte video ook als voorbeeld laten zien op de website en op social media. Dit is vrijwillig.</span></label>
+          </details>
 
           <p class="totaal" data-totaal hidden></p>
-          <div class="onder-knop"><button class="knop breed" type="button" id="verder">Verder naar je gegevens</button></div>
           <div class="melding" id="melding1" role="alert"></div>
+          <div class="onder-knop"><button class="knop breed" type="button" id="verder">Verder naar bestellen</button></div>
         </fieldset>
 
         <fieldset id="stap2">
-          <legend class="sr">Stap 2 van 2: je gegevens</legend>
-          <div class="stapkop" aria-hidden="true"><b>Je gegevens</b><span>Stap 2 van 2</span></div>
-          <p class="samenvatting" id="samenvatting" hidden><span id="samentekst"></span><button class="tekstlink" type="button" id="terug" style="font-size:17px">Wijzig</button></p>
+          <legend class="sr">Stap 2 van 2: bestel en betaal</legend>
+          <div class="stapkop" aria-hidden="true"><b>Bestel en betaal</b><span>Stap 2 van 2</span></div>
+          <p class="samenvatting" id="samenvatting"><span id="samentekst"></span><button class="tekstlink" type="button" id="terug">Wijzig</button></p>
           <div class="duo">
             <label class="veld"><span>Bedrijfsnaam</span><input type="text" name="bedrijf" autocomplete="organization" required></label>
-            <label class="veld"><span>Webadres <small>(optioneel)</small></span><input name="webadres" type="text" inputmode="url" autocomplete="url" placeholder="www.jouwbedrijf.nl"></label>
             <label class="veld"><span>Je naam</span><input type="text" name="naam" autocomplete="name" required></label>
             <label class="veld"><span>E-mailadres</span><input name="email" type="email" autocomplete="email" required></label>
             <label class="veld"><span>Straat en huisnummer</span><input type="text" name="adres" autocomplete="street-address" required></label>
@@ -899,15 +871,18 @@ let hmVariant = "";
             <p class="melding" id="kmelding" role="status"></p>
           </details>
 
-          <label class="vink"><input type="checkbox" name="toestemming" value="ja" required><span>Ik geef Haven Media toestemming om mijn aangeleverde materialen, teksten, afbeeldingen en foto's te gebruiken voor het maken van de video. Ik verklaar dat ik dit materiaal mag gebruiken en dat de personen die herkenbaar in beeld zijn daarmee akkoord zijn.</span></label>
-          <label class="vink"><input type="checkbox" name="promotie" value="ja" checked><span>Haven Media mag de gemaakte video's ook gebruiken ter promotie van Haven Media, bijvoorbeeld als voorbeeld op de website en op social media.</span></label>
-          <label class="vink"><input type="checkbox" id="onthoud"><span>Onthoud mijn bedrijfsgegevens op dit apparaat, zodat ik ze bij een volgende bestelling niet opnieuw hoef in te vullen.</span></label>
+          <label class="vink"><input type="checkbox" id="onthoud"><span>Onthoud mijn bedrijfsgegevens op dit apparaat voor een volgende bestelling.</span></label>
           <input class="honing" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <p class="totaal" data-totaal hidden></p>
-          <div class="onder-knop"><button class="knop breed" type="submit" id="verstuur">Bestellen en betalen</button></div>
+          <ol class="vervolg" id="vervolg">
+            <li>Je betaalt veilig via Mollie.</li>
+            <li>Je krijgt meteen je persoonlijke link en stuurt je verhaal en je beeld.</li>
+            <li>Binnen 2 tot 3 werkdagen daarna heb je je video.</li>
+          </ol>
           <div class="melding" id="melding2" role="alert"></div>
-          <p class="notitie">Je betaalt bij bestelling, veilig via Mollie. Je krijgt direct een bevestiging per e-mail; niets ontvangen, kijk dan in je spammap. Hoe we met je gegevens omgaan lees je in de <a href="#privacyverklaring" data-privacy>privacyverklaring</a>.</p>
+          <div class="onder-knop"><button class="knop breed" type="submit" id="verstuur">Bestellen en betalen</button></div>
+          <p class="notitie">Je krijgt direct een bevestiging per e-mail. Niets ontvangen? Kijk dan in je spammap. Hoe we met je gegevens omgaan lees je in de <a href="#privacyverklaring" data-privacy>privacyverklaring</a>.</p>
         </fieldset>
         <noscript><p class="melding fout">Voor het bestelformulier is JavaScript nodig. Bestellen kan ook via WhatsApp op 06 39 57 65 17 of via info@havenmedia.nl.</p></noscript>
       </form>
@@ -920,18 +895,29 @@ let hmVariant = "";
   <div class="maat">
     <a href="#top" aria-label="Haven Media, naar boven"><img src="media/logo-wit.png?v=2" alt="Haven Media" width="294" height="52" loading="lazy"></a>
     <div class="links">
+      <a class="alleen-land" href="./">Hele website</a>
       <a href="https://www.youtube.com/@havenmedia_nl" target="_blank" rel="noopener">YouTube</a>
       <a href="https://wa.me/31639576517?text=VIDEO" target="_blank" rel="noopener" data-wa="voet">WhatsApp</a>
       <a href="mailto:info@havenmedia.nl">info@havenmedia.nl</a>
       <a href="#privacyverklaring" data-privacy>Privacyverklaring</a>
+      <button class="voetknop" type="button" data-meten-keuze hidden>Cookiekeuze</button>
     </div>
     <div>© <span id="jaar"></span> Haven Media · Marketingvideo's voor ondernemers, vanuit de regio Utrecht voor heel Nederland<br>KvK 96437197 · Btw NL005211417B21</div>
   </div>
 </footer>
 
 <div class="balk" id="balk">
-  <a class="knop" href="#bestellen" data-bestel="balk">Bestel je video, vanaf € 149</a>
+  <a class="knop" href="#bestellen" data-bestel="balk">Bestel je video, vanaf <span data-vanaf>€ 149</span></a>
   <a class="knop open wa" href="https://wa.me/31639576517?text=VIDEO" target="_blank" rel="noopener" data-wa="balk" aria-label="Stuur een WhatsApp-bericht aan Haven Media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+</div>
+
+<!-- Vraag om toestemming voor het meten van advertenties. Verschijnt alleen als er op de server een Meta Pixel is ingesteld. -->
+<div class="metenbalk" id="metenbalk" role="region" aria-label="Toestemming voor meten" hidden>
+  <p><b>Mogen we meten of onze advertenties werken?</b> Daarvoor plaatst Meta (Facebook en Instagram) cookies. Zeg je nee, dan werkt de site precies hetzelfde. <a href="#privacyverklaring" data-privacy>Meer uitleg</a></p>
+  <div class="knoppen">
+    <button class="knop klein open" type="button" data-meten="nee">Nee, liever niet</button>
+    <button class="knop klein open" type="button" data-meten="ja">Ja, dat mag</button>
+  </div>
 </div>
 
 <dialog id="privacyverklaring" aria-labelledby="pv-titel">
@@ -941,9 +927,9 @@ let hmVariant = "";
   <h3>Wie zijn wij</h3>
   <p>Haven Media is ingeschreven bij de Kamer van Koophandel onder nummer 96437197. Voor vragen over je gegevens mail je naar <a href="mailto:info@havenmedia.nl">info@havenmedia.nl</a>.</p>
   <h3>Welke gegevens we gebruiken</h3>
-  <p>De gegevens die je zelf invult in het bestelformulier: je naam, bedrijfsnaam, webadres, e-mailadres, factuuradres, eventueel je btw-nummer, je beschrijvingen en de foto's en video's die je uploadt. De betaling verloopt via Mollie; Mollie verwerkt daarvoor je betaalgegevens.</p>
+  <p>De gegevens die je zelf invult bij het bestellen en aanleveren: je naam, bedrijfsnaam, webadres, e-mailadres, factuuradres, eventueel je btw-nummer, je beschrijvingen en de foto's en video's die je uploadt. De betaling verloopt via Mollie; Mollie verwerkt daarvoor je betaalgegevens.</p>
   <h3>Waarvoor we ze gebruiken</h3>
-  <p>Om je video te maken, contact met je te hebben over je bestelling en onze administratie te voeren. De gemaakte video gebruiken we alleen voor onze eigen promotie als je daar in het formulier toestemming voor geeft. Die toestemming kun je altijd intrekken.</p>
+  <p>Om je video te maken, contact met je te hebben over je bestelling en onze administratie te voeren. De gemaakte video gebruiken we alleen voor onze eigen promotie als je daar zelf toestemming voor geeft. Die toestemming kun je altijd intrekken.</p>
   <h3>Met wie we ze delen</h3>
   <p>Alleen met partijen die nodig zijn om je bestelling uit te voeren: onze betaalprovider Mollie, ons facturatieprogramma WeFact en de leveranciers van hosting, opslag en de software waarmee we de video maken. We verkopen je gegevens niet.</p>
   <h3>Hoe lang we ze bewaren</h3>
@@ -951,60 +937,107 @@ let hmVariant = "";
   <h3>Jouw rechten</h3>
   <p>Je kunt je gegevens inzien, laten aanpassen of laten verwijderen. Stuur daarvoor een mail. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
   <h3>Cookies en meten</h3>
-  <p>Deze website gebruikt geen tracking-cookies. We tellen wel hoe vaak de pagina en de knoppen worden gebruikt. Dat gebeurt zonder cookies en zonder gegevens die naar jou te herleiden zijn: we slaan geen IP-adres op.</p>
-  <p>Kies je in het bestelformulier voor het onthouden van je bedrijfsgegevens, dan bewaart je eigen browser die op jouw apparaat. Wij ontvangen ze pas als je een bestelling plaatst. Je kunt ze altijd wissen in het formulier.</p>
-  <p>Om misbruik te voorkomen houdt de server bij hoe vaak vanaf één verbinding een kortingscode wordt geprobeerd. Daarvoor bewaren we geen IP-adres, alleen een onomkeerbare code ervan, hooguit een dag.</p>
+  <p>We tellen hoe vaak de pagina en de knoppen worden gebruikt. Dat gebeurt zonder cookies en zonder gegevens die naar jou te herleiden zijn: we slaan geen IP-adres op.</p>
+  <p>Kom je via een advertentie of een link met een campagnecode, dan onthoudt je browser die code tot je het tabblad sluit. Bestel je, dan bewaren we bij je bestelling via welke advertentie je kwam. Zo zien we welke advertenties werken.</p>
+  <p>Alleen als je daar op de site ja op zegt, gebruiken we de Meta Pixel. Meta (Facebook en Instagram) plaatst dan cookies en ziet welke pagina's je bekijkt en of je bestelt. Na een betaling geven we in dat geval ook vanaf onze server door dat er besteld is, met het bedrag en een onleesbaar gemaakte versie van je e-mailadres. Zeg je nee, dan gebeurt dit niet. Je keuze pas je aan via Cookiekeuze onderaan de pagina.</p>
+  <p>Kies je in het bestelformulier voor het onthouden van je bedrijfsgegevens, dan bewaart je eigen browser die op jouw apparaat. Wij ontvangen ze pas als je een bestelling plaatst.</p>
+  <p>Om misbruik te voorkomen houdt de server bij hoe vaak vanaf één verbinding wordt besteld of een kortingscode wordt geprobeerd. Daarvoor bewaren we geen IP-adres, alleen een onomkeerbare code ervan, hooguit een dag.</p>
   <p>Een deel van de voorbeeldvideo's staat op YouTube. De voorbeeldplaatjes daarvan worden bij Google opgehaald. De video zelf laadt pas als je op afspelen klikt.</p>
 </dialog>
 
 <script>
-/* Instellingen. De adressen en bedragen zijn gelijk aan de vorige versie van de site. */
+/* Instellingen. De adressen zijn gelijk aan de vorige versie van de site. */
 const FORM_ENDPOINT = "bestel.php";
 const KORTING_ENDPOINT = "korting.php";
-const BTW = 0.21, MAX_UPLOAD_MB = 200;
-/* Meerprijs voor dezelfde video in een extra formaat, excl. btw. */
-const EXTRA_FORMAAT = 49;
-/* Tijdelijke actie. Moet gelijk zijn aan hm-data/actie.php op de server. Na de einddatum verdwijnt alles vanzelf. */
-const ACTIE = { naam: "Black Friday", pakket: "kort", prijs: 99, van: 149, tot: "2026-11-30" };
+/* Prijzen en acties komen van de server (prijzen.php), zodat de pagina altijd hetzelfde bedrag toont als de betaling.
+   De bedragen hieronder zijn de reguliere tarieven; ze gelden alleen als ophalen niet lukt. */
+const PRIJZEN_ENDPOINT = "prijzen.php";
+const PRIJS = { kort: 149, standaard: 199, compleet: 299 }, NU = { kort: 149, standaard: 199, compleet: 299 };
+let EXTRA_FORMAAT = 49, BTW = 0.21;
+const MAX_UPLOAD_MB = 200;
 /* Anoniem tellen van bezoek en klikken, zonder cookies. Leeg laten om niet te meten. */
 const MEET_ENDPOINT = "meet.php";
-/* Zet op true zodra bestel.php het veld "herkomst" (de UTM-codes van de advertentie) verwerkt. */
-const HERKOMST_MEESTUREN = false;
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const euro = v => (Math.round(v * 100) / 100).toFixed(2).replace(".", ",").replace(",00", "");
+const bedrag = v => "€ " + euro(v);
 /* tekst die van de server komt wordt als gewone tekst getoond, nooit als opmaak of script */
 const schoon = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* doorsturen na het bestellen mag alleen naar een beveiligd adres of naar de eigen site */
 const veiligAdres = u => { try { const d = new URL(u, location.href); return d.protocol === "https:" || d.origin === location.origin ? d.href : null; } catch { return null; } };
-/* bestanden die nooit beeldmateriaal zijn; de server hoort dit ook zelf te controleren */
+/* bestanden die nooit beeldmateriaal zijn; de server controleert dit ook zelf */
 const GEEN_BEELD = /\.(php\d?|phtml|phar|exe|msi|bat|cmd|com|scr|sh|js|mjs|html?|jar|py|pl|cgi|aspx?|jsp|htaccess)$/i;
+const Q = new URLSearchParams(location.search);
 
-/* herkomst en meten */
-const utm = (() => { const q = new URLSearchParams(location.search), o = {}; ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(k => { const v = q.get(k); if (v) o[k] = v.slice(0, 60); }); return o; })();
+/* Herkomst: via welke advertentie of site kwam deze bezoeker. Gaat mee met de bestelling, zonder persoonsgegevens.
+   De browser onthoudt dit tot het tabblad sluit, zodat het ook klopt na doorklikken of verversen. */
+const herkomst = (() => {
+  const SLEUTEL = "hm-herkomst", pak = (o, k, v) => { if (v) o[k] = String(v).slice(0, 150); };
+  let h = {};
+  try { h = JSON.parse(sessionStorage.getItem(SLEUTEL) || "{}") || {}; } catch { }
+  const nieuw = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(k => pak(nieuw, k, Q.get(k)));
+  pak(nieuw, "advertentie", Q.get("ad_id")); pak(nieuw, "advertentieset", Q.get("adset_id")); pak(nieuw, "campagne", Q.get("campaign_id"));
+  if (Object.keys(nieuw).length || !h.binnen) {
+    h = nieuw;
+    pak(h, "variant", hmVariant);
+    pak(h, "landingspagina", location.pathname + (hmVariant ? "?v=" + hmVariant : ""));
+    try { if (document.referrer) { const r = new URL(document.referrer); if (r.host !== location.host) pak(h, "verwijzer", r.host); } } catch { }
+    if (!h.verwijzer && Q.has("fbclid")) h.verwijzer = "facebook of instagram";
+    h.binnen = new Date().toISOString().slice(0, 16);
+    try { sessionStorage.setItem(SLEUTEL, JSON.stringify(h)); } catch { }
+  }
+  return h;
+})();
+
+/* eigen telling, zonder cookies */
 const nietMeten = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
 function meet(naam, detail) {
   if (!MEET_ENDPOINT || nietMeten || !navigator.sendBeacon) return;
   const d = new FormData(); d.append("e", naam);
   if (detail) d.append("d", String(detail).slice(0, 60));
-  for (const k in utm) d.append(k, utm[k]);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(k => { if (herkomst[k]) d.append(k, herkomst[k].slice(0, 60)); });
+  if (hmVariant) d.append("v", hmVariant);
   try { navigator.sendBeacon(MEET_ENDPOINT, d); } catch { }
 }
+
+/* Meta Pixel: alleen als er op de server een Pixel is ingesteld en de bezoeker ja heeft gezegd. */
+let metaAan = false, pixelId = "";
+function fb(naam, gegevens, eigen) { if (!metaAan || !window.fbq) return; try { window.fbq(eigen ? "trackCustom" : "track", naam, gegevens || {}); } catch { } }
+function metaStart() {
+  if (metaAan || !pixelId) return;
+  if (!window.fbq) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", pixelId);
+  } else window.fbq("consent", "grant");
+  metaAan = true; fb("PageView");
+}
+function metaKlaar(id) {
+  pixelId = /^\d{5,20}$/.test(String(id)) ? String(id) : "";
+  if (!pixelId || nietMeten) return;
+  const balk = $("#metenbalk"), opslag = "hm-meten";
+  let keuze = ""; try { keuze = localStorage.getItem(opslag) || ""; } catch { }
+  if (keuze === "ja") metaStart(); else if (keuze !== "nee") balk.hidden = false;
+  $$("[data-meten-keuze]").forEach(k => { k.hidden = false; k.addEventListener("click", () => { balk.hidden = false; $("button", balk).focus(); }); });
+  $$("[data-meten]", balk).forEach(k => k.addEventListener("click", () => {
+    const ja = k.dataset.meten === "ja";
+    try { localStorage.setItem(opslag, ja ? "ja" : "nee"); } catch { }
+    balk.hidden = true; meet("toestemming", ja ? "ja" : "nee");
+    if (ja) metaStart(); else if (metaAan) { metaAan = false; try { window.fbq("consent", "revoke"); } catch { } }
+  }));
+}
+const koekje = n => { const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; };
+
 meet("bezoek", hmVariant);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-bestel]"); if (b) meet("bestelknop", b.dataset.bestel);
-  const w = e.target.closest("[data-wa]"); if (w) meet("whatsapp", w.dataset.wa);
+  const v = e.target.closest("[data-voorbeeld]"); if (v) meet("voorbeeldknop", v.dataset.voorbeeld);
+  const w = e.target.closest("[data-wa]"); if (w) { meet("whatsapp", w.dataset.wa); fb("Contact"); }
 });
-
-/* tijdelijke actie */
-const actieLoopt = (() => { const d = new Date(), v = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return v <= ACTIE.tot; })();
-if (actieLoopt) {
-  const eind = new Date(ACTIE.tot + "T23:59:59"), maand = eind.toLocaleDateString("nl-NL", { day: "numeric", month: "long" });
-  $("#actietekst").innerHTML = "<b>" + ACTIE.naam + ":</b> video van 15 sec voor <b>€ " + ACTIE.prijs + "</b> (normaal € " + ACTIE.van + "), t/m " + maand;
-  $("#actiebalk").hidden = false;
-  $("[data-prijs-kort]").innerHTML = "<s>€ " + ACTIE.van + "</s>€ " + ACTIE.prijs;
-  $("[data-bedrag-kort]").innerHTML = "<s>€ " + ACTIE.van + "</s>€ " + ACTIE.prijs;
-  $('input[name="pakket"][value="' + ACTIE.pakket + '"]').dataset.prijs = ACTIE.prijs;
+/* tarieven in beeld: een keer tellen */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => { if (es.some(en => en.isIntersecting)) { io.disconnect(); meet("tarieven", hmVariant); fb("ViewContent", { content_name: "Tarieven", content_category: "Marketingvideo" }); } }, { threshold: .4 });
+  io.observe($(".kaart"));
 }
 
 /* video's: laden pas bij een klik */
@@ -1029,7 +1062,7 @@ function speel(film) {
   el.className = "speler"; film.appendChild(el); film.classList.add("speelt");
   if (el.play) el.play().catch(() => { });
   if (!film.dataset.yt) el.focus({ preventScroll: true });
-  meet("video", film.dataset.naam);
+  meet("video", film.dataset.naam); fb("VideoAfgespeeld", { video: film.dataset.naam }, true);
 }
 document.addEventListener("click", e => { const k = e.target.closest(".speel"); if (k) speel(k.closest(".film")); });
 
@@ -1048,41 +1081,39 @@ document.addEventListener("click", e => { const k = e.target.closest(".speel"); 
   if (document.readyState === "complete") setTimeout(start, 600); else addEventListener("load", () => setTimeout(start, 600));
 })();
 
-/* voorbeelden per doel */
-const werken = $("#werken"), meerwerk = $("#meerwerk");
-/* voorbeelden die bij de advertentie passen komen vooraan te staan */
-const werkVolgorde = $$("#werken .werk");
-function ordenVoorbeelden(doel) { [...werkVolgorde.filter(w => doel && w.dataset.doel === doel), ...werkVolgorde.filter(w => !doel || w.dataset.doel !== doel)].forEach(w => werken.appendChild(w)); }
-if (hmVariant && VARIANTEN[hmVariant].doel) ordenVoorbeelden(VARIANTEN[hmVariant].doel);
-const toonAlles = () => { werken.classList.remove("ingekort"); meerwerk.hidden = true; };
-meerwerk.addEventListener("click", toonAlles);
-$$(".kiezers button").forEach(b => b.addEventListener("click", () => {
-  toonAlles();
-  $$(".kiezers button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  const d = b.dataset.doel;
-  $$("#werken .werk").forEach(w => {
-    const toon = d === "alles" || w.dataset.doel === d; w.hidden = !toon;
-    if (!toon) { const f = $(".film.speelt", w); if (f) { $(".speler", f).remove(); f.classList.remove("speelt"); } }
-  });
-}));
+/* korte pagina voor een advertentie: alleen de voorbeelden die erbij passen, in die volgorde */
+if (hmVariant) {
+  const werken = $("#werken"), toon = VARIANTEN[hmVariant].toon || [];
+  $$(".werk", werken).forEach(w => { w.hidden = !toon.includes(w.id.slice(2)); });
+  toon.forEach(naam => { const w = $("#w-" + naam); if (w) werken.appendChild(w); });
+}
 
 /* bestelformulier */
 const form = $("#form"), stap1 = $("#stap1"), stap2 = $("#stap2");
-const pakketten = $$('input[name="pakket"]'), formaten = $$('input[name="formaat[]"]');
-const fhint = $("#fhint"), totalen = $$("[data-totaal]"), verstuur = $("#verstuur");
-const fileInput = $("#bestanden"), lijst = $("#lijst"), sleep = $("#sleep");
+const pakketten = $$('input[name="pakket"]'), soorten = $$('input[name="toepassing"]');
+const advies = $("#advies"), formaten = $$('input[name="formaat[]"]').filter(b => b !== advies);
+const fhint = $("#fhint"), totalen = $$("[data-totaal]"), verstuur = $("#verstuur"), verder = $("#verder");
+const fileInput = $("#bestanden"), lijst = $("#lijst"), sleep = $("#sleep"), alvast = $("#alvast");
 const kveld = $("#kortingscode"), kmeld = $("#kmelding"), kblok = $("#kcodeblok");
 let korting = null, pakketGemeten = "";
 
+/* Elke verzending krijgt een eigen sleutel. Twee keer klikken of een haperende verbinding geeft zo nooit twee bestellingen.
+   Verandert de klant daarna iets, dan is het een nieuwe verzending met een nieuwe sleutel. */
+const nieuweSleutel = () => { const b = new Uint8Array(16); crypto.getRandomValues(b); return [...b].map(x => x.toString(16).padStart(2, "0")).join(""); };
+let sleutel = nieuweSleutel(), verzonden = false;
+["input", "change"].forEach(t => form.addEventListener(t, () => { if (verzonden) { sleutel = nieuweSleutel(); verzonden = false; } }));
+
 const gekozen = () => pakketten.find(p => p.checked) || null;
+const gekozenFormaten = () => advies.checked ? [advies.value] : formaten.filter(b => b.checked).map(b => b.value);
 function reken() {
-  const p = gekozen(), prijs = p ? +(p.dataset.prijs || 0) : 0, anders = !!(p && p.dataset.anders);
-  if (!p) { formaten.forEach(b => { b.checked = false; b.disabled = true; }); fhint.textContent = "Kies eerst een pakket"; totalen.forEach(t => t.hidden = true); return null; }
-  formaten.forEach(b => b.disabled = false);
+  const p = gekozen(), anders = !!(p && p.value === "anders");
+  $("#andersveld").hidden = !anders; $("#vervolg").hidden = anders;
   verstuur.textContent = anders ? "Verstuur je aanvraag" : "Bestellen en betalen";
-  if (anders) { fhint.textContent = "Kies wat je nodig hebt en licht toe in je bericht"; totalen.forEach(t => { t.hidden = false; t.innerHTML = "<strong>Prijs op aanvraag</strong>Je ontvangt eerst een voorstel."; }); return { anders: true }; }
-  fhint.textContent = "1 formaat inbegrepen, elk extra formaat € " + EXTRA_FORMAAT;
-  const n = formaten.filter(b => b.checked).length, extra = Math.max(0, n - 1), som = prijs + extra * EXTRA_FORMAAT;
+  verder.textContent = anders ? "Verder naar je gegevens" : "Verder naar bestellen";
+  fhint.textContent = anders ? "Kies wat je nodig hebt" : "1 formaat inbegrepen, elk extra formaat " + bedrag(EXTRA_FORMAAT);
+  if (!p) { totalen.forEach(t => t.hidden = true); return null; }
+  if (anders) { totalen.forEach(t => { t.hidden = false; t.innerHTML = "<strong>Prijs op aanvraag</strong>Je ontvangt eerst een voorstel."; }); return { anders: true }; }
+  const prijs = NU[p.value], n = gekozenFormaten().length, extra = Math.max(0, n - 1), som = prijs + extra * EXTRA_FORMAAT;
   let netto = som, ktekst = "";
   if (korting) {
     const waarde = Number(korting.waarde) || 0;
@@ -1090,15 +1121,56 @@ function reken() {
     netto = som - kb; ktekst = "<br>Kortingscode " + schoon(korting.code) + ": " + schoon(korting.label) + ", − € " + euro(kb) + " excl. btw";
   }
   const incl = (netto * (1 + BTW)).toFixed(2).replace(".", ",");
-  const html = "<strong>Totaal € " + euro(netto) + "</strong>excl. btw, € " + incl + " incl. btw" + (extra ? " (video € " + prijs + " + " + extra + (extra > 1 ? " extra formaten" : " extra formaat") + " € " + extra * EXTRA_FORMAAT + ")" : "") + ktekst;
+  const html = "<strong>Totaal € " + euro(netto) + "</strong>excl. btw, € " + incl + " incl. btw" + (extra ? " (video " + bedrag(prijs) + " + " + extra + (extra > 1 ? " extra formaten" : " extra formaat") + " " + bedrag(extra * EXTRA_FORMAAT) + ")" : "") + ktekst;
   totalen.forEach(t => { t.hidden = false; t.innerHTML = html; });
   return { netto, n };
 }
-pakketten.forEach(p => p.addEventListener("change", () => { reken(); if (pakketGemeten !== p.value) { pakketGemeten = p.value; meet("pakket", p.value); } }));
-formaten.forEach(b => b.addEventListener("change", reken));
+pakketten.forEach(p => p.addEventListener("change", () => {
+  const r = reken();
+  if (pakketGemeten !== p.value) { pakketGemeten = p.value; meet("pakket", p.value); if (r && r.netto) fb("AddToCart", { value: r.netto, currency: "EUR", content_type: "product", content_ids: [p.value] }); }
+}));
+/* advies vragen en zelf een formaat kiezen sluiten elkaar uit */
+formaten.forEach(b => b.addEventListener("change", () => { if (b.checked) advies.checked = false; reken(); }));
+advies.addEventListener("change", () => { if (advies.checked) formaten.forEach(b => b.checked = false); reken(); });
 
-/* knoppen die naar het formulier leiden kunnen een pakket voorkiezen */
-document.addEventListener("click", e => { const k = e.target.closest("[data-kies]"); if (!k) return; const p = pakketten.find(x => x.value === k.dataset.kies); if (p) { p.checked = true; reken(); } });
+/* knoppen die naar het formulier leiden kunnen een lengte of een onderwerp voorkiezen */
+function kies(pakket, soort) {
+  const p = pakketten.find(x => x.value === pakket); if (p) { p.checked = true; p.dispatchEvent(new Event("change")); }
+  const s = soorten.find(x => x.value === soort); if (s) s.checked = true;
+  if ((p || s) && !stap2.hidden) naarStap(1, true);
+}
+document.addEventListener("click", e => { const k = e.target.closest("[data-kies],[data-soort]"); if (k) kies(k.dataset.kies, k.dataset.soort); });
+
+/* prijzen en actie van de server */
+function toonPrijzen() {
+  for (const k in PRIJS) {
+    const rijk = NU[k] < PRIJS[k] ? '<s><span class="sr">normaal </span>' + bedrag(PRIJS[k]) + '</s><span class="sr"> nu </span>' + bedrag(NU[k]) : bedrag(NU[k]);
+    $$('[data-prijs="' + k + '"]').forEach(el => { el.innerHTML = rijk; });
+    $$('[data-nu="' + k + '"]').forEach(el => { el.textContent = bedrag(NU[k]); });
+  }
+  const vanaf = bedrag(Math.min(NU.kort, NU.standaard, NU.compleet));
+  $$("[data-vanaf]").forEach(el => { el.textContent = vanaf; });
+  $$("[data-extra]").forEach(el => { el.textContent = bedrag(EXTRA_FORMAAT); });
+  if (hmVariant && VARIANTEN[hmVariant].antwoord.includes("{vanaf}")) $("#h-antwoord").textContent = VARIANTEN[hmVariant].antwoord.replace("{vanaf}", vanaf);
+  reken();
+}
+function toonActie(a) {
+  const lengte = { kort: "video van 15 sec", standaard: "video van 30 sec", compleet: "video van 60 sec" }[a.pakket]; if (!lengte) return;
+  const eind = new Date(a.tot + "T23:59:59"), dag = isNaN(eind) ? "" : ", t/m " + eind.toLocaleDateString("nl-NL", { day: "numeric", month: "long" });
+  $("#actietekst").innerHTML = "<b>" + schoon(a.naam) + ":</b> " + lengte + " voor <b>" + bedrag(+a.prijs) + "</b> (normaal " + bedrag(+a.van) + ")" + dag;
+  $("#actieknop").dataset.kies = a.pakket;
+  $("#actiebalk").hidden = false;
+}
+const getal = v => (typeof v === "number" && isFinite(v) && v > 0 ? v : null);
+fetch(PRIJZEN_ENDPOINT, { headers: { Accept: "application/json" } }).then(r => (r.ok ? r.json() : null)).then(p => {
+  if (!p || !p.pakketten) return;
+  for (const k in PRIJS) { const x = p.pakketten[k]; if (x && getal(x.prijs) && getal(x.nu)) { PRIJS[k] = x.prijs; NU[k] = x.nu; } }
+  if (getal(p.extra_formaat)) EXTRA_FORMAAT = p.extra_formaat;
+  if (getal(p.btw)) BTW = p.btw / 100;
+  toonPrijzen();
+  if (p.actie && getal(+p.actie.prijs)) toonActie(p.actie);
+  if (p.pixel) metaKlaar(p.pixel);
+}).catch(() => { });
 
 function toonBestanden() {
   lijst.innerHTML = "";
@@ -1122,84 +1194,112 @@ async function checkKorting(stil) {
 $("#kcodeknop").addEventListener("click", () => checkKorting(false));
 kveld.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); checkKorting(false); } });
 kveld.addEventListener("input", () => { if (korting && kveld.value.trim().toUpperCase() !== korting.code) { korting = null; kmeld.textContent = ""; kmeld.className = "melding"; reken(); } });
-(() => { const u = new URLSearchParams(location.search).get("code"); if (u) { kblok.open = true; kveld.value = u; checkKorting(true); } })();
+if (Q.get("code")) { kblok.open = true; kveld.value = Q.get("code"); checkKorting(true); }
 
-/* controle per stap, met de fout bij het veld zelf */
-const zeg = (el, soort, tekst) => { el.className = "melding " + soort; el.textContent = tekst; };
+/* Controle per stap. Een melding komt direct onder het onderdeel waar het om gaat en staat altijd in beeld;
+   het veld met de fout krijgt de cursor. Een melding zonder vaste plek staat boven de knop. */
+$$("#melding1,#melding2").forEach(m => { m.thuis = m.nextElementSibling; });
+function zeg(el, soort, tekst, bij) {
+  el.className = "melding" + (soort ? " " + soort : ""); el.textContent = tekst;
+  if (!tekst) return;
+  if (bij) bij.after(el); else if (el.thuis) el.thuis.before(el);
+  el.scrollIntoView({ block: "center", behavior: "instant" });
+}
+const cursor = el => el.focus({ preventScroll: true });
 function markeer(velden) { let eerste = null; velden.forEach(v => { const fout = !v.checkValidity(); v.setAttribute("aria-invalid", String(fout)); if (fout && !eerste) eerste = v; }); return eerste; }
 form.addEventListener("input", e => { if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true" && e.target.checkValidity()) e.target.setAttribute("aria-invalid", "false"); });
+const stuurtAlvast = () => fileInput.files.length > 0 || $("#onderwerp").value.trim() !== "";
 
 function controleerStap1() {
-  const m = $("#melding1");
-  if (!gekozen()) { zeg(m, "fout", "Kies een pakket."); pakketten[0].focus(); return false; }
-  if (!formaten.some(b => b.checked)) { zeg(m, "fout", "Kies minimaal één beeldformaat."); formaten[0].focus(); return false; }
-  const fout = markeer([$("#onderwerp"), $("#beschrijving")]);
-  if (fout) { zeg(m, "fout", "Vertel wat je onder de aandacht wilt brengen en wat je bedrijf doet."); fout.focus(); return false; }
+  const m = $("#melding1"), p = gekozen();
+  if (!p) { cursor(pakketten[0]); zeg(m, "fout", "Kies een lengte.", $("#pakketkeuze")); return false; }
+  if (!gekozenFormaten().length) { cursor(formaten[0]); zeg(m, "fout", "Kies een beeldformaat, of vraag ons om advies.", $("#formaatkeuze")); return false; }
+  const wensen = $("#wensen");
+  if (p.value === "anders" && !wensen.value.trim()) { wensen.setAttribute("aria-invalid", "true"); cursor(wensen); zeg(m, "fout", "Vertel kort wat je nodig hebt.", $("#andersveld")); return false; }
+  wensen.setAttribute("aria-invalid", "false");
   const vreemd = [...fileInput.files].find(f => GEEN_BEELD.test(f.name));
-  if (vreemd) { zeg(m, "fout", "Het bestand " + vreemd.name + " is geen foto, video of logo. Haal het weg en probeer het opnieuw."); return false; }
+  if (vreemd) { alvast.open = true; zeg(m, "fout", "Het bestand " + vreemd.name + " is geen foto, video of logo. Haal het weg en probeer het opnieuw.", alvast); return false; }
   const mb = [...fileInput.files].reduce((t, f) => t + f.size, 0) / 1048576;
-  if (mb > MAX_UPLOAD_MB) { zeg(m, "fout", "Je bestanden zijn samen " + Math.round(mb) + " MB. Het maximum is " + MAX_UPLOAD_MB + " MB. Stuur minder of kleinere bestanden mee."); return false; }
+  if (mb > MAX_UPLOAD_MB) { alvast.open = true; zeg(m, "fout", "Je bestanden zijn samen " + Math.round(mb) + " MB. Het maximum is " + MAX_UPLOAD_MB + " MB. Bestel zonder bestanden en stuur ze daarna via je persoonlijke link.", alvast); return false; }
+  if (stuurtAlvast() && !$("#toestemming").checked) { alvast.open = true; cursor($("#toestemming")); zeg(m, "fout", "Geef toestemming voor het gebruik van je materiaal.", alvast); return false; }
   zeg(m, "", ""); return true;
 }
-function naarStap(n) {
+function naarStap(n, stil) {
   stap1.hidden = n === 2; stap2.hidden = n !== 2;
   if (n === 2) {
-    const p = gekozen(), naam = p.closest("label").querySelector("b").textContent, fm = formaten.filter(b => b.checked).map(b => b.value).join(", ");
-    $("#samentekst").textContent = naam + " · " + fm; $("#samenvatting").hidden = false;
+    const p = gekozen(), naam = p.closest("label").querySelector("b").textContent, s = soorten.find(x => x.checked);
+    $("#samentekst").textContent = [naam, gekozenFormaten().join(", ").replace("Advies gevraagd", "formaat in overleg"), s ? s.closest("label").textContent.trim() : ""].filter(Boolean).join(" · ");
     $('input[name="bedrijf"]').focus({ preventScroll: true });
-    $("#bestellen").scrollIntoView();
-    meet("stap2", p.value);
-  } else { pakketten[0].focus({ preventScroll: true }); $("#bestellen").scrollIntoView(); }
+    form.scrollIntoView();
+    const r = reken();
+    meet("stap2", p.value); if (r && r.netto) fb("InitiateCheckout", { value: r.netto, currency: "EUR", content_type: "product", content_ids: [p.value], num_items: 1 });
+  } else if (!stil) { (gekozen() || pakketten[0]).focus({ preventScroll: true }); form.scrollIntoView(); }
 }
-$("#verder").addEventListener("click", () => { if (controleerStap1()) naarStap(2); });
+verder.addEventListener("click", () => { if (controleerStap1()) naarStap(2); });
 $("#terug").addEventListener("click", () => naarStap(1));
 
 /* onthouden van bedrijfsgegevens, alleen op verzoek en alleen in de browser van de klant */
-const ONTHOUD = "hm-gegevens", onthoudVelden = ["bedrijf", "webadres", "naam", "email", "adres", "postcode", "plaats", "btwnummer"], onthoud = $("#onthoud");
-try { const o = JSON.parse(localStorage.getItem(ONTHOUD) || "null"); if (o) { onthoudVelden.forEach(k => { if (o[k]) form.elements[k].value = o[k]; }); onthoud.checked = true; } } catch { }
+const ONTHOUD = "hm-gegevens", onthoudVelden = ["bedrijf", "naam", "email", "adres", "postcode", "plaats", "btwnummer"], onthoud = $("#onthoud");
+function vulOnthouden() { try { const o = JSON.parse(localStorage.getItem(ONTHOUD) || "null"); if (o) { onthoudVelden.forEach(k => { if (o[k]) form.elements[k].value = o[k]; }); onthoud.checked = true; } } catch { } }
+vulOnthouden();
 onthoud.addEventListener("change", () => { if (!onthoud.checked) { try { localStorage.removeItem(ONTHOUD); } catch { } } });
 function bewaar() { try { if (onthoud.checked) { const o = {}; onthoudVelden.forEach(k => o[k] = form.elements[k].value.trim()); localStorage.setItem(ONTHOUD, JSON.stringify(o)); } else localStorage.removeItem(ONTHOUD); } catch { } }
 
 form.addEventListener("submit", e => {
   e.preventDefault();
   const m = $("#melding2");
-  if (!controleerStap1()) { naarStap(1); return; }
+  if (verstuur.disabled) return;
+  if (!controleerStap1()) { naarStap(1, true); form.scrollIntoView(); return; }
   const fout = markeer($$("#stap2 input[required]"));
-  if (fout) { zeg(m, "fout", fout.name === "toestemming" ? "Geef toestemming voor het gebruik van je materiaal." : fout.name === "email" ? "Vul een geldig e-mailadres in." : "Vul alle verplichte velden in: bedrijf, naam, e-mailadres en factuuradres."); fout.focus(); return; }
+  if (fout) { cursor(fout); zeg(m, "fout", fout.name === "email" && fout.value.trim() ? "Vul een geldig e-mailadres in." : "Vul alle verplichte velden in: bedrijf, naam, e-mailadres en factuuradres.", fout.closest(".veld")); return; }
   const data = new FormData(form);
   if (data.get("website")) return;      /* spamfilter */
   data.delete("website");
-  if (HERKOMST_MEESTUREN && Object.keys(utm).length) data.append("herkomst", Object.entries(utm).map(([k, v]) => k.replace("utm_", "") + "=" + v).join(" "));
+  if (!stuurtAlvast()) { data.delete("toestemming"); data.delete("promotie"); }
+  data.append("sleutel", sleutel);
+  data.append("herkomst", JSON.stringify(herkomst));
+  if (metaAan) {
+    data.append("meten", "ja");
+    const fbp = koekje("_fbp"), fbc = koekje("_fbc") || (Q.get("fbclid") ? "fb.1." + Date.now() + "." + Q.get("fbclid") : "");
+    if (fbp) data.append("fbp", fbp); if (fbc) data.append("fbc", fbc);
+  }
   bewaar();
-  const tekst = verstuur.textContent, pakket = gekozen().value; verstuur.disabled = true;
+  const tekst = verstuur.textContent, pakket = gekozen().value, r0 = reken(); verstuur.disabled = true; verzonden = true;
   const klaar = () => { verstuur.disabled = false; verstuur.textContent = tekst; };
   const x = new XMLHttpRequest();
   x.open("POST", FORM_ENDPOINT);
-  x.upload.onprogress = ev => { if (ev.lengthComputable) { const pct = Math.round(ev.loaded / ev.total * 100); verstuur.textContent = pct < 100 ? "Uploaden " + pct + "%" : "Bezig met verwerken"; } };
+  x.upload.onprogress = ev => { if (ev.lengthComputable && fileInput.files.length) { const pct = Math.round(ev.loaded / ev.total * 100); verstuur.textContent = pct < 100 ? "Uploaden " + pct + "%" : "Bezig met verwerken"; } };
   x.onerror = () => { klaar(); zeg(m, "fout", "Versturen is niet gelukt. Controleer je verbinding en probeer het opnieuw."); };
   x.onload = () => {
     let r = null; try { r = JSON.parse(x.responseText); } catch { }
     if (x.status === 200 && r && r.betaal) {
       const doel = veiligAdres(r.betaal);
       if (!doel) { klaar(); zeg(m, "fout", "Er ging iets mis bij het doorsturen naar de betaling. Neem contact op via WhatsApp of info@havenmedia.nl."); return; }
-      meet("verstuurd", pakket); verstuur.textContent = "Door naar betalen"; window.location.href = doel; return;
+      meet("verstuurd", pakket); if (r0 && r0.netto) fb("AddPaymentInfo", { value: r0.netto, currency: "EUR", content_type: "product", content_ids: [pakket] });
+      verstuur.textContent = "Door naar betalen"; window.location.href = doel; return;
     }
     klaar();
-    if (x.status === 200 && r && r.ok) { meet("aanvraag", pakket); form.reset(); korting = null; toonBestanden(); reken(); naarStap(1); try { const o = JSON.parse(localStorage.getItem(ONTHOUD) || "null"); if (o) { onthoudVelden.forEach(k => { if (o[k]) form.elements[k].value = o[k]; }); onthoud.checked = true; } } catch { } zeg($("#melding1"), "goed", r.melding || "Bedankt, je aanvraag is binnen."); return; }
+    if (x.status === 200 && r && r.ok) {
+      meet("aanvraag", pakket); fb("Lead", { content_name: "Aanvraag andere lengte" });
+      form.reset(); korting = null; sleutel = nieuweSleutel(); verzonden = false; toonBestanden(); reken(); naarStap(1, true); vulOnthouden();
+      zeg($("#melding1"), "goed", r.melding || "Bedankt, je aanvraag is binnen."); return;
+    }
     zeg(m, "fout", (r && r.fout) || "Versturen is niet gelukt. Probeer het later opnieuw.");
   };
   zeg(m, "", ""); verstuur.textContent = "Bezig met versturen";
   x.send(data);
 });
 stap2.hidden = true; reken();
+/* een link kan een lengte en een onderwerp voorkiezen: ?pakket=kort&soort=actie */
+kies(Q.get("pakket"), Q.get("soort") || (hmVariant && VARIANTEN[hmVariant].soort) || "");
 
 /* vaste balk op telefoon: zichtbaar na de opening, weg zodra het formulier in beeld is */
 (() => {
-  const balk = $("#balk"), knop = $(".acties .knop"), bestel = $("#form"); if (!("IntersectionObserver" in window)) return;
+  const balk = $("#balk"), knop = $(".acties .knop"); if (!("IntersectionObserver" in window)) return;
   let voorbij = false, bijForm = false;
   const zet = () => balk.classList.toggle("zichtbaar", voorbij && !bijForm);
   new IntersectionObserver(es => { voorbij = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; zet(); }).observe(knop);
-  new IntersectionObserver(es => { bijForm = es[0].isIntersecting; zet(); }, { threshold: 0 }).observe(bestel);
+  new IntersectionObserver(es => { bijForm = es[0].isIntersecting; zet(); }, { threshold: 0 }).observe(form);
 })();
 
 /* privacyverklaring */
