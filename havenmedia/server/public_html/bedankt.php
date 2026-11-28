@@ -24,7 +24,7 @@ if ($o && $status === 'betaald' && !empty($o['meten']['toestemming']) && (string
            . 'fbq("track","Purchase",' . json_encode(['value' => round((float)$o['excl'], 2), 'currency' => 'EUR', 'content_type' => 'product', 'content_ids' => [$o['pakket']], 'num_items' => 1]) . ',{eventID:' . json_encode($o['id']) . '});</script>';
 }
 
-hm_pagina_kop(match ($status) { 'betaald' => 'Bedankt, je bestelling is binnen', 'open' => 'Je betaling wordt nog verwerkt', 'niet_betaald' => 'De betaling is niet gelukt', default => 'Bestelling niet gevonden' }, $pixel);
+hm_pagina_kop(match ($status) { 'betaald' => 'Bedankt, je bestelling is binnen', 'open' => 'Je bestelling is nog niet betaald', 'niet_betaald' => 'De betaling is niet gelukt', default => 'Bestelling niet gevonden' }, $pixel);
 ?><main>
 <img class="logo" src="media/logo.png?v=2" alt="Haven Media" width="242" height="36">
 <?php if ($status === 'betaald'): ?>
@@ -42,10 +42,10 @@ hm_pagina_kop(match ($status) { 'betaald' => 'Bedankt, je bestelling is binnen',
 <div class="rij"><a class="btn open" href="aanleveren.php<?= $q ?>">Nog iets aanleveren</a><a href="/">Terug naar de site</a></div>
 <?php   endif; ?>
 <?php elseif ($status === 'open'): ?>
-<h1>Je betaling wordt nog verwerkt.</h1>
-<p>Dat duurt meestal maar even. Zodra de betaling binnen is krijg je een bevestiging per e-mail. Je kunt deze pagina over een minuut verversen.</p>
-<p class="klein">Betaling afgebroken? Je bestelling staat nog klaar.</p>
-<div class="rij"><a class="btn open" href="opnieuw.php<?= $q ?>">Opnieuw betalen</a><a href="/">Terug naar de site</a></div>
+<h1>Je bestelling is nog niet betaald.</h1>
+<p>Je bestelling staat klaar; je hoeft niets opnieuw in te vullen.</p>
+<div class="rij"><a class="btn" href="opnieuw.php<?= $q ?>">Verder met betalen</a><a href="/">Terug naar de site</a></div>
+<p class="klein" style="margin-top:16px">Heb je net betaald? Dan is de betaling nog onderweg. Ververs deze pagina over een minuut; je krijgt een bevestiging per e-mail zodra hij binnen is.</p>
 <?php elseif ($status === 'niet_betaald'): ?>
 <h1>De betaling is niet gelukt.</h1>
 <p>Er is niets afgeschreven. Je bestelling staat nog klaar; je hoeft niets opnieuw in te vullen.</p>
@@ -57,5 +57,6 @@ hm_pagina_kop(match ($status) { 'betaald' => 'Bedankt, je bestelling is binnen',
 <a class="btn" href="/">Terug naar de site</a>
 <?php endif; ?>
 <?php if ($o): ?><p class="nr">Bestelnummer <?= $e($o['id']) ?></p><?php endif; ?>
+<?php if ($status === 'betaald'): ?><script>try { sessionStorage.removeItem('hm-sleutel'); } catch (e) { }</script><?php endif; ?>
 </main>
 <?php hm_pagina_voet();

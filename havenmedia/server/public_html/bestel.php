@@ -53,19 +53,23 @@ if ($pakket !== 'anders' && strpos((string)cfg('MOLLIE_KEY'), '_') === false) js
 /* ---- vanaf hier een bestelling tegelijk ---- */
 $slot = bestel_slot();
 
-/* Dezelfde verzending nog een keer (dubbele klik, haperende verbinding): geen tweede bestelling. */
+/* Dezelfde verzending nog een keer: geen tweede bestelling. Dat gebeurt bij een dubbele klik of een haperende
+   verbinding, en als de klant vanaf de betaalpagina teruggaat en opnieuw op bestellen tikt. */
 $sleutel = strtolower((string)($_POST['sleutel'] ?? ''));
 if ($sleutel !== '' && ($eerder = order_met_sleutel($sleutel))) {
     bestel_slot_los($slot);
     if ($eerder['status'] === 'aanvraag') json_uit(200, ['ok' => true, 'melding' => 'Bedankt, je aanvraag is binnen. Je ontvangt eerst een voorstel met prijs per e-mail.']);
     /* de eerste verzending kan nog bezig zijn met het starten van de betaling: even wachten */
     for ($i = 0; $i < 12 && empty($eerder['betaal_url']) && empty($eerder['betaal_fout']); $i++) { usleep(500000); $eerder = order_lees($eerder['id']) ?: $eerder; }
-    if (!empty($eerder['betaal_url']) && $eerder['status'] === 'open') json_uit(200, ['ok' => true, 'betaal' => $eerder['betaal_url'], 'geweigerd' => []]);
-    if ($eerder['status'] === 'open' && empty($eerder['betaal_url'])) {
-        /* starten lukte eerder niet (storing bij de betaaldienst): nu opnieuw proberen, voor dezelfde bestelling */
-        $naar = mollie_start($eerder);
+    /* de laatste stand bij de betaaldienst: misschien is er intussen betaald, of is de betaling verlopen */
+    if (!empty($eerder['mollie_id'])) $eerder = order_afronden($eerder['id']) ?: $eerder;
+    if ($eerder['status'] === 'betaald') json_uit(200, ['ok' => true, 'betaal' => cfg('SITE_URL') . '/bedankt.php?o=' . $eerder['id'] . '&t=' . $eerder['token'], 'geweigerd' => []]);
+    /* de betaling staat nog open: verder met dezelfde betaling */
+    if ($eerder['status'] === 'open' && !empty($eerder['betaal_url']) && empty($eerder['betaal_fout'])) json_uit(200, ['ok' => true, 'betaal' => $eerder['betaal_url'], 'geweigerd' => []]);
+    /* verlopen, mislukt of geannuleerd, of starten lukte eerder niet: een nieuwe betaling voor dezelfde bestelling */
+    if ($eerder['status'] === 'niet_betaald' || !empty($eerder['betaal_fout'])) {
+        $naar = order_betaling_opnieuw($eerder['id']);
         if ($naar === '') json_uit(502, ['fout' => 'De betaling kon nog niet gestart worden. Je gegevens zijn bewaard onder nummer ' . $eerder['id'] . '. Mail naar ' . cfg('MAIL_NAAR') . ' of probeer het later opnieuw.']);
-        unset($eerder['betaal_fout']); order_schrijf($eerder);
         json_uit(200, ['ok' => true, 'betaal' => $naar, 'geweigerd' => []]);
     }
     json_uit(409, ['fout' => 'Je bestelling is al ontvangen onder nummer ' . $eerder['id'] . '. Kijk in je mail of mail naar ' . cfg('MAIL_NAAR') . '.']);

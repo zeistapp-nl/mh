@@ -230,6 +230,25 @@ function mollie_start(array &$o): string {
     return $naar;
 }
 
+/* Start een nieuwe betaling voor een bestaande bestelling, na een mislukte, verlopen of afgebroken betaling.
+   Geeft het adres van de betaalpagina, of '' als de betaaldienst niet bereikbaar is. */
+function order_betaling_opnieuw(string $id): string {
+    $slot = fopen(order_dir($id) . '/.slot', 'c');
+    if ($slot) flock($slot, LOCK_EX);
+    $o = order_lees($id); $naar = '';
+    if ($o && in_array($o['status'], ['open', 'niet_betaald'], true)) {
+        $naar = mollie_start($o);
+        if ($naar !== '') {
+            unset($o['betaal_fout']);
+            $o['status'] = 'open'; $o['mollie_status'] = 'open';
+            $o['pogingen'] = (int)($o['pogingen'] ?? 1) + 1;
+            order_schrijf($o);
+        }
+    }
+    if ($slot) { flock($slot, LOCK_UN); fclose($slot); }
+    return $naar;
+}
+
 /* ---------- Toepassingen: waar de video voor is ---------- */
 function toepassingen(): array {
     return [

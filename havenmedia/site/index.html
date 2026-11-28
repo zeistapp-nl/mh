@@ -1097,10 +1097,13 @@ const kveld = $("#kortingscode"), kmeld = $("#kmelding"), kblok = $("#kcodeblok"
 let korting = null, pakketGemeten = "";
 
 /* Elke verzending krijgt een eigen sleutel. Twee keer klikken of een haperende verbinding geeft zo nooit twee bestellingen.
-   Verandert de klant daarna iets, dan is het een nieuwe verzending met een nieuwe sleutel. */
+   De sleutel blijft een half uur bewaard in dit tabblad: wie vanaf de betaalpagina teruggaat en opnieuw op bestellen
+   tikt, gaat verder met dezelfde bestelling. Verandert de klant iets, dan is het een nieuwe verzending met een nieuwe sleutel. */
+const SLEUTEL_OPSLAG = "hm-sleutel";
 const nieuweSleutel = () => { const b = new Uint8Array(16); crypto.getRandomValues(b); return [...b].map(x => x.toString(16).padStart(2, "0")).join(""); };
 let sleutel = nieuweSleutel(), verzonden = false;
-["input", "change"].forEach(t => form.addEventListener(t, () => { if (verzonden) { sleutel = nieuweSleutel(); verzonden = false; } }));
+try { const b = JSON.parse(sessionStorage.getItem(SLEUTEL_OPSLAG) || "null"); if (b && /^[a-f0-9]{32}$/.test(b.s) && Date.now() - b.t < 30 * 60000) { sleutel = b.s; verzonden = true; } } catch { }
+["input", "change"].forEach(t => form.addEventListener(t, () => { if (verzonden) { sleutel = nieuweSleutel(); verzonden = false; try { sessionStorage.removeItem(SLEUTEL_OPSLAG); } catch { } } }));
 
 const gekozen = () => pakketten.find(p => p.checked) || null;
 const gekozenFormaten = () => advies.checked ? [advies.value] : formaten.filter(b => b.checked).map(b => b.value);
@@ -1270,6 +1273,7 @@ form.addEventListener("submit", e => {
   }
   bewaar();
   const tekst = verstuur.textContent, pakket = gekozen().value, r0 = reken(); verstuur.disabled = true; verzonden = true;
+  try { sessionStorage.setItem(SLEUTEL_OPSLAG, JSON.stringify({ s: sleutel, t: Date.now() })); } catch { }
   const klaar = () => { verstuur.disabled = false; verstuur.textContent = tekst; };
   const x = new XMLHttpRequest();
   x.open("POST", FORM_ENDPOINT);
@@ -1286,7 +1290,7 @@ form.addEventListener("submit", e => {
     klaar();
     if (x.status === 200 && r && r.ok) {
       meet("aanvraag", pakket); fb("Lead", { content_name: "Aanvraag andere lengte" });
-      form.reset(); korting = null; sleutel = nieuweSleutel(); verzonden = false; toonBestanden(); reken(); naarStap(1, true); vulOnthouden();
+      form.reset(); korting = null; sleutel = nieuweSleutel(); verzonden = false; try { sessionStorage.removeItem(SLEUTEL_OPSLAG); } catch { } toonBestanden(); reken(); naarStap(1, true); vulOnthouden();
       zeg($("#melding1"), "goed", r.melding || "Bedankt, je aanvraag is binnen."); return;
     }
     zeg(m, "fout", (r && r.fout) || "Versturen is niet gelukt. Probeer het later opnieuw.");

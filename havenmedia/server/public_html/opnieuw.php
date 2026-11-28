@@ -19,16 +19,8 @@ if (!$o || $o['token'] === '' || !hash_equals($o['token'], $t)) { header('Locati
 $o = order_afronden($id) ?: $o;
 if (!in_array($o['status'], ['niet_betaald', 'open'], true)) { header('Location: ' . $terug, true, 303); exit; }
 
-$slot = fopen(order_dir($id) . '/.slot', 'c');
-if ($slot) flock($slot, LOCK_EX);
-$o = order_lees($id);
-$naar = mollie_start($o);
-if ($naar !== '') {
-    $o['status'] = 'open';
-    $o['mollie_status'] = 'open';
-    $o['pogingen'] = (int)($o['pogingen'] ?? 1) + 1;
-    order_schrijf($o);
-}
-if ($slot) { flock($slot, LOCK_UN); fclose($slot); }
+/* staat de betaling bij de betaaldienst nog open, dan gaat de klant daar verder; anders een nieuwe betaling */
+if ($o['status'] === 'open' && !empty($o['betaal_url']) && ($o['mollie_status'] ?? '') === 'open') $naar = (string)$o['betaal_url'];
+else $naar = order_betaling_opnieuw($id);
 
 header('Location: ' . ($naar !== '' ? $naar : $terug . '&storing=1'), true, 303);
