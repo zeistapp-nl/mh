@@ -1,39 +1,43 @@
 # Haven Media: redesign havenmedia.nl
 
-Werk voor de herpositionering en het redesign van havenmedia.nl. **Niets hiervan staat live.**
+Werk voor de herpositionering en het redesign van havenmedia.nl. **De nieuwe homepage staat sinds 28 november 2026 live**, met de beveiliging hieronder.
 
 ## Mappen
 
 | Map | Inhoud |
 |---|---|
-| `site/` | De nieuwe homepage, klaar om te plaatsen |
+| `site/` | De nieuwe homepage zoals hij live staat |
 | `proeven/` | De vier typografische proefontwerpen uit fase 2 |
 | `fonts/` | Lettertypen van de proefontwerpen met hun licenties (SIL OFL 1.1) |
 
-## De nieuwe homepage plaatsen
+## Wat er op 28 november 2026 op de server is gedaan
 
-De serverkant blijft ongewijzigd. `bestel.php`, `korting.php`, `bedankt.php`, `download.php` en `hm-data/` raak je niet aan.
+| Bestand op de server | Wijziging |
+|---|---|
+| `index.html` | Vervangen door de nieuwe homepage. De vorige versie staat ernaast als `index-oud.html` en is van buitenaf niet te openen |
+| `fonts/bricolage-grotesque.woff2`, `fonts/source-sans-3.woff2` | Nieuw |
+| `media/opening.mp4`, `media/opening.jpg`, `media/muziekwinkel-960.jpg`, `media/bakfietsadviseur-960.jpg`, `media/og-marketingvideo.jpg` | Nieuw |
+| `meet.php`, `hm-rem.php` | Nieuw |
+| `.htaccess` | Beveiligingsblok onderaan toegevoegd; de bestaande regels zijn ongewijzigd |
+| `korting.php` | Drie regels toegevoegd: de rem |
+| `bestel.php` | Zes regels toegevoegd: de rem. Het origineel staat buiten de webmap als `hm-meting/bestel-origineel-2026-11-28.php.txt` |
+| `sitemap.xml` | Datum bijgewerkt |
+| `hm-meting/` (naast `hm-data/`, buiten de webmap) | Nieuw: telling per maand en de gegevens van de rem |
 
-1. **Maak een reservekopie**: hernoem op de server `index.html` naar `index-oud.html`.
-2. **Zet deze bestanden erbij** (allemaal nieuw, ze overschrijven niets):
-   - `fonts/bricolage-grotesque.woff2`
-   - `fonts/source-sans-3.woff2`
-   - `media/opening.mp4`
-   - `media/opening.jpg`
-   - `media/muziekwinkel-960.jpg`
-   - `media/bakfietsadviseur-960.jpg`
-   - `media/og-marketingvideo.jpg`
-   - `meet.php`
-   - `hm-rem.php`
-3. **Plaats de nieuwe `index.html`** en doe een testbestelling.
-4. **Zet de beveiliging aan**, zie hieronder.
-5. **Laat staan**: `fonts/bricolage.woff2` en `fonts/instrument-sans.woff2` (in gebruik door `bedankt.php`) en alle bestaande bestanden in `media/`.
+Niet aangeraakt: `bedankt.php`, `download.php`, `webhook.php`, alles in `hm-data/`, de bestaande bestanden in `media/` en `fonts/` (`fonts/bricolage.woff2` en `fonts/instrument-sans.woff2` zijn in gebruik door `bedankt.php`).
 
-Terugdraaien: zet `index-oud.html` terug als `index.html`.
+### Terugdraaien
+
+| Wat | Hoe |
+|---|---|
+| Homepage | Zet `index-oud.html` terug als `index.html` |
+| Serverregels | Haal in `.htaccess` alles weg vanaf de regel `# ===== Beveiliging` |
+| Rem op kortingscodes | Haal in `korting.php` de commentaarregel en de twee regels met `hm-rem` weg |
+| Rem op bestellen | Haal in `bestel.php` het blok `Rem tegen misbruik` weg, of zet het origineel uit `hm-meting/` terug |
 
 ## Beveiliging
 
-### Zit in de pagina, vraagt niets
+### In de pagina
 
 | Maatregel | Wat het tegenhoudt |
 |---|---|
@@ -41,40 +45,49 @@ Terugdraaien: zet `index-oud.html` terug als `index.html`.
 | Tekst van de server blijft tekst | Een serverantwoord met opmaak of script wordt letterlijk getoond, niet uitgevoerd |
 | Veilig doorsturen | Na het bestellen alleen naar een `https`-adres of de eigen site |
 | Programmabestanden als upload | Worden in de pagina geweigerd. Dit is een eerste zeef, geen vervanging van controle op de server |
-| `meet.php` | Alleen meldingen van de eigen site, vaste lijst gebeurtenissen, geen tekens die een rekenblad als formule leest, map afgesloten |
+| `meet.php` | Alleen meldingen van de eigen site, vaste lijst gebeurtenissen, geen tekens die een rekenblad als formule leest, opslag buiten de webmap |
 
-### Zet je zelf aan, een onderdeel tegelijk
+### Op de server, gecontroleerd op de live site
 
-1. **Serverregels.** Plak de inhoud van `site/beveiliging-htaccess.txt` bovenaan het bestaande `.htaccess` in de hoofdmap. Niet overschrijven. Geeft de site daarna een foutpagina, haal het blok weer weg. Het blok verbiedt tonen in een kader op een andere site, verbergt de PHP-versie, laat browsers altijd de beveiligde verbinding gebruiken (HSTS) en sluit verborgen bestanden, reservekopieën, gegevensbestanden en `index-oud.html` af.
-2. **Rem op kortingscodes.** Zet in `korting.php`, direct na `<?php`:
-   ```php
-   require_once __DIR__ . '/hm-rem.php';
-   hm_rem('korting', 15, 600);
-   ```
-   Hooguit 15 pogingen per 10 minuten per verbinding. Bij een storing in de rem wordt de bezoeker altijd doorgelaten.
+| Maatregel | Uitkomst van de controle |
+|---|---|
+| Serverregels in `.htaccess` (zie `site/beveiliging-htaccess.txt`) | Niet te tonen in een kader op een andere site, PHP-versie verborgen, browsers gebruiken altijd de beveiligde verbinding (HSTS, 180 dagen). `index-oud.html`, `.user.ini` en reservekopieën geven 403 |
+| Rem op kortingscodes in `korting.php` | Hooguit 15 pogingen per 10 minuten per verbinding. Live getest: van 17 gelijktijdige pogingen kwamen er 15 door, 2 kregen "Te veel pogingen" |
+| Rem op bestellen in `bestel.php` | Hooguit 10 verzendingen per 10 minuten en 40 per dag per verbinding. Dicht drie gaten: kortingscodes raden via het bestelformulier, de schijf vullen met uploads, en bevestigingsmails laten sturen naar willekeurige adressen via "prijs op aanvraag" |
+| Doorsturen naar de beveiligde verbinding | `http` gaat naar `https`, `www` naar het hoofdadres |
+| Foutmeldingen | Opzettelijk foute invoer op `bedankt.php`, `download.php` en `korting.php` toont geen paden of code |
+| Maplijsten | Uit |
+
+De rem telt per verbinding en laat de bezoeker bij een eigen storing altijd door. Hij houdt geen IP-adres bij, alleen een onomkeerbare code ervan.
 
 Het certificaat is in orde: de test van SSL Labs van 28 november 2026 geeft beide serveradressen een A. Een eerdere meting met ongeldige certificaten kwam door de route vanuit de testomgeving, niet door de site.
 
-Dit is getest op een lokale Apache 2.4 met PHP 8.3, niet op de echte server.
+### De code op de server: beoordeeld op 28 november 2026
 
-### Niet afgedekt: de code op de server
+Gelezen: `bestel.php`, `bedankt.php`, `download.php`, `webhook.php`, `korting.php`, `hm-data/lib.php`, `hm-data/opruimen.php` en `hm-data/actie.php`. Niet gelezen: de bestanden met sleutels en kortingscodes.
 
-`bestel.php`, `download.php` en `bedankt.php` zijn niet beoordeeld, want ze staan alleen op de server. Daar zit het grootste risico. Dit hoort waar te zijn:
+| Punt | Bevinding |
+|---|---|
+| Uploads | In orde. Staan buiten de webmap, krijgen een eigen naam, alleen een vaste lijst extensies. Het type wordt op de extensie gecontroleerd, niet op de inhoud; dat is aanvaardbaar omdat de webserver de bestanden nooit uitvoert en ze alleen als download met code op te halen zijn |
+| Bedrag | In orde. Wordt op de server berekend uit pakket, formaten, actie en kortingscode |
+| Betaling | In orde. De status wordt bij Mollie zelf opgehaald; de melding die binnenkomt wordt niet vertrouwd |
+| Downloadlinks | In orde. Willekeurige code van 32 tekens, vergelijking in vaste tijd, vervalt als de bestanden na de bewaartermijn zijn gewist |
+| E-mail | In orde. Regeleinden worden verwijderd, het adres wordt gecontroleerd |
+| Sleutels | In orde. Staan in `hm-data/`, buiten de webmap |
+| Bestelnummers en paden | In orde. Een bestelnummer moet aan een vast patroon voldoen voordat er een bestand mee wordt geopend |
+| Rem op bestellen | Ontbrak. Toegevoegd, zie hierboven |
+| Actieprijs | Pagina en server zijn gelijk: 15 seconden voor € 99 tot en met 30 november 2026, daarna vanzelf € 149 |
 
-- **Uploads** staan buiten de webmap, of in een map waar PHP niet wordt uitgevoerd en die van buitenaf niet te openen is. De server geeft elk bestand zelf een naam en controleert het type op de inhoud, niet op de extensie.
-- **Het bedrag** wordt op de server berekend uit pakket, formaten en kortingscode. De pagina stuurt geen bedrag mee; dat is in de test bevestigd.
-- **De betaling** wordt vastgesteld via Mollie zelf (webhook of opvragen), niet via het adres waarop de klant terugkomt.
-- **Downloadlinks** hebben een lange willekeurige code en verlopen.
-- **Naam en e-mailadres** worden ontdaan van regeleinden voordat ze in een e-mail komen.
-- **De sleutel van Mollie** en wachtwoorden staan niet in de webmap en nooit in een openbare repository.
-- **Foutmeldingen** tonen geen paden of code.
-- **Bestellen** heeft een rem op het aantal pogingen per verbinding.
+Nog te doen, niet via de bestanden te controleren:
 
-Deze repository is openbaar. Zet de servercode er dus niet in zonder eerst de sleutels te verwijderen of de repository besloten te maken.
+- **Opruimtaak.** `hm-data/opruimen.php` wist uploads na de bewaartermijn en onbetaalde bestellingen na twee dagen, maar alleen als de dagelijkse taak (cronjob) in DirectAdmin aanstaat. Controleer dat.
+- **FTP-account.** Het account waarmee de plaatsing is gedaan gebruikt gewone FTP. Verwijder het zodra het werk klaar is.
+
+Deze repository is openbaar. De servercode staat er daarom niet in.
 
 ## Wat de pagina van de server verwacht
 
-Het bestelformulier verstuurt dezelfde velden met dezelfde namen en waarden als de vorige versie, naar hetzelfde adres (`bestel.php`). Dit is getest tegen een nagemaakte serverkant, niet tegen de echte.
+Het bestelformulier verstuurt dezelfde velden met dezelfde namen en waarden als de vorige versie, naar hetzelfde adres (`bestel.php`). Op 28 november 2026 vergeleken met de echte `bestel.php`: alle veldnamen en waarden komen overeen. Een betaalde testbestelling op de live site moet nog gedaan worden.
 
 Instellingen staan bovenaan het script in `index.html`:
 
@@ -101,9 +114,9 @@ Combineer met de codes voor de meting, bijvoorbeeld `/?v=actie&utm_source=meta&u
 
 ## Meten
 
-`meet.php` telt anoniem: bezoek, video afgespeeld, klik op bestelknop, pakket gekozen, stap 2 bereikt, formulier verstuurd, aanvraag op maat en klik op WhatsApp. Geen cookies, geen IP-adres. De regels komen in `hm-meting/JJJJ-MM.csv` (puntkomma-gescheiden, te openen in Excel of Google Sheets). Die map wordt automatisch aangemaakt en met `.htaccess` afgesloten.
+`meet.php` telt anoniem: bezoek, video afgespeeld, klik op bestelknop, pakket gekozen, stap 2 bereikt, formulier verstuurd, aanvraag op maat en klik op WhatsApp. Geen cookies, geen IP-adres. De regels komen in `hm-meting/JJJJ-MM.csv` (puntkomma-gescheiden, te openen in Excel of Google Sheets). Die map staat naast `hm-data/`, buiten de webmap, en is alleen via FTP of het bestandsbeheer van DirectAdmin te openen.
 
-Aankopen tellen vraagt één regel in `bedankt.php`, op de plek waar de betaling is bevestigd. De uitleg staat bovenaan `meet.php`.
+Aankopen staan niet in de telling: die lees je af in Mollie. Wil je ze er wel in, dan vraagt dat één regel in `bedankt.php`, op de plek waar de betaling is bevestigd. De uitleg staat bovenaan `meet.php`. Dat is niet gedaan.
 
 ## Lokaal bekijken
 

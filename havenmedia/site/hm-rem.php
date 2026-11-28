@@ -1,15 +1,23 @@
 <?php
-/* Rem op herhaalde pogingen. Bedoeld tegen het raden van kortingscodes.
+/* Rem op herhaalde pogingen. Tegen het raden van kortingscodes en tegen misbruik van het
+   bestelformulier.
 
-   Plaatsen: zet dit bestand naast korting.php en voeg bovenaan korting.php, direct na de
-   regel met <?php, deze twee regels toe:
+   Plaatsen: zet dit bestand naast korting.php en voeg in korting.php deze twee regels toe,
+   direct na de regel declare(strict_types=1); (die regel moet de eerste opdracht blijven;
+   staat hij er niet, dan direct na de regel met <?php):
 
        require_once __DIR__ . '/hm-rem.php';
        hm_rem('korting', 15, 600);
 
    Dat betekent: hooguit 15 pogingen per 10 minuten vanaf dezelfde verbinding. Daarna krijgt
-   de bezoeker de melding "Te veel pogingen" en stopt korting.php. Bestellen blijft gewoon
-   mogelijk, want bestel.php controleert de code zelf.
+   de bezoeker de melding "Te veel pogingen" en stopt korting.php.
+
+   bestel.php controleert de kortingscode ook en verstuurt e-mails. Daar staat dezelfde rem,
+   na de controle dat het om een verzonden formulier gaat:
+
+       require_once __DIR__ . '/hm-rem.php';
+       hm_rem('bestel', 10, 600);
+       hm_rem('besteldag', 40, 86400, 'Te veel pogingen vandaag. Probeer het morgen opnieuw.');
 
    Wat er wordt bijgehouden: geen IP-adres, alleen een onomkeerbare code ervan, met de
    tijdstippen van de pogingen. Dat vervalt vanzelf na afloop van de periode.
