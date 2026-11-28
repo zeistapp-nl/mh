@@ -451,6 +451,8 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
  }
 ]
 </script>
+<!-- Prijzen en actie van de server, voor het eerste beeld. Lukt dit niet, dan gelden de reguliere tarieven uit de pagina. -->
+<script src="prijzen.php?js"></script>
 </head>
 <body>
 <a class="spring" href="#inhoud">Naar de inhoud</a>
@@ -494,7 +496,7 @@ dialog .sluit{float:right;width:44px;height:44px;margin:-14px -16px 0 12px;backg
           <button class="stil" type="button" id="stil" hidden>Pauzeer</button>
         </div>
         <div class="film liggend film-bij" id="h-bij" data-video="media/muziekwinkel.mp4" data-naam="Muziekwinkel Zeist">
-          <img src="media/muziekwinkel-960.webp" alt="Beeld uit de video voor Muziekwinkel Zeist" width="960" height="540">
+          <img src="media/muziekwinkel-640.webp" alt="Beeld uit de video voor Muziekwinkel Zeist" width="640" height="360" loading="lazy">
           <button class="speel" type="button" aria-label="Speel de video van Muziekwinkel Zeist af"></button>
         </div>
       </div>
@@ -946,8 +948,8 @@ let hmVariant = "";
 /* Instellingen. De adressen zijn gelijk aan de vorige versie van de site. */
 const FORM_ENDPOINT = "bestel.php";
 const KORTING_ENDPOINT = "korting.php";
-/* Prijzen en acties komen van de server (prijzen.php), zodat de pagina altijd hetzelfde bedrag toont als de betaling.
-   De bedragen hieronder zijn de reguliere tarieven; ze gelden alleen als ophalen niet lukt. */
+/* Prijzen en acties komen van de server (prijzen.php, geladen in de kop van de pagina), zodat de pagina altijd
+   hetzelfde bedrag toont als de betaling. De bedragen hieronder zijn de reguliere tarieven; ze gelden alleen als laden niet lukt. */
 const PRIJZEN_ENDPOINT = "prijzen.php";
 const PRIJS = { kort: 149, standaard: 199, compleet: 299 }, NU = { kort: 149, standaard: 199, compleet: 299 };
 let EXTRA_FORMAAT = 49, BTW = 0.21;
@@ -1159,7 +1161,7 @@ function toonActie(a) {
   $("#actiebalk").hidden = false;
 }
 const getal = v => (typeof v === "number" && isFinite(v) && v > 0 ? v : null);
-fetch(PRIJZEN_ENDPOINT, { headers: { Accept: "application/json" } }).then(r => (r.ok ? r.json() : null)).then(p => {
+function neemPrijzen(p) {
   if (!p || !p.pakketten) return;
   for (const k in PRIJS) { const x = p.pakketten[k]; if (x && getal(x.prijs) && getal(x.nu)) { PRIJS[k] = x.prijs; NU[k] = x.nu; } }
   if (getal(p.extra_formaat)) EXTRA_FORMAAT = p.extra_formaat;
@@ -1167,7 +1169,10 @@ fetch(PRIJZEN_ENDPOINT, { headers: { Accept: "application/json" } }).then(r => (
   toonPrijzen();
   if (p.actie && getal(+p.actie.prijs)) toonActie(p.actie);
   if (p.pixel) metaKlaar(p.pixel);
-}).catch(() => { });
+}
+/* de kop van de pagina heeft de prijzen al geladen; alleen als dat niet lukte halen we ze hier nog op */
+if (window.HM_PRIJZEN) neemPrijzen(window.HM_PRIJZEN);
+else fetch(PRIJZEN_ENDPOINT, { headers: { Accept: "application/json" } }).then(r => (r.ok ? r.json() : null)).then(neemPrijzen).catch(() => { });
 
 function toonBestanden() {
   lijst.innerHTML = "";
@@ -1205,6 +1210,9 @@ function zeg(el, soort, tekst, bij) {
 const cursor = el => el.focus({ preventScroll: true });
 function markeer(velden) { let eerste = null; velden.forEach(v => { const fout = !v.checkValidity(); v.setAttribute("aria-invalid", String(fout)); if (fout && !eerste) eerste = v; }); return eerste; }
 form.addEventListener("input", e => { if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true" && e.target.checkValidity()) e.target.setAttribute("aria-invalid", "false"); });
+/* een melding verdwijnt zodra de bezoeker het oplost */
+["change", "input"].forEach(t => stap1.addEventListener(t, () => zeg($("#melding1"), "", "")));
+stap2.addEventListener("input", () => { if ($$("#stap2 input[required]").every(v => v.checkValidity())) zeg($("#melding2"), "", ""); });
 const stuurtAlvast = () => fileInput.files.length > 0 || $("#onderwerp").value.trim() !== "";
 
 function controleerStap1() {
