@@ -1299,6 +1299,9 @@ form.addEventListener("submit", e => {
   x.send(data);
 });
 stap2.hidden = true; reken();
+/* Terug van de betaalpagina toont de browser de pagina soms precies zoals hij was achtergelaten, met de knop
+   nog uitgeschakeld en de tekst "Door naar betalen". Dan gaat de knop weer aan, met zijn gewone tekst. */
+addEventListener("pageshow", () => { verstuur.disabled = false; reken(); });
 /* een link kan een lengte en een onderwerp voorkiezen: ?pakket=kort&soort=actie */
 kies(Q.get("pakket"), Q.get("soort") || (hmVariant && VARIANTEN[hmVariant].soort) || "");
 
