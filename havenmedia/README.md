@@ -22,14 +22,13 @@ Werk voor de herpositionering en het redesign van havenmedia.nl. **De nieuwe hom
 | `.htaccess` | Beveiligingsblok onderaan toegevoegd; de bestaande regels zijn ongewijzigd |
 | `korting.php` | Drie regels toegevoegd: de rem |
 | `bestel.php` | Zes regels toegevoegd: de rem. Het origineel staat buiten de webmap als `hm-meting/bestel-origineel-2026-11-28.php.txt` |
+| `bedankt.php` | Alleen het stijlblok vervangen: dezelfde letters en vorm als de homepage (Newsreader, Hanken Grotesk, vlak kader, gele rechthoekige knop). De PHP-code is ongewijzigd. Het origineel staat buiten de webmap als `hm-meting/bedankt-origineel-2026-11-28.php.txt` |
 | `sitemap.xml` | Datum bijgewerkt |
 | `hm-meting/` (naast `hm-data/`, buiten de webmap) | Nieuw: telling per maand en de gegevens van de rem |
 
 De voorbeeldvakken zijn in elke rij even hoog: een smal vak krijgt de hoogte van een liggend vak ernaast. Het vak van Sinterfair toont daarom het beeld in feedformaat; de video zelf blijft staand.
 
-`bedankt.php` gebruikt nog de letters en de vorm van de oude site (Bricolage Grotesque, Instrument Sans, afgeronde knop). Dat is niet aangepast.
-
-Niet aangeraakt: `bedankt.php`, `download.php`, `webhook.php`, alles in `hm-data/`, de bestaande bestanden in `media/` en `fonts/` (`fonts/bricolage.woff2` en `fonts/instrument-sans.woff2` zijn in gebruik door `bedankt.php`).
+Niet aangeraakt: `download.php`, `webhook.php`, alles in `hm-data/`, de bestaande bestanden in `media/` en `fonts/` (`fonts/bricolage.woff2` en `fonts/instrument-sans.woff2` zijn in gebruik door `bedankt.php`).
 
 ### Terugdraaien
 
@@ -39,6 +38,7 @@ Niet aangeraakt: `bedankt.php`, `download.php`, `webhook.php`, alles in `hm-data
 | Serverregels | Haal in `.htaccess` alles weg vanaf de regel `# ===== Beveiliging` |
 | Rem op kortingscodes | Haal in `korting.php` de commentaarregel en de twee regels met `hm-rem` weg |
 | Rem op bestellen | Haal in `bestel.php` het blok `Rem tegen misbruik` weg, of zet het origineel uit `hm-meting/` terug |
+| Bedanktpagina | Zet `hm-meting/bedankt-origineel-2026-11-28.php.txt` terug als `bedankt.php` |
 
 ## Beveiliging
 
@@ -92,7 +92,7 @@ Deze repository is openbaar. De servercode staat er daarom niet in.
 
 ## Wat de pagina van de server verwacht
 
-Het bestelformulier verstuurt dezelfde velden met dezelfde namen en waarden als de vorige versie, naar hetzelfde adres (`bestel.php`). Op 28 november 2026 vergeleken met de echte `bestel.php`: alle veldnamen en waarden komen overeen. Een betaalde testbestelling op de live site moet nog gedaan worden.
+Het bestelformulier verstuurt dezelfde velden met dezelfde namen en waarden als de vorige versie, naar hetzelfde adres (`bestel.php`). Op 28 november 2026 vergeleken met de echte `bestel.php`: alle veldnamen en waarden komen overeen. Na de wijzigingen van 28 november is geen betaalde testbestelling gedaan; dat is een besluit van de eigenaar. De laatste betaalde test is van 12 november, met de vorige homepage en vóór de rem in `bestel.php`. Wel gecontroleerd: `bestel.php` antwoordt op een leeg formulier zoals voorheen.
 
 Instellingen staan bovenaan het script in `index.html`:
 
