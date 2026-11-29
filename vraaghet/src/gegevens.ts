@@ -178,6 +178,45 @@ function uitgelicht(a: Aanbieder): boolean {
   return a.soort === 'Plusvermelding' || a.soort === 'oud-uitgelicht';
 }
 
+// Hetzelfde bedrijf onder twee namen (zelfde telefoonnummer én zelfde adres) telt als één kandidaat.
+// De lijst is al gesorteerd; de eerste blijft staan en krijgt de plekken van de andere erbij.
+function zonderDubbelen(lijst: Kandidaat[]): Kandidaat[] {
+  const gezien = new Map<string, Kandidaat>();
+  const uit: Kandidaat[] = [];
+  for (const k of lijst) {
+    const tel = k.telefoon.replace(/\D/g, '');
+    const adres = norm(k.adres);
+    const sleutel = tel.length >= 9 && adres ? `${tel}|${adres}` : '';
+    const eerder = sleutel ? gezien.get(sleutel) : undefined;
+    if (eerder) {
+      for (const l of k.labels) if (!eerder.labels.includes(l)) eerder.labels.push(l);
+      if (k.lid) eerder.lid = true;
+      continue;
+    }
+    if (sleutel) gezien.set(sleutel, k);
+    uit.push(k);
+  }
+  return uit;
+}
+
+// Woorden die in veel bedrijfsnamen staan en dus niets zeggen over welk bedrijf bedoeld is.
+const ALGEMEEN = new Set(
+  'zeist den dolder bosch duin huis ter heide austerlitz bilthoven utrecht de het een van der en the bv vof store shop studio salon centrum service services bedrijf groep nederland garage auto autobedrijf bakker bakkerij kapsalon kapper restaurant cafe praktijk winkel slagerij apotheek tandarts huisarts fysio fysiotherapie hotel bar'.split(
+    ' ',
+  ),
+);
+
+// Komt een bij naam gevraagd bedrijf ergens in de gegevens voor? Ruim opgevat: één onderscheidend woord uit de naam is genoeg.
+// Zo zeggen we nooit ten onrechte dat een bedrijf er niet in staat.
+export function naamBekend(v: Verzameling, naam: string): boolean {
+  const woorden = norm(naam)
+    .split(' ')
+    .filter((w) => w.length >= 3 && !ALGEMEEN.has(w));
+  if (!woorden.length) return true;
+  const past = (n: string) => woorden.some((w) => n.includes(w));
+  return v.rijen.some((a) => past(norm(a.naam))) || v.activiteiten.some((a) => past(norm(a.naam)));
+}
+
 // Zoekt kandidaten zonder AI: op gekozen categorie, bedrijfsnaam, zoekwoorden en plaats.
 export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
   const gekozen = new Set(z.categorieen.map(norm));
@@ -232,8 +271,9 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
       Number(Boolean(b.omschrijving)) - Number(Boolean(a.omschrijving)) ||
       a.naam.localeCompare(b.naam, 'nl'),
   );
-  const metTekst = alles.filter((k) => k.omschrijving || k.adres || k.telefoon || k.website);
-  const alleenNaam = alles.filter((k) => !(k.omschrijving || k.adres || k.telefoon || k.website));
+  const uniek = zonderDubbelen(alles);
+  const metTekst = uniek.filter((k) => k.omschrijving || k.adres || k.telefoon || k.website);
+  const alleenNaam = uniek.filter((k) => !(k.omschrijving || k.adres || k.telefoon || k.website));
   const activiteiten = zoekActiviteiten(v, z, woorden);
   const ruimte = activiteiten.length ? Math.max(8, MAX_MET_TEKST - 5) : MAX_MET_TEKST;
   const overig = [...metTekst.slice(0, ruimte), ...alleenNaam.slice(0, activiteiten.length ? 10 : MAX_ALLEEN_NAAM)].sort((a, b) => b.score - a.score);

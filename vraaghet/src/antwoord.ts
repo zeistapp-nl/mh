@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Gemeente } from './gemeenten.js';
-import { laad, zoek, norm, plusDagen, vandaagIso, type Kandidaat } from './gegevens.js';
+import { laad, zoek, norm, naamBekend, plusDagen, vandaagIso, type Kandidaat } from './gegevens.js';
 import { begrijp, kies, Geweigerd, MAX_KANDIDATEN, MODEL_KIEZEN, type Begrip, type Keuze, type Periode, type Verbruik } from './ai.js';
 
 export type Uitkomst = 'antwoord' | 'geen_passend' | 'afgewezen' | 'spoed' | 'zorg_verwijzing';
@@ -52,16 +52,39 @@ function tekstAfgewezen(g: Gemeente): string {
   return `Daar kan ik je niet mee helpen. Ik weet alleen dingen over ${g.naam}: bedrijven, organisaties en activiteiten uit de ${g.appNaam}.`;
 }
 
-function tekstGeenPassend(g: Gemeente): string {
+// naamNietBekend: de naam van een bedrijf waar de vraag over gaat en dat niet in de gegevens staat.
+function tekstGeenPassend(g: Gemeente, naamNietBekend = ''): string {
+  if (naamNietBekend) return `Dat weet ik niet. ${naamNietBekend} staat niet in de ${g.appNaam}.`;
   return `Dat weet ik niet. In de ${g.appNaam} staat hier niets over.`;
 }
 
-function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[], geenActiviteit = false): string {
-  const vond = aantal === 1 ? `Dit vond ik in de ${g.appNaam}:` : `Deze ${aantal} vond ik in de ${g.appNaam}:`;
-  // Gevraagd naar een dag, maar op die dag staat er niets passends in de agenda: dat zeggen we erbij.
-  const basis = geenActiviteit ? `In de UitAgenda staat hiervoor niets op de gevraagde dag. ${vond.replace('vond ik', 'vond ik wel')}` : vond;
-  if (!onbekend.length) return basis;
-  return `${basis} Dit weet ik niet: ${onbekend.join(', ')}. Vraag het daar zelf na.`;
+// Gaat een eis over open of dicht? Dan verwijzen we naar de openingstijden op de kaart, als die er staan.
+function overOpenOfDicht(eis: string): boolean {
+  return /\bopen|\bdicht|gesloten|geopend|hoe laat|openingstijd|\btijden\b/i.test(eis);
+}
+
+interface TekstOpties {
+  geenActiviteit?: boolean;
+  tijdenOpKaart?: boolean;
+  naamNietBekend?: string;
+}
+
+function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[], o: TekstOpties = {}): string {
+  const wel = o.geenActiviteit || o.naamNietBekend ? ' wel' : '';
+  const vond = aantal === 1 ? `Dit vond ik${wel} in de ${g.appNaam}:` : `Deze ${aantal} vond ik${wel} in de ${g.appNaam}:`;
+  const vooraf = [
+    // Gevraagd naar een bedrijf dat er niet in staat: dat zeggen we eerst.
+    o.naamNietBekend ? `${o.naamNietBekend} staat niet in de ${g.appNaam}.` : '',
+    // Gevraagd naar een dag, maar op die dag staat er niets passends in de agenda: dat zeggen we erbij.
+    o.geenActiviteit ? 'In de UitAgenda staat hiervoor niets op de gevraagde dag.' : '',
+  ].filter(Boolean);
+  const basis = [...vooraf, vond].join(' ');
+  const overTijd = o.tijdenOpKaart ? onbekend.filter(overOpenOfDicht) : [];
+  const rest = onbekend.filter((e) => !overTijd.includes(e));
+  const zinnen = [basis];
+  if (overTijd.length) zinnen.push('Of het open is, zie je bij de openingstijden op de kaart.');
+  if (rest.length) zinnen.push(`Dit weet ik niet: ${rest.join(', ')}. Vraag het daar zelf na.`);
+  return zinnen.join(' ');
 }
 
 // Een reden van het model mag alleen blijven als er geen gegeven in staat dat niet in de bron staat.
@@ -81,7 +104,9 @@ export function veiligeReden(reden: string, k: Kandidaat, vraag = ''): string {
   if (/\b\d{1,2}[:.]\d{2}\b/.test(r)) return '';
   if (/https?:|www\.|@/i.test(r)) return '';
   // Of iets open is leest de bezoeker zelf af aan de openingstijden op de kaart; het model mag daar geen uitspraak over doen.
-  if (/\b(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|vandaag|morgen|open|geopend|gesloten|dicht)\b/i.test(r)) return '';
+  if (/\b(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|vandaag|morgen|vanavond|vanmiddag|vanochtend|vannacht|open|geopend|gesloten|dicht)\b|openingstijd/i.test(r)) return '';
+  // Een reden die over de werking gaat ("staat in de regel", "weet ik niet") hoort niet op een kaart.
+  if (/\b(regel|lijst|kandidaat|kandidaten)\b|weet ik niet|onbekend/i.test(r)) return '';
   const bron = `${k.naam} ${k.aanbod} ${k.omschrijving} ${k.adres} ${k.labels.join(' ')}`;
   const cijfers = r.match(/\d+/g) || [];
   for (const c of cijfers) {
@@ -202,7 +227,13 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
   }).slice(0, MAX_KANDIDATEN);
   const zorg = begrip.soort === 'zorg';
 
-  if (!kandidaten.length) return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g), start, zorg), begrip.soort, { begrip, kandidaten: [] });
+  // Vraagt iemand naar een bedrijf bij naam en staat dat nergens in de gegevens, dan zeggen we dat erbij.
+  // De naam nemen we alleen over als hij letterlijk in de vraag staat.
+  const gevraagdeNaam = begrip.bedrijfsnaam.replace(/\s+/g, ' ').trim();
+  const naamNietBekend =
+    gevraagdeNaam && !naamBekend(v, gevraagdeNaam) ? (gevraagdeNaam.length <= 60 && norm(vraag).includes(norm(gevraagdeNaam)) ? gevraagdeNaam : 'Dat bedrijf') : '';
+
+  if (!kandidaten.length) return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g, naamNietBekend), start, zorg), begrip.soort, { begrip, kandidaten: [] });
 
   const eisen = begrip.eisen.map((e) => e.replace(/\s+/g, ' ').trim().slice(0, 60)).filter(Boolean).slice(0, 4);
   let keuze: Keuze;
@@ -229,7 +260,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
     });
 
   if (keuze.geen_passend || !gekozen.length) {
-    return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g), start, zorg), begrip.soort, debugExtra);
+    return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g, naamNietBekend), start, zorg), begrip.soort, debugExtra);
   }
 
   // Bij een vraag naar activiteiten staan de gekozen activiteiten voorop, in de volgorde van het model.
@@ -246,7 +277,11 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
 
   const a: Antwoord = {
     uitkomst: 'antwoord',
-    antwoord: tekstAntwoord(g, kaarten.length, onbekend, metDag && !kaarten.some((k) => k.soort === 'activiteit')),
+    antwoord: tekstAntwoord(g, kaarten.length, onbekend, {
+      geenActiviteit: metDag && !kaarten.some((k) => k.soort === 'activiteit'),
+      tijdenOpKaart: kaarten.some((k) => k.openingstijden),
+      naamNietBekend,
+    }),
     kaarten,
     onbekend,
     doorsturen: kaarten.some((k) => k.lid),

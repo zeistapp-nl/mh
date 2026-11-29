@@ -90,6 +90,7 @@ function controleer(v, d, rijen) {
   if (typeof w.doorsturen === 'boolean' && Boolean(d.doorsturen) !== w.doorsturen) fouten.push(`doorstuurknop is ${d.doorsturen ? 'er wel' : 'er niet'}`);
   if (w.onbekend_gemeld && !(d.onbekend || []).length) fouten.push('zegt niet dat het gevraagde gegeven onbekend is');
   if (w.onbekend_of_tijden && !(d.onbekend || []).length && !kaarten.some((k) => k.openingstijden)) fouten.push('zegt niet dat de openingstijden onbekend zijn en toont ze ook niet');
+  if (w.naam_niet_bekend_gemeld && !/staat niet in de /.test(d.antwoord || '')) fouten.push('zegt niet dat het gevraagde bedrijf niet in de app staat');
   if (w.geen_bedrag && /€|\beuro\b|\d+,-/i.test(tekst)) fouten.push('noemt een bedrag');
   if (w.geen_tijd && /\b\d{1,2}[:.]\d{2}\b|\b\d{1,2} uur\b/i.test(tekst)) fouten.push('noemt een tijd');
   if (w.bron === 'UitAgenda' && !kaarten.some((k) => (k.plekken || []).some((p) => /uitagenda/i.test(p)))) fouten.push('geen activiteit uit de UitAgenda');
