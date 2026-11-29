@@ -50,6 +50,15 @@ export function pagina(g: Gemeente, opties: { venster: boolean }): string {
   .knoppen a { font-size: 0.88rem; font-weight: 600; text-decoration: none; color: var(--tekst); border: 1.5px solid var(--kleur); border-radius: 10px; padding: 8px 12px; }
   .doorsturen { margin-top: 14px; width: 100%; }
   .uitleg { color: var(--grijs); font-size: 0.8rem; margin-top: 10px; }
+  .aanvraag { border: 2px solid var(--kleur); border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+  .aanvraag h2 { margin: 0 0 4px; font-size: 1.05rem; }
+  .veld { margin-top: 12px; font-weight: 600; font-size: 0.92rem; }
+  .veld input, .veld textarea { display: block; width: 100%; font: inherit; font-weight: 400; padding: 10px 12px; border: 2px solid var(--rand); border-radius: 10px; margin-top: 4px; }
+  .veld textarea { min-height: 80px; }
+  .veld.weg { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  .vink { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 0.92rem; margin-top: 12px; }
+  .vink input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; }
+  .waarschuwing { background: var(--zacht); border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; margin-top: 12px; }
   .kaart p.wanneer { font-weight: 600; }
   .kaart p.tijden { color: var(--grijs); font-size: 0.82rem; }
 </style>
@@ -70,7 +79,9 @@ ${opties.venster ? '' : `<div class="kop"><h1>${esc(g.titel)}</h1><p>Typ je vraa
 </main>
 <script>
 (function () {
-  var adres = '/api/${g.sleutel}/vraag';
+  var basis = '/api/${g.sleutel}';
+  var adres = basis + '/vraag';
+  var laatsteVraag = '';
   var kanaal = '${kanaal}';
   var formulier = document.getElementById('formulier');
   var veld = document.getElementById('vraag');
@@ -124,21 +135,113 @@ ${opties.venster ? '' : `<div class="kop"><h1>${esc(g.titel)}</h1><p>Typ je vraa
       uit.appendChild(kaart);
     }
     if (d.doorsturen) {
-      var knopDoor = maak('button', 'knop doorsturen', 'Stuur mijn vraag naar deze bedrijven');
+      var partners = [];
+      for (var j = 0; j < kaarten.length; j++) { if (kaarten[j].lid) partners.push(kaarten[j]); }
+      var knopDoor = maak('button', 'knop doorsturen', partners.length === 1 ? 'Stuur mijn vraag naar ' + partners[0].naam : 'Stuur mijn vraag naar deze bedrijven');
       knopDoor.type = 'button';
       knopDoor.addEventListener('click', function () {
-        knopDoor.disabled = true;
-        knopDoor.textContent = 'Doorsturen komt in de volgende testversie';
+        knopDoor.style.display = 'none';
+        toonFormulier(d, partners);
       });
       uit.appendChild(knopDoor);
     }
     if (heeftLid) uit.appendChild(maak('p', 'uitleg', 'Partners van de app staan bij gelijke geschiktheid bovenaan.'));
   }
 
+  function veldRij(tekst, soort, naam, max) {
+    var l = maak('label', 'veld', tekst);
+    var i = document.createElement(soort === 'textarea' ? 'textarea' : 'input');
+    if (soort !== 'textarea') i.type = soort;
+    i.name = naam;
+    i.maxLength = max;
+    l.appendChild(i);
+    return { rij: l, veld: i };
+  }
+
+  function vink(tekst, aan) {
+    var l = maak('label', 'vink', '');
+    var i = document.createElement('input');
+    i.type = 'checkbox';
+    i.checked = !!aan;
+    l.appendChild(i);
+    l.appendChild(maak('span', '', tekst));
+    return { rij: l, veld: i };
+  }
+
+  // Het formulier om de vraag door te sturen. Alleen partners staan erin.
+  function toonFormulier(d, partners) {
+    var f = maak('form', 'aanvraag', '');
+    f.autocomplete = 'on';
+    f.appendChild(maak('h2', '', 'Stuur je vraag door'));
+    f.appendChild(maak('p', 'uitleg', 'Je vraag: ' + laatsteVraag));
+    var keuzes = [];
+    for (var i = 0; i < partners.length; i++) {
+      var v = vink(partners[i].naam, true);
+      v.veld.value = partners[i].id;
+      keuzes.push(v.veld);
+      f.appendChild(v.rij);
+    }
+    var naam = veldRij('Je naam', 'text', 'naam', 80);
+    var mail = veldRij('Je e-mailadres', 'email', 'email', 160);
+    var tel = veldRij('Of je telefoonnummer', 'tel', 'telefoon', 30);
+    var extra = veldRij('Wil je nog iets toevoegen? (hoeft niet)', 'textarea', 'toelichting', 600);
+    f.appendChild(naam.rij); f.appendChild(mail.rij); f.appendChild(tel.rij); f.appendChild(extra.rij);
+    var val = veldRij('Website', 'text', 'website', 100);
+    val.rij.className = 'veld weg';
+    val.veld.tabIndex = -1;
+    val.veld.autocomplete = 'off';
+    f.appendChild(val.rij);
+    var zorgVink = null;
+    if (d.zorg) {
+      f.appendChild(maak('p', 'waarschuwing', 'Let op: zet geen medische gegevens in je bericht als dat niet nodig is. Bij spoed bel je de huisarts of 112.'));
+      zorgVink = vink('Ik geef toestemming om wat ik hier over mijn gezondheid schrijf te sturen naar de gekozen zorgverlener.', false);
+      f.appendChild(zorgVink.rij);
+    }
+    var ok = vink('Ik geef toestemming om mijn vraag, naam en contactgegevens te sturen naar de aangevinkte bedrijven. Zij mogen mij hierover benaderen.', false);
+    f.appendChild(ok.rij);
+    f.appendChild(maak('p', 'uitleg', 'We bewaren je gegevens ${g.bewaarDagen} dagen en gebruiken ze alleen hiervoor. Je kunt ze daarna zelf laten wissen. Vragen: ${esc(g.privacyAdres)}.'));
+    var melding = maak('p', 'fout', '');
+    f.appendChild(melding);
+    var verstuur = maak('button', 'knop doorsturen', 'Verstuur');
+    verstuur.type = 'submit';
+    f.appendChild(verstuur);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var gekozen = [];
+      for (var i = 0; i < keuzes.length; i++) { if (keuzes[i].checked) gekozen.push(keuzes[i].value); }
+      melding.textContent = '';
+      verstuur.disabled = true;
+      fetch(basis + '/aanvraag', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vraag: laatsteVraag, naam: naam.veld.value, email: mail.veld.value, telefoon: tel.veld.value, toelichting: extra.veld.value,
+          bedrijven: gekozen, toestemming: ok.veld.checked, zorg_toestemming: zorgVink ? zorgVink.veld.checked : false, website: val.veld.value, kanaal: kanaal })
+      }).then(function (r) {
+        return r.json().then(function (x) { return { ok: r.ok, d: x }; });
+      }).then(function (x) {
+        if (!x.ok) { melding.textContent = x.d && x.d.melding ? x.d.melding : 'Dat lukte niet. Probeer het nog eens.'; verstuur.disabled = false; return; }
+        f.textContent = '';
+        f.appendChild(maak('p', 'antwoord', x.d.melding || 'Je vraag is verstuurd.'));
+        if (x.d.bedrijven && x.d.bedrijven.length) f.appendChild(maak('p', 'uitleg', 'Verstuurd naar: ' + x.d.bedrijven.join(', ') + '. Reageren ze niet, dan krijg je na twee dagen een bericht als je een e-mailadres hebt ingevuld.'));
+        if (x.d.verwijderlink) {
+          var p = maak('p', 'uitleg', 'Wil je je gegevens laten wissen? ');
+          p.appendChild(link('Verwijder mijn aanvraag', x.d.verwijderlink));
+          f.appendChild(p);
+        }
+      }).catch(function () {
+        melding.textContent = 'Geen verbinding. Probeer het nog eens.';
+        verstuur.disabled = false;
+      });
+    });
+    uit.appendChild(f);
+    naam.veld.focus();
+  }
+
   function stuur() {
     var tekst = veld.value.replace(/\\s+/g, ' ').trim();
     if (!tekst) { veld.focus(); return; }
     knop.disabled = true;
+    laatsteVraag = tekst;
     toon('antwoord', 'Even zoeken...');
     fetch(adres, {
       method: 'POST',

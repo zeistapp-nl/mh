@@ -78,6 +78,40 @@ create table if not exists activiteit (
   bijgewerkt timestamptz not null default now()
 );
 create index if not exists activiteit_gemeente on activiteit (gemeente, begin_datum);
+
+-- Een aanvraag van een inwoner aan een of meer bedrijven. Alleen hier staan contactgegevens.
+create table if not exists aanvraag (
+  id bigserial primary key,
+  sleutel text unique not null,
+  gemeente text not null,
+  tijd timestamptz not null default now(),
+  vraag text not null default '',
+  toelichting text not null default '',
+  naam text not null default '',
+  email text not null default '',
+  telefoon text not null default '',
+  zorg boolean not null default false,
+  kanaal text not null default '',
+  opvolging_verstuurd timestamptz,
+  verwijderd timestamptz
+);
+create index if not exists aanvraag_gemeente_tijd on aanvraag (gemeente, tijd);
+
+create table if not exists aanvraag_ontvanger (
+  id bigserial primary key,
+  aanvraag_id bigint not null references aanvraag(id) on delete cascade,
+  sleutel text unique not null,
+  aanbieder text not null,
+  naam text not null default '',
+  telefoon text not null default '',
+  verstuurd timestamptz,
+  verstuurd_aan text not null default '',
+  mail_fout text not null default '',
+  bekeken timestamptz,
+  reactie text not null default '',
+  reactie_tijd timestamptz
+);
+create index if not exists aanvraag_ontvanger_aanvraag on aanvraag_ontvanger (aanvraag_id);
 `;
 
 export async function migreer(): Promise<boolean> {

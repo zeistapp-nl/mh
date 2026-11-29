@@ -7,6 +7,7 @@ import { beantwoord } from './antwoord.js';
 import { aiBeschikbaar, ApiFout } from './ai.js';
 import { laad } from './gegevens.js';
 import { bewaarPaginas, verwerk, type BronPagina } from './verwerk.js';
+import { opvolgen, registreerAanvraag, ruimOp } from './aanvraag.js';
 
 const app = Fastify({ logger: true, trustProxy: true, bodyLimit: 12 * 1024 * 1024 });
 
@@ -325,6 +326,12 @@ app.post<{ Body: { sleutels?: unknown } }>('/beheer/aanbieders', async (verzoek,
   );
   return { rijen: [...r.rows, ...a.rows] };
 });
+
+registreerAanvraag(app, sleutelKlopt);
+
+// Opvolging bij stilte en opruimen na de bewaartermijn.
+setInterval(() => void opvolgen().catch((fout) => app.log.error(fout, 'opvolgen mislukt')), 30 * 60 * 1000).unref();
+setInterval(() => void ruimOp().catch((fout) => app.log.error(fout, 'opruimen mislukt')), 12 * 3600 * 1000).unref();
 
 const poort = Number(process.env.PORT || 3000);
 
