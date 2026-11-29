@@ -1,6 +1,6 @@
 # Vraag het Zeist — uitwerking fase 1
 
-Stand: 29 november 2026. Wacht op akkoord; er is niets gebouwd, verstuurd of gewijzigd.
+Stand: 29 november 2026. Fase 2 is gestart. Er draait een niet-vindbare testversie op Railway (project `vraag-het-zeist-test`, Amsterdam) met de bedrijventabel van 1.343 regels erin. De code staat in de map `vraaghet/`, de testset van 30 vragen in `vraaghet/testset/vragen.json`. De antwoordstappen zijn nog niet gebouwd; de testversie geeft een proefantwoord. Er is niets live gezet in de ZeistApp en er is niemand gemaild.
 
 **Besluiten van Martijn (29-11)**: het vraagveld staat in een pagina in de app, niet achter een tegel; een plek bovenaan het startscherm kan niet; doorsturen alleen naar leden; ZeistApp is verantwoordelijk voor de gegevens; de ledenlijst komt uit het Excelbestand met lidmaatschappen (peildatum 29-11: 56 leden, inclusief 4 in behandeling); aanvragen gaan naar het e-mailadres uit dat bestand; akkoord voor één proefpagina in de TemplateApp; testversie op Railway en volledige CMS-uitlezing wachten nog.
 
