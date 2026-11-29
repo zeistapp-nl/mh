@@ -2,7 +2,7 @@
 
 Stand: 29 november 2026. Wacht op akkoord; er is niets gebouwd, verstuurd of gewijzigd.
 
-**Besluiten van Martijn (29-11)**: het vraagveld staat in een pagina in de app, niet achter een tegel; een plek bovenaan het startscherm kan niet; doorsturen alleen naar leden; ZeistApp is verantwoordelijk voor de gegevens; de ledenlijst komt uit een Excelbestand; testversie op Railway en volledige CMS-uitlezing wachten nog.
+**Besluiten van Martijn (29-11)**: het vraagveld staat in een pagina in de app, niet achter een tegel; een plek bovenaan het startscherm kan niet; doorsturen alleen naar leden; ZeistApp is verantwoordelijk voor de gegevens; de ledenlijst komt uit het Excelbestand met lidmaatschappen (peildatum 29-11: 56 leden, inclusief 4 in behandeling); aanvragen gaan naar het e-mailadres uit dat bestand; akkoord voor één proefpagina in de TemplateApp; testversie op Railway en volledige CMS-uitlezing wachten nog.
 
 ## 0. Wat nu wringt in het plan
 
@@ -90,11 +90,11 @@ Aanname: 1.200 + 4.000 tokens invoer en 150 + 400 tokens uitvoer per vraag. Eenm
 
 Nog open na de antwoorden van 29-11:
 
-1. **Ledenlijst**: het Excelbestand, met per lid de bedrijfsnaam, lid tot wanneer en het adres voor aanvragen.
+1. **Leden informeren**: het adres voor aanvragen komt uit de factuurexport. Leden krijgen vóór de start bericht dat daar aanvragen binnenkomen; die mail gaat pas uit na akkoord.
 2. **Grens** na 8 weken: een getal (voorstel 150 vragen en 20 aanvragen per maand) of alleen een datum om de cijfers te bekijken.
 3. **Model**: Sonnet 5.5 met Haiku 5.5 of Opus 5.5. Voorstel: kiezen op de testscore per model.
 4. **Wachten**: geldt dat voor heel fase 2, of alleen voor de testversie op Railway en de CMS-uitlezing?
-5. **Proefpagina in de TemplateApp**: nodig om te testen of een CMS-pagina de code toelaat. Vraagt akkoord, want het is een wijziging in het CMS.
+5. **Proefpagina in de TemplateApp**: akkoord gegeven op 29-11; uitkomst volgt.
 6. **AVG**: aangenomen zijn info@zeistapp.nl voor verzoeken en 90 dagen bewaren.
 
 **Nodig van jou bij de start van fase 2**: een Anthropic-sleutel en een Brevo-sleutel (via het beveiligde formulier, niet in de chat), een testadres voor aanvragen, en het telefoonnummer van de huisartsenpost dat je wilt tonen.
