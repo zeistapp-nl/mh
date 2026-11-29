@@ -41,6 +41,43 @@ create table if not exists vraag (
   duur_ms integer not null default 0
 );
 create index if not exists vraag_gemeente_tijd on vraag (gemeente, tijd);
+
+alter table aanbieder add column if not exists openingstijden text not null default '';
+alter table aanbieder add column if not exists tekst text not null default '';
+
+-- Pagina's zoals ze uit het CMS zijn gelezen. Hieruit worden aanbieders en activiteiten afgeleid.
+create table if not exists bron_pagina (
+  sleutel text primary key,
+  gemeente text not null,
+  rubriek text not null default '',
+  cms_id text not null default '',
+  titel text not null default '',
+  html text not null default '',
+  live boolean not null default true,
+  lijst_tekst text not null default '',
+  extra text not null default '',
+  bijgewerkt timestamptz not null default now()
+);
+create index if not exists bron_pagina_gemeente on bron_pagina (gemeente, rubriek);
+
+create table if not exists activiteit (
+  sleutel text primary key,
+  gemeente text not null,
+  bron_cms_id text not null default '',
+  zichtbaar boolean not null default true,
+  titel text not null,
+  begin_datum text not null default '',
+  begin_tijd text not null default '',
+  eind_datum text not null default '',
+  eind_tijd text not null default '',
+  locatie text not null default '',
+  adres text not null default '',
+  omschrijving text not null default '',
+  website text not null default '',
+  tekst text not null default '',
+  bijgewerkt timestamptz not null default now()
+);
+create index if not exists activiteit_gemeente on activiteit (gemeente, begin_datum);
 `;
 
 export async function migreer(): Promise<boolean> {

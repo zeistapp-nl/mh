@@ -16,6 +16,10 @@ export interface Kaart {
   telefoon: string;
   website: string;
   lid: boolean;
+  // 'activiteit' heeft een datum in 'wanneer'; de rest is een bedrijf, organisatie of pagina in de app.
+  soort: 'activiteit' | 'aanbieder';
+  wanneer: string;
+  openingstijden: string;
 }
 
 export interface Antwoord {
@@ -55,7 +59,7 @@ function tekstGeenPassend(g: Gemeente): string {
 function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[]): string {
   const basis = aantal === 1 ? `Dit vond ik in de ${g.appNaam}:` : `Deze ${aantal} vond ik in de ${g.appNaam}:`;
   if (!onbekend.length) return basis;
-  return `${basis} Dit weet ik niet: ${onbekend.join(', ')}. Vraag het na bij het bedrijf zelf.`;
+  return `${basis} Dit weet ik niet: ${onbekend.join(', ')}. Vraag het daar zelf na.`;
 }
 
 // Een reden van het model mag alleen blijven als er geen gegeven in staat dat niet in de bron staat.
@@ -90,23 +94,32 @@ export function rangschik<T extends { geschiktheid: 'sterk' | 'redelijk'; kandid
   );
 }
 
-function kaart(k: Kandidaat, reden: string): Kaart {
+// De plek die bij de vraag past staat voorop, zodat de kaart laat zien waarom dit bedrijf getoond wordt.
+function kaart(k: Kandidaat, reden: string, voorkeur: Set<string>): Kaart {
+  const plekken = [...k.labels].sort((a, b) => Number(voorkeur.has(norm(b))) - Number(voorkeur.has(norm(a))));
   return {
     id: k.sleutel,
     naam: k.naam,
-    plek: k.labels[0] || '',
-    plekken: k.labels,
+    plek: plekken[0] || '',
+    plekken,
     reden,
     omschrijving: k.omschrijving,
     adres: k.adres,
     telefoon: k.telefoon,
     website: k.website,
     lid: k.lid,
+    soort: k.soort === 'activiteit' ? 'activiteit' : 'aanbieder',
+    wanneer: k.soort === 'activiteit' ? k.aanbod : '',
+    openingstijden: k.openingstijden || '',
   };
 }
 
 function leeg(g: Gemeente, uitkomst: Uitkomst, antwoord: string, start: number, zorg = false): Antwoord {
   return { uitkomst, antwoord, kaarten: [], onbekend: [], doorsturen: false, zorg, lidLabel: g.lidLabel, duur_ms: Date.now() - start };
+}
+
+function isoOfLeeg(s: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s : '';
 }
 
 export interface Opties {
@@ -149,6 +162,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
     zoekwoorden: begrip.zoekwoorden.slice(0, 6),
     bedrijfsnaam: begrip.bedrijfsnaam,
     plaats: begrip.plaats,
+    activiteiten: begrip.soort === 'activiteit' ? { van: isoOfLeeg(begrip.datum_van), tot: isoOfLeeg(begrip.datum_tot) } : undefined,
   }).slice(0, MAX_KANDIDATEN);
   const zorg = begrip.soort === 'zorg';
 
@@ -178,7 +192,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
 
   const kaarten = rangschik(gekozen)
     .slice(0, MAX_KAARTEN)
-    .map((x) => kaart(x.kandidaat, veiligeReden(x.reden, x.kandidaat)));
+    .map((x) => kaart(x.kandidaat, veiligeReden(x.reden, x.kandidaat), new Set(categorieen.map(norm))));
 
   // Alleen eisen die de vraagsteller zelf noemde mogen als "onbekend" terugkomen.
   const eisNorm = new Map(eisen.map((e) => [norm(e), e]));

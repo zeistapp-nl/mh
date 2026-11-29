@@ -50,6 +50,8 @@ export function pagina(g: Gemeente, opties: { venster: boolean }): string {
   .knoppen a { font-size: 0.88rem; font-weight: 600; text-decoration: none; color: var(--tekst); border: 1.5px solid var(--kleur); border-radius: 10px; padding: 8px 12px; }
   .doorsturen { margin-top: 14px; width: 100%; }
   .uitleg { color: var(--grijs); font-size: 0.8rem; margin-top: 10px; }
+  .kaart p.wanneer { font-weight: 600; }
+  .kaart p.tijden { color: var(--grijs); font-size: 0.82rem; }
 </style>
 </head>
 <body>
@@ -109,9 +111,11 @@ ${opties.venster ? '' : `<div class="kop"><h1>${esc(g.titel)}</h1><p>Typ je vraa
       kaart.appendChild(maak('h2', '', k.naam));
       if (k.lid) { heeftLid = true; kaart.appendChild(maak('span', 'lid', d.lidLabel || 'Partner')); }
       if (k.plek) kaart.appendChild(maak('div', 'plek', k.plek));
+      if (k.wanneer) kaart.appendChild(maak('p', 'wanneer', k.wanneer));
       if (k.reden) kaart.appendChild(maak('p', '', k.reden));
       if (k.omschrijving) kaart.appendChild(maak('p', '', k.omschrijving.length > 180 ? k.omschrijving.slice(0, 177) + '...' : k.omschrijving));
       if (k.adres) kaart.appendChild(maak('p', '', k.adres));
+      if (k.openingstijden) kaart.appendChild(maak('p', 'tijden', 'Openingstijden volgens de app: ' + k.openingstijden.split('; ').join(' · ')));
       var knoppen = maak('div', 'knoppen', '');
       if (k.telefoon) knoppen.appendChild(link('Bellen', 'tel:' + k.telefoon));
       if (k.website) knoppen.appendChild(link('Website', /^https?:/i.test(k.website) ? k.website : 'https://' + k.website));

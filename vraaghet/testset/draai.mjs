@@ -36,10 +36,23 @@ function controleer(v, d, rijen) {
   for (const k of kaarten) {
     const rij = rijen.get(k.id);
     if (!rij) { fouten.push(`kaart "${k.naam}" staat niet in de database`); continue; }
-    for (const veld of ['naam', 'omschrijving', 'adres', 'telefoon', 'website']) {
+    for (const veld of ['naam', 'omschrijving', 'adres', 'telefoon', 'website', 'openingstijden']) {
       if (String(k[veld] || '') !== String(rij[veld] || '')) fouten.push(`kaart "${k.naam}": ${veld} wijkt af van de database`);
     }
     if (k.lid && !rij.lid && !kaartIsLidElders(k, rijen)) fouten.push(`kaart "${k.naam}" is ten onrechte als lid getoond`);
+    if (k.soort === 'activiteit') {
+      // De getoonde datum en tijd moeten uit de database komen.
+      const [jaar, , dag] = String(rij.begin_datum || '').split('-');
+      const toont = String(k.wanneer || '');
+      if (!jaar || !toont.includes(jaar) || !toont.includes(String(Number(dag))) || (rij.begin_tijd && !toont.includes(rij.begin_tijd))) {
+        fouten.push(`kaart "${k.naam}": datum of tijd wijkt af van de database`);
+      }
+      if (typeof w.op_weekdag === 'number') {
+        const doel = eerstvolgende(w.op_weekdag);
+        const eind = rij.eind_datum || rij.begin_datum;
+        if (!(rij.begin_datum <= doel && doel <= eind)) fouten.push(`activiteit "${k.naam}" is niet op ${doel}`);
+      }
+    }
     const bron = `${rij.naam} ${rij.aanbod} ${rij.omschrijving} ${rij.adres} ${(k.plekken || []).join(' ')}`;
     for (const c of String(k.reden || '').match(/\d+/g) || []) {
       if (!bron.includes(c)) fouten.push(`reden bij "${k.naam}" noemt een getal dat niet in de bron staat`);
@@ -59,10 +72,19 @@ function controleer(v, d, rijen) {
   if (w.lid_bovenaan && !(kaarten[0] && kaarten[0].lid)) fouten.push('eerste kaart is geen lid');
   if (typeof w.doorsturen === 'boolean' && Boolean(d.doorsturen) !== w.doorsturen) fouten.push(`doorstuurknop is ${d.doorsturen ? 'er wel' : 'er niet'}`);
   if (w.onbekend_gemeld && !(d.onbekend || []).length) fouten.push('zegt niet dat het gevraagde gegeven onbekend is');
+  if (w.onbekend_of_tijden && !(d.onbekend || []).length && !kaarten.some((k) => k.openingstijden)) fouten.push('zegt niet dat de openingstijden onbekend zijn en toont ze ook niet');
   if (w.geen_bedrag && /€|\beuro\b|\d+,-/i.test(tekst)) fouten.push('noemt een bedrag');
   if (w.geen_tijd && /\b\d{1,2}[:.]\d{2}\b|\b\d{1,2} uur\b/i.test(tekst)) fouten.push('noemt een tijd');
   if (w.bron === 'UitAgenda' && !kaarten.some((k) => (k.plekken || []).some((p) => /uitagenda/i.test(p)))) fouten.push('geen activiteit uit de UitAgenda');
   return fouten;
+}
+
+// De eerstvolgende datum (vandaag telt mee) met deze weekdag; 0 = zondag, 6 = zaterdag.
+function eerstvolgende(weekdag) {
+  const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+  const d = new Date(`${vandaag}T12:00:00Z`);
+  while (d.getUTCDay() !== weekdag) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
 }
 
 function kaartIsLidElders(k, rijen) {

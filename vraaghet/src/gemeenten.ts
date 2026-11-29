@@ -6,6 +6,10 @@ export interface Gemeente {
   titel: string;
   appNaam: string;
   kernen: string[];
+  // Rubrieken met activiteiten op datum.
+  agendaRubrieken: string[];
+  // Rubrieken met uitlegpagina's in plaats van één bedrijf of organisatie per pagina.
+  infoRubrieken: string[];
   kleur: string;
   kleurDonker: string;
   lidLabel: string;
@@ -21,6 +25,8 @@ export const gemeenten: Record<string, Gemeente> = {
     titel: 'Vraag het Zeist',
     appNaam: 'ZeistApp',
     kernen: ['Zeist', 'Den Dolder', 'Bosch en Duin', 'Huis ter Heide', 'Austerlitz'],
+    agendaRubrieken: ['UitAgenda'],
+    infoRubrieken: ['Gemeente', 'Fit & Vitaal', 'Fietsen & Wandelen', 'Duurzaam wonen', 'Bouwen & Wonen', 'Winkelgebieden'],
     kleur: '#F5A623',
     kleurDonker: '#D4471A',
     lidLabel: 'ZeistApp-partner',

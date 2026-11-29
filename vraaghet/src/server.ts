@@ -6,8 +6,9 @@ import { dbWerkt, migreer, pool } from './db.js';
 import { beantwoord } from './antwoord.js';
 import { aiBeschikbaar, ApiFout } from './ai.js';
 import { laad } from './gegevens.js';
+import { bewaarPaginas, verwerk, type BronPagina } from './verwerk.js';
 
-const app = Fastify({ logger: true, trustProxy: true, bodyLimit: 2 * 1024 * 1024 });
+const app = Fastify({ logger: true, trustProxy: true, bodyLimit: 12 * 1024 * 1024 });
 
 // Testversie: nergens vindbaar voor zoekmachines.
 app.addHook('onSend', async (_verzoek, antwoord) => {
@@ -198,6 +199,66 @@ app.post<{ Body: { gemeente?: unknown; regels?: unknown } }>('/beheer/import/aan
   return { ok: true, ontvangen: regels.length, bewaard };
 });
 
+// Invoer van gelezen CMS-pagina's vanuit n8n. Daarna worden de regels opnieuw afgeleid.
+app.post<{ Body: { gemeente?: unknown; paginas?: unknown } }>('/beheer/import/paginas', async (verzoek, antwoord) => {
+  if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
+  const g = vindGemeente(typeof verzoek.body?.gemeente === 'string' ? verzoek.body.gemeente : undefined);
+  if (!g) return antwoord.code(400).send({ melding: 'Onbekende gemeente.' });
+  if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
+  const ruw = Array.isArray(verzoek.body?.paginas) ? (verzoek.body.paginas as Record<string, unknown>[]) : [];
+  const paginas: BronPagina[] = ruw.map((r) => ({
+    sleutel: tekst(r.sleutel, 120),
+    rubriek: tekst(r.rubriek, 120),
+    cms_id: tekst(r.cms_id, 40),
+    titel: tekst(r.titel, 300),
+    html: tekst(r.html, 60000),
+    live: r.live !== false,
+    lijst_tekst: tekst(r.lijst_tekst, 400),
+    extra: tekst(r.extra, 4000),
+  }));
+  try {
+    const bewaard = await bewaarPaginas(g, paginas);
+    const stand = verzoek.body && (verzoek.body as { verwerk?: unknown }).verwerk === false ? null : await verwerk(g);
+    await laad(g.sleutel, true);
+    return { ok: true, ontvangen: ruw.length, bewaard, verwerkt: stand };
+  } catch (fout) {
+    verzoek.log.error(fout, 'import van pagina\'s mislukt');
+    return antwoord.code(500).send({ melding: 'Import mislukt.' });
+  }
+});
+
+// Leidt alle regels opnieuw af uit de bewaarde pagina's, bijvoorbeeld na een verbetering van de verwerking.
+app.post<{ Body: { gemeente?: unknown } }>('/beheer/verwerk', async (verzoek, antwoord) => {
+  if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
+  const g = vindGemeente(typeof verzoek.body?.gemeente === 'string' ? verzoek.body.gemeente : 'zeist');
+  if (!g) return antwoord.code(400).send({ melding: 'Onbekende gemeente.' });
+  const stand = await verwerk(g);
+  await laad(g.sleutel, true);
+  return { ok: true, verwerkt: stand };
+});
+
+// Steekproef van afgeleide regels per rubriek, om de verwerking te controleren.
+app.get<{ Querystring: { gemeente?: string; rubriek?: string; aantal?: string; vanaf?: string } }>('/beheer/steekproef', async (verzoek, antwoord) => {
+  if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
+  if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
+  const aantal = Math.min(Math.max(Number(verzoek.query.aantal || 10), 1), 200);
+  const vanaf = Math.max(Number(verzoek.query.vanaf || 0), 0);
+  const gemeente = verzoek.query.gemeente || 'zeist';
+  if (verzoek.query.rubriek === 'UitAgenda') {
+    const r = await pool.query(
+      'select sleutel, titel, begin_datum, begin_tijd, eind_datum, eind_tijd, locatie, adres, omschrijving, website, zichtbaar from activiteit where gemeente = $1 order by begin_datum, begin_tijd offset $2 limit $3',
+      [gemeente, vanaf, aantal],
+    );
+    return { rijen: r.rows };
+  }
+  const r = await pool.query(
+    `select sleutel, rubriek, soort, naam, aanbod, omschrijving, adres, telefoon, email, website, openingstijden, left(zoekwoorden, 120) as zoekwoorden, length(tekst) as tekst_lengte, lid, bron_zichtbaar
+       from aanbieder where gemeente = $1 and categorie = '' and ($2::text is null or rubriek = $2) order by rubriek, naam offset $3 limit $4`,
+    [gemeente, verzoek.query.rubriek || null, vanaf, aantal],
+  );
+  return { rijen: r.rows };
+});
+
 // Stand van de gegevens, om na een import te controleren.
 app.get('/beheer/stand', async (verzoek, antwoord) => {
   if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
@@ -206,11 +267,18 @@ app.get('/beheer/stand', async (verzoek, antwoord) => {
     'select gemeente, rubriek, count(*)::int as regels, count(*) filter (where lid)::int as leden from aanbieder group by 1, 2 order by 1, 2',
   );
   const vragen = await pool.query('select gemeente, kanaal, count(*)::int as n from vraag group by 1, 2 order by 1, 2');
+  const paginas = await pool.query('select gemeente, rubriek, count(*)::int as n from bron_pagina group by 1, 2 order by 1, 2');
+  const activiteiten = await pool.query("select gemeente, count(*)::int as n, min(begin_datum) as eerste, max(begin_datum) as laatste from activiteit group by 1");
+  const gevuld = await pool.query(
+    `select rubriek, count(*)::int as n, count(*) filter (where telefoon <> '')::int as telefoon, count(*) filter (where adres <> '')::int as adres,
+            count(*) filter (where website <> '')::int as website, count(*) filter (where openingstijden <> '')::int as tijden, count(*) filter (where omschrijving <> '')::int as omschrijving
+       from aanbieder where categorie = '' and bron_zichtbaar group by 1 order by 1`,
+  );
   // Alleen de namen van instellingen, nooit de waarden.
   const instellingen = Object.keys(process.env)
     .filter((n) => /anthropic|vraag|sleutel|model/i.test(n))
     .sort();
-  return { ai: aiBeschikbaar(), instellingen, aanbieders: perRubriek.rows, vragen: vragen.rows };
+  return { ai: aiBeschikbaar(), instellingen, aanbieders: perRubriek.rows, paginas: paginas.rows, activiteiten: activiteiten.rows, gevuld: gevuld.rows, vragen: vragen.rows };
 });
 
 // Compact overzicht per categorie, als platte tekst: aantal, leden en de eerste namen.
@@ -244,10 +312,18 @@ app.post<{ Body: { sleutels?: unknown } }>('/beheer/aanbieders', async (verzoek,
   if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
   const sleutels = Array.isArray(verzoek.body?.sleutels) ? (verzoek.body.sleutels as unknown[]).filter((x): x is string => typeof x === 'string').slice(0, 200) : [];
   const r = await pool.query(
-    'select sleutel, rubriek, categorie, naam, aanbod, omschrijving, adres, telefoon, website, lid, bron_zichtbaar from aanbieder where sleutel = any($1)',
+    'select sleutel, rubriek, categorie, naam, aanbod, omschrijving, adres, telefoon, website, lid, bron_zichtbaar, openingstijden from aanbieder where sleutel = any($1)',
     [sleutels],
   );
-  return { rijen: r.rows };
+  // Activiteiten in dezelfde vorm, zodat de testset ook die kaarten kan nalopen.
+  const a = await pool.query(
+    `select sleutel, 'UitAgenda' as rubriek, '' as categorie, titel as naam, concat_ws(' ', begin_datum, begin_tijd, eind_datum, eind_tijd) as aanbod,
+            begin_datum, begin_tijd, eind_datum, omschrijving, concat_ws(', ', nullif(locatie, ''), nullif(adres, '')) as adres, '' as telefoon, website,
+            false as lid, zichtbaar as bron_zichtbaar, '' as openingstijden
+       from activiteit where sleutel = any($1)`,
+    [sleutels],
+  );
+  return { rijen: [...r.rows, ...a.rows] };
 });
 
 const poort = Number(process.env.PORT || 3000);

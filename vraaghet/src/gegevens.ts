@@ -14,6 +14,11 @@ export interface Aanbieder {
   website: string;
   zoekwoorden: string;
   lid: boolean;
+  openingstijden: string;
+  tekst: string;
+  // Alleen bij activiteiten.
+  begin_datum?: string;
+  eind_datum?: string;
 }
 
 export interface Kandidaat extends Aanbieder {
@@ -24,7 +29,51 @@ export interface Kandidaat extends Aanbieder {
 interface Verzameling {
   geladen: number;
   rijen: Aanbieder[];
+  activiteiten: Aanbieder[];
   labels: string[];
+}
+
+const DAGNAMEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+
+// "zaterdag 5 december 2026" uit "2026-12-05", zonder tijdzones.
+export function datumTekst(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return '';
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return `${DAGNAMEN[d.getUTCDay()]} ${d.getUTCDate()} ${MAANDEN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+export function vandaagIso(): string {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+}
+
+export function plusDagen(iso: string, dagen: number): string {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + dagen);
+  return d.toISOString().slice(0, 10);
+}
+
+interface ActiviteitRij {
+  sleutel: string;
+  titel: string;
+  begin_datum: string;
+  begin_tijd: string;
+  eind_datum: string;
+  eind_tijd: string;
+  locatie: string;
+  adres: string;
+  omschrijving: string;
+  website: string;
+  tekst: string;
+}
+
+function wanneer(a: ActiviteitRij): string {
+  let s = datumTekst(a.begin_datum);
+  if (a.begin_tijd) s += `, ${a.begin_tijd} uur`;
+  if (a.eind_datum && a.eind_datum !== a.begin_datum) s += ` tot en met ${datumTekst(a.eind_datum)}`;
+  else if (a.eind_tijd && a.begin_tijd) s = s.replace(`${a.begin_tijd} uur`, `${a.begin_tijd} tot ${a.eind_tijd} uur`);
+  return s;
 }
 
 const cache = new Map<string, Verzameling>();
@@ -49,15 +98,41 @@ export function label(a: { rubriek: string; categorie: string }): string {
 export async function laad(gemeente: string, forceer = false): Promise<Verzameling> {
   const bestaand = cache.get(gemeente);
   if (bestaand && !forceer && Date.now() - bestaand.geladen < VERS_MS) return bestaand;
-  if (!pool) return bestaand ?? { geladen: Date.now(), rijen: [], labels: [] };
+  if (!pool) return bestaand ?? { geladen: Date.now(), rijen: [], activiteiten: [], labels: [] };
   const r = await pool.query(
-    `select sleutel, rubriek, categorie, soort, naam, aanbod, omschrijving, adres, telefoon, email, website, zoekwoorden, lid
+    `select sleutel, rubriek, categorie, soort, naam, aanbod, omschrijving, adres, telefoon, email, website, zoekwoorden, lid, openingstijden, tekst
        from aanbieder where gemeente = $1 and bron_zichtbaar order by sleutel`,
     [gemeente],
   );
   const rijen = r.rows as Aanbieder[];
+  const act = await pool.query(
+    `select sleutel, titel, begin_datum, begin_tijd, eind_datum, eind_tijd, locatie, adres, omschrijving, website, tekst
+       from activiteit where gemeente = $1 and zichtbaar and coalesce(nullif(eind_datum, ''), begin_datum) >= $2 order by begin_datum, begin_tijd`,
+    [gemeente, vandaagIso()],
+  );
+  const activiteiten = (act.rows as ActiviteitRij[]).map(
+    (a): Aanbieder => ({
+      sleutel: a.sleutel,
+      rubriek: 'UitAgenda',
+      categorie: '',
+      soort: 'activiteit',
+      naam: a.titel,
+      aanbod: wanneer(a),
+      omschrijving: a.omschrijving,
+      adres: [a.locatie, a.adres].filter(Boolean).join(', '),
+      telefoon: '',
+      email: '',
+      website: a.website,
+      zoekwoorden: '',
+      lid: false,
+      openingstijden: '',
+      tekst: a.tekst,
+      begin_datum: a.begin_datum,
+      eind_datum: a.eind_datum || a.begin_datum,
+    }),
+  );
   const labels = [...new Set(rijen.map(label))].sort((a, b) => a.localeCompare(b, 'nl'));
-  const v = { geladen: Date.now(), rijen, labels };
+  const v = { geladen: Date.now(), rijen, activiteiten, labels };
   cache.set(gemeente, v);
   return v;
 }
@@ -67,9 +142,36 @@ export interface Zoekopdracht {
   zoekwoorden: string[];
   bedrijfsnaam: string;
   plaats: string;
+  // Alleen bij een vraag naar activiteiten: de dagen waar de vraag over gaat (leeg = de komende twee weken).
+  activiteiten?: { van: string; tot: string };
 }
 
-const MAX_MET_TEKST = 15;
+const MAX_ACTIVITEITEN = 25;
+
+// Activiteiten binnen de gevraagde dagen; zoekwoorden bepalen de volgorde.
+function zoekActiviteiten(v: Verzameling, z: Zoekopdracht, woorden: string[]): Kandidaat[] {
+  if (!z.activiteiten) return [];
+  const vandaag = vandaagIso();
+  const van = z.activiteiten.van && z.activiteiten.van >= vandaag ? z.activiteiten.van : vandaag;
+  const tot = z.activiteiten.tot && z.activiteiten.tot >= van ? z.activiteiten.tot : z.activiteiten.van ? van : plusDagen(vandaag, 14);
+  const uit: Kandidaat[] = [];
+  for (const a of v.activiteiten) {
+    const begin = a.begin_datum || '';
+    const eind = a.eind_datum || begin;
+    if (eind < van || begin > tot) continue;
+    const naam = norm(a.naam);
+    const tekst = norm(`${a.omschrijving} ${a.tekst} ${a.adres}`);
+    let score = 4;
+    for (const w of woorden) {
+      if (naam.includes(w)) score += 3;
+      if (tekst.includes(w)) score += 2;
+    }
+    uit.push({ ...a, labels: ['UitAgenda'], score });
+  }
+  return uit.sort((a, b) => b.score - a.score || (a.begin_datum || '').localeCompare(b.begin_datum || '')).slice(0, MAX_ACTIVITEITEN);
+}
+
+const MAX_MET_TEKST = 20;
 const MAX_ALLEEN_NAAM = 45;
 
 function uitgelicht(a: Aanbieder): boolean {
@@ -94,11 +196,13 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
       const cat = norm(a.categorie);
       const tekst = norm(`${a.aanbod} ${a.omschrijving}`);
       const zw = norm(a.zoekwoorden);
+      const heel = norm(a.tekst);
       for (const w of woorden) {
         if (naam.includes(w)) score += 3;
         if (cat.includes(w)) score += 2;
         if (tekst.includes(w)) score += 2;
-        if (zw.includes(w)) score += 1;
+        else if (zw.includes(w)) score += 2;
+        else if (heel.includes(w)) score += 1;
       }
     }
     if (score > 0 && plaats.length >= 3 && norm(a.adres).includes(plaats)) score += 2;
@@ -130,5 +234,8 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
   );
   const metTekst = alles.filter((k) => k.omschrijving || k.adres || k.telefoon || k.website);
   const alleenNaam = alles.filter((k) => !(k.omschrijving || k.adres || k.telefoon || k.website));
-  return [...metTekst.slice(0, MAX_MET_TEKST), ...alleenNaam.slice(0, MAX_ALLEEN_NAAM)].sort((a, b) => b.score - a.score);
+  const activiteiten = zoekActiviteiten(v, z, woorden);
+  const ruimte = activiteiten.length ? Math.max(8, MAX_MET_TEKST - 5) : MAX_MET_TEKST;
+  const overig = [...metTekst.slice(0, ruimte), ...alleenNaam.slice(0, activiteiten.length ? 10 : MAX_ALLEEN_NAAM)].sort((a, b) => b.score - a.score);
+  return [...activiteiten, ...overig];
 }
