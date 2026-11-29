@@ -322,7 +322,7 @@ ${aanvraag.email ? `<p>E-mail: <a href="mailto:${esc(aanvraag.email)}">${esc(aan
     const getoond = await pool.query(
       `select x->>'id' as id, count(*)::int as getoond, count(*) filter (where (x->>'positie')::int = 1)::int as bovenaan
          from vraag, jsonb_array_elements(getoond) x
-        where gemeente = $1 and to_char(tijd at time zone 'Europe/Amsterdam', 'YYYY-MM') = $2 group by 1`,
+        where gemeente = $1 and kanaal <> 'testset' and to_char(tijd at time zone 'Europe/Amsterdam', 'YYYY-MM') = $2 group by 1`,
       [gemeente, maand],
     );
     const aanvragen = await pool.query(
@@ -344,12 +344,12 @@ ${aanvraag.email ? `<p>E-mail: <a href="mailto:${esc(aanvraag.email)}">${esc(aan
       .map((r) => ({ naam: naamVan.get(String(r.id))?.naam || String(r.id), lid: naamVan.get(String(r.id))?.lid || false, ...r }))
       .sort((a, b) => Number((b as { getoond?: number }).getoond || 0) - Number((a as { getoond?: number }).getoond || 0));
     const totaal = await pool.query(
-      `select uitkomst, count(*)::int as n from vraag where gemeente = $1 and to_char(tijd at time zone 'Europe/Amsterdam', 'YYYY-MM') = $2 group by 1 order by 2 desc`,
+      `select uitkomst, count(*)::int as n from vraag where gemeente = $1 and kanaal <> 'testset' and to_char(tijd at time zone 'Europe/Amsterdam', 'YYYY-MM') = $2 group by 1 order by 2 desc`,
       [gemeente, maand],
     );
     const zonder = await pool.query(
       `select tekst, soort, count(*)::int as n, max(tijd) as laatst from vraag
-        where gemeente = $1 and to_char(tijd at time zone 'Europe/Amsterdam', 'YYYY-MM') = $2 and uitkomst = 'geen_passend' group by 1, 2 order by 3 desc, 4 desc limit 200`,
+        where gemeente = $1 and kanaal <> 'testset' and to_char(tijd at time zone 'Europe/Amsterdam', 'YYYY-MM') = $2 and uitkomst = 'geen_passend' group by 1, 2 order by 3 desc, 4 desc limit 200`,
       [gemeente, maand],
     );
     return { gemeente, maand, vragen: totaal.rows, per_aanbieder: perAanbieder, zonder_goed_antwoord: zonder.rows };
