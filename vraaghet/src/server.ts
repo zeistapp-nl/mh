@@ -190,6 +190,31 @@ app.get('/beheer/stand', async (verzoek, antwoord) => {
   return { aanbieders: perRubriek.rows, vragen: vragen.rows };
 });
 
+// Compact overzicht per categorie, als platte tekst: aantal, leden en de eerste namen.
+app.get<{ Querystring: { gemeente?: string; rubriek?: string; namen?: string } }>('/beheer/overzicht', async (verzoek, antwoord) => {
+  if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
+  if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
+  const g = vindGemeente(verzoek.query.gemeente || 'zeist');
+  if (!g) return antwoord.code(400).send({ melding: 'Onbekende gemeente.' });
+  const maxNamen = Math.min(Math.max(Number(verzoek.query.namen || 3), 0), 50);
+  const r = await pool.query(
+    `select rubriek, categorie, bron_zichtbaar,
+            count(*)::int as n,
+            coalesce(string_agg(naam, '; ' order by naam) filter (where lid), '') as leden,
+            (array_agg(naam order by (soort in ('Plusvermelding', 'oud-uitgelicht')) desc, naam))[1:$3] as namen
+       from aanbieder
+      where gemeente = $1 and ($2::text is null or rubriek = $2)
+      group by 1, 2, 3
+      order by 1, 2`,
+    [g.sleutel, verzoek.query.rubriek || null, maxNamen],
+  );
+  const regels = r.rows.map(
+    (x) =>
+      `${x.rubriek} > ${x.categorie || '(eigen pagina)'}${x.bron_zichtbaar ? '' : ' [onzichtbaar]'} | ${x.n} | leden: ${x.leden || '-'} | ${(x.namen || []).join('; ')}`,
+  );
+  return antwoord.type('text/plain; charset=utf-8').send(regels.join('\n') + '\n');
+});
+
 const poort = Number(process.env.PORT || 3000);
 
 migreer()
