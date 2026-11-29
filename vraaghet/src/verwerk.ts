@@ -105,12 +105,17 @@ const DAGEN = 'maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag';
 
 export function openingstijden(tekst: string): string {
   const regels: string[] = [];
-  const kop = new RegExp(`^(${DAGEN})\\b`, 'i');
+  const kop = new RegExp(`^(${DAGEN})\\b\\s*:?\\s*(.*)$`, 'i');
   for (const regel of tekst.split('\n')) {
     const r = regel.trim();
-    if (r.length > 70 || !kop.test(r)) continue;
-    if (!/\d|gesloten|afspraak|open/i.test(r)) continue;
-    regels.push(r.replace(/\s*[:]\s*/, ': ').replace(new RegExp(`^(${DAGEN})\\s+(?=[\\dA-Za-z])`, 'i'), (_h, dag: string) => `${dag}: `));
+    if (r.length > 70) continue;
+    const m = kop.exec(r);
+    if (!m) continue;
+    // Sommige pagina's zetten bij elke dag het woord "vandaag" klaar; dat hoort niet bij de tijden.
+    const rest = (m[2] || '').replace(/\bvandaag\b/gi, '').replace(/\s+/g, ' ').trim();
+    if (!/\d|gesloten|afspraak|open/i.test(rest)) continue;
+    const dag = (m[1] || '').charAt(0).toUpperCase() + (m[1] || '').slice(1).toLowerCase();
+    regels.push(/^(t\/m|tot en met|en |- ?[a-z])/i.test(rest) ? `${dag} ${rest}` : `${dag}: ${rest}`);
   }
   if (regels.length < 2 && !regels.some((r) => /t\/m|tot en met/i.test(r))) return '';
   return regels.join('; ').slice(0, 400);
