@@ -31,6 +31,8 @@ Schatting: ongeveer 20 actieve kantoren (18 tot 24), alle in Zeist of Den Dolder
 
 Telling: Realworks 9 (4 zeker, 5 waarschijnlijk) plus 3 met een zwakke aanwijzing; Kolibri 2; onbekend 8. Acht sites draaien bij Goes & Roos. Yes-co, Eye-Move en andere systemen: geen aanwijzing gevonden. Kantoren van buiten de gemeente die in Zeist verkopen zijn niet onderzocht.
 
+**De eerste drie (keuze van 29 november).** Patist is lid en gebruikt Realworks met een site van Realworks. Van Pas gebruikt waarschijnlijk Realworks en heeft een eigen site. Van Molenbeek is het systeem onbekend; de site is maatwerk en het kantoor heeft ook vestigingen buiten Zeist, dus daar filter ik op gemeente. Drie verschillende sites betekent drie lezers.
+
 ## 2. Toegang per systeem
 
 - **Realworks Wonen API.** Wij registreren ons eenmalig als ontwikkelaar en krijgen een nummer. De makelaar bestelt in zijn eigen Realworks de Wonen API (Marketplace), vult ons nummer in en kiest wat hij vrijgeeft. Realworks stuurt ons een sleutel met voorwaarden; na ondertekening staat de koppeling aan. Kosten voor de makelaar volgens leveranciers: ± € 140 eenmalig en € 10 per maand. De koppeling levert alleen het actuele aanbod; wat verkocht is moeten we dus zelf bijhouden. Nagelezen op realworks.nl: deze werkwijze, en dat de koppeling ook aanvragen en statistieken naar het systeem van de makelaar kan sturen. Niet nagelezen: de voorwaarden en de officiële prijs; het ontwikkelaarsportaal gaf geen toegang. Vindplaatsen: [realworks.nl/api](https://www.realworks.nl/api), [uitleg API Manager](https://faq.realworks.nl/article/hoe-werkt-de-api-manager), [Huispedia over koppelen](https://huispedia.nl/help/artikel/471/hoe-koppel-ik-automatisch-mijn-aanbod-vanuit-realworks), [LeadFollow over kosten](https://lead-follow.nl/realworks-kolibri-koppelen).
@@ -63,11 +65,26 @@ Nagelezen bij het Kadaster: € 0,45 per adres; de prijs is bekend zodra de akte
 
 Vindplaatsen: [tarieven Kadaster](https://www.kadaster.nl/zakelijk/over-ons/financieel/tarieven), [Woningtransacties](https://www.kadaster.nl/zakelijk/producten/vastgoed/woningtransacties), [Altum AI](https://docs.altum.ai/platform/kadaster-transactie-api-abonnement), [voorwaarden brainbay](https://brainbay.nl/wp-content/uploads/Voorwaarden-Datalevering.pdf).
 
-## 5. Markt en wijken
+## 5. Markt en gebieden
 
-- Gemiddelde verkoopprijs bestaande koopwoningen in Zeist: € 663.706 in 2025, € 592.096 in 2024 (CBS, nagelezen). Zeist heeft 30.196 woningen, waarvan 53 procent koop (CBS, 2024). NVM meldde 166 verkopen in het eerste kwartaal van 2025. Mijn schatting op basis daarvan: 700 tot 950 verkopen per jaar, dus 13 tot 18 per week. Een officieel jaartotaal is niet gevonden.
-- De gemeente en het CBS gebruiken dezelfde vijf wijken: Zeist-Centrum, Zeist-Noord, Zeist-West, Zeist-Oost, Den Dolder en omgeving (met Bosch en Duin en Huis ter Heide). Austerlitz valt onder Zeist-Oost. Er zijn 35 buurten (CBS, nagelezen).
-- Aanpak: het jaarlijkse CBS-bestand "Buurt, wijk en gemeente voor postcode huisnummer" inladen; PDOK Locatieserver als terugval voor nieuwe adressen (getest: een adres aan Het Rond geeft wijk Zeist Centrum, buurt Centrumschil-Zuid). Vindplaats: [CBS-bestand 2026](https://www.cbs.nl/nl-nl/maatwerk/2026/38/buurt-wijk-en-gemeente-2026-voor-postcode-huisnummer).
+Zeist heeft 30.196 woningen, waarvan 53 procent koop (CBS, 2024, nagelezen), en een gemiddelde verkoopprijs van € 663.706 in 2025 (CBS, nagelezen). NVM meldde 166 verkopen in het eerste kwartaal van 2025 (lokale berichtgeving, niet nagelezen). Een officieel jaartotaal is niet gevonden.
+
+De gemeente en het CBS gebruiken vijf wijken; jij wilt de kernen apart. Dat geeft acht gebieden. De laatste kolom is mijn schatting bij volledige dekking, met de aanname dat per jaar 5 procent van de koopwoningen te koop komt.
+
+| Gebied | Woningen | Koopwoningen | Nieuw te koop per week |
+|---|---|---|---|
+| Zeist-Centrum | 7.823 | ± 4.600 | ± 4,4 |
+| Zeist-Noord | 7.635 | ± 3.200 | ± 3,1 |
+| Zeist-West | 6.149 | ± 3.200 | ± 3,1 |
+| Zeist-Oost (zonder Austerlitz) | 3.642 | ± 1.800 | ± 1,7 |
+| Den Dolder | ± 1.890 | ± 1.200 | ± 1,2 |
+| Huis ter Heide (met Sterrenberg en Beukbergen) | ± 1.520 | ± 650 | ± 0,6 |
+| Austerlitz | 802 | ± 630 | ± 0,6 |
+| Bosch en Duin | 741 | ± 600 | ± 0,6 |
+
+Samen ongeveer 15 per week, dus 13 tot 18. Met drie van de ± 20 kantoren is dat 2 tot 3 per week. Welke buurt bij welke kern hoort is hier mijn afleiding uit de buurtnamen; in de bouw bepaalt de woonplaats uit de basisregistratie het gebied, en binnen de woonplaats Zeist de CBS-wijk.
+
+Getest bij PDOK: adressen in Austerlitz, Den Dolder, Bosch en Duin en Huis ter Heide komen terug met de juiste woonplaats; een adres aan Het Rond geeft wijk Zeist Centrum. Voor de toets van 50 adressen gebruik ik het CBS-bestand "Buurt, wijk en gemeente voor postcode huisnummer" plus de woonplaats. Vindplaats: [CBS-bestand 2026](https://www.cbs.nl/nl-nl/maatwerk/2026/38/buurt-wijk-en-gemeente-2026-voor-postcode-huisnummer).
 
 ## 6. Te bevestigen
 
