@@ -4,7 +4,7 @@ Stand: 29 november 2026. Wacht op akkoord; er is niets gebouwd, verstuurd of gew
 
 ## 0. Wat nu wringt in het plan
 
-1. **Bereik is het grootste risico, niet de techniek.** Diensten krijgt 6 opens per dag op ongeveer 200 app-starts. Een extra tegel tussen 29 rubrieken verandert dat niet vanzelf. Reële verwachting als gewone tegel: 150 tot 300 vragen en 15 tot 35 doorgestuurde aanvragen per maand, verdeeld over álle dienstverleners. Per ondernemer is dat meestal 0 tot 2. Nodig: het vraagveld bovenaan het startscherm én buiten de app (zeistapp.nl, nieuwsbrief, socials, QR). Dat kan juist omdat het een losse webapp is.
+1. **Bereik is het grootste risico, niet de techniek.** Diensten krijgt 6 opens per dag op ongeveer 200 app-starts. Een extra tegel tussen 29 rubrieken verandert dat niet vanzelf. Mijn schatting als gewone tegel: 150 tot 300 vragen en 15 tot 35 doorgestuurde aanvragen per maand, verdeeld over álle dienstverleners. Per ondernemer is dat meestal 0 tot 2. Nodig: het vraagveld bovenaan het startscherm én buiten de app (zeistapp.nl, nieuwsbrief, socials, QR). Dat kan juist omdat het een losse webapp is.
 2. **Rapporteer drie niveaus**: getoond in een antwoord, klik op bellen/website/route, doorgestuurde aanvraag. Met alleen aanvragen staat in de meeste maandrapporten een nul.
 3. **27 van 30 zegt niets over de handel.** Spreek vooraf een grens af, bijvoorbeeld na 8 weken minstens 150 vragen en 20 aanvragen per maand; anders plaatsing aanpassen of stoppen.
 
@@ -55,7 +55,7 @@ De gegevenslaag wordt 's nachts gevuld uit het CMS. Een model haalt de velden ui
 
 ## 5. Model en kosten
 
-Keuze: **Claude Haiku 5.5** voor stap 1, **Claude Sonnet 5.5** voor stap 3. Reden: stap 3 is kiezen uit 15 korte records, snelheid weegt zwaar door de grens van tien seconden. Opus 5.5 is sterker, maar denkt altijd na en is trager. In fase 2 draai ik de testset op alle drie en wissel alleen als de cijfers dat vragen.
+Keuze: **Claude Haiku 5.5** voor stap 1, **Claude Sonnet 5.5** voor stap 3. Reden: stap 3 is kiezen uit 15 korte records, snelheid weegt zwaar door de grens van tien seconden. Opus 5.5 is sterker, maar denkt altijd na en is naar verwachting trager. In fase 2 draai ik de testset op alle drie en wissel alleen als de cijfers dat vragen.
 
 | Antwoordmodel | Per 1.000 vragen |
 |---|---|
@@ -85,7 +85,7 @@ Aanname: 1.200 + 4.000 tokens invoer en 150 + 400 tokens uitvoer per vraag. Eenm
 
 ## 8. Open vragen
 
-1. **Wie is lid?** In `puzzel_bedrijven` (425 bedrijven) is de kolom `lid` nergens gevuld. Welke lijst is leidend, en naar welk adres gaan aanvragen?
+1. **Wie is lid?** In de n8n-tabel `puzzel_bedrijven` (425 rijen) is de kolom `lid` nergens gevuld. Welke lijst is leidend, en naar welk adres gaan aanvragen?
 2. **Doorsturen alleen naar leden**, akkoord?
 3. **Plaatsing**: kan het vraagveld bovenaan het startscherm? Welk adres: bijvoorbeeld vraag.zeistapp.nl?
 4. **Grens** na 8 weken: 150 vragen en 20 aanvragen per maand?
