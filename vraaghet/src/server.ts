@@ -135,6 +135,18 @@ app.post<{ Params: { gemeente: string }; Body: { vraag?: unknown; kanaal?: unkno
   },
 );
 
+// Telt een tik op bellen, website of route. Alleen de kaart en het soort knop worden bewaard.
+app.post<{ Params: { gemeente: string }; Body: { id?: unknown; soort?: unknown; kanaal?: unknown } }>('/api/:gemeente/klik', async (verzoek, antwoord) => {
+  const g = vindGemeente(verzoek.params.gemeente);
+  const id = typeof verzoek.body?.id === 'string' ? verzoek.body.id.slice(0, 120) : '';
+  const soort = verzoek.body?.soort;
+  if (!g || !id || (soort !== 'bellen' && soort !== 'website' && soort !== 'route')) return antwoord.code(400).send({ ok: false });
+  if (pool && verzoek.body?.kanaal !== 'testset' && binnenLimiet(`klik ${verzoek.ip}`)) {
+    pool.query('insert into klik (gemeente, aanbieder, soort) values ($1, $2, $3)', [g.sleutel, id, soort]).catch((fout) => verzoek.log.error(fout, 'klik opslaan mislukt'));
+  }
+  return { ok: true };
+});
+
 interface ImportRegel {
   sleutel?: unknown;
   rubriek?: unknown;

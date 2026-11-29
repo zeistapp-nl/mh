@@ -79,6 +79,16 @@ create table if not exists activiteit (
 );
 create index if not exists activiteit_gemeente on activiteit (gemeente, begin_datum);
 
+-- Een tik op bellen, website of route bij een kaart. Zonder gegevens over de persoon.
+create table if not exists klik (
+  id bigserial primary key,
+  gemeente text not null,
+  tijd timestamptz not null default now(),
+  aanbieder text not null,
+  soort text not null
+);
+create index if not exists klik_gemeente_tijd on klik (gemeente, tijd);
+
 -- Een aanvraag van een inwoner aan een of meer bedrijven. Alleen hier staan contactgegevens.
 create table if not exists aanvraag (
   id bigserial primary key,

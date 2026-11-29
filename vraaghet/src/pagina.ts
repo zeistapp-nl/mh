@@ -103,11 +103,18 @@ ${opties.venster ? '' : `<div class="kop"><h1>${esc(g.titel)}</h1><p>Typ je vraa
     return el;
   }
 
-  function link(tekst, adresLink) {
+  function link(tekst, adresLink, kaartId, soort) {
     var a = maak('a', '', tekst);
     a.href = adresLink;
     a.target = '_blank';
     a.rel = 'noopener';
+    if (kaartId && soort) {
+      a.addEventListener('click', function () {
+        try {
+          fetch(basis + '/klik', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: kaartId, soort: soort, kanaal: kanaal }) });
+        } catch (e) { /* tellen mag nooit de knop tegenhouden */ }
+      });
+    }
     return a;
   }
 
@@ -128,9 +135,9 @@ ${opties.venster ? '' : `<div class="kop"><h1>${esc(g.titel)}</h1><p>Typ je vraa
       if (k.adres) kaart.appendChild(maak('p', '', k.adres));
       if (k.openingstijden) kaart.appendChild(maak('p', 'tijden', 'Openingstijden volgens de app: ' + k.openingstijden.split('; ').join(' · ')));
       var knoppen = maak('div', 'knoppen', '');
-      if (k.telefoon) knoppen.appendChild(link('Bellen', 'tel:' + k.telefoon));
-      if (k.website) knoppen.appendChild(link('Website', /^https?:/i.test(k.website) ? k.website : 'https://' + k.website));
-      if (k.adres) knoppen.appendChild(link('Route', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(k.naam + ' ' + k.adres)));
+      if (k.telefoon) knoppen.appendChild(link('Bellen', 'tel:' + k.telefoon, k.id, 'bellen'));
+      if (k.website) knoppen.appendChild(link('Website', /^https?:/i.test(k.website) ? k.website : 'https://' + k.website, k.id, 'website'));
+      if (k.adres) knoppen.appendChild(link('Route', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(k.soort === 'activiteit' ? k.adres : k.naam + ' ' + k.adres), k.id, 'route'));
       if (knoppen.childNodes.length) kaart.appendChild(knoppen);
       uit.appendChild(kaart);
     }

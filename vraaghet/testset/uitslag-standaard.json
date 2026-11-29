@@ -1,14 +1,14 @@
 {
   "samenvatting": {
     "model_kiezen": "standaard",
-    "goed": 26,
+    "goed": 30,
     "totaal": 30,
     "verzonnen": 0,
-    "traagste_s": 6.54,
-    "mediaan_s": 3.697,
+    "traagste_s": 6.435,
+    "mediaan_s": 3.841,
     "boven_10s": 0,
-    "tokens_invoer": 226285,
-    "tokens_uitvoer": 9029
+    "tokens_invoer": 233271,
+    "tokens_uitvoer": 9805
   },
   "uitslag": [
     {
@@ -18,50 +18,50 @@
       "fouten": [],
       "uitkomst": "antwoord",
       "kaarten": [
-        "COLENBRANDER INSTALLATIE",
         "ELEVELD ZEIST",
+        "COLENBRANDER INSTALLATIE",
         "Verwarming & Warmtepomp energiezuinige verwarming"
       ],
       "onbekend": [
-        "beschikbaar deze week"
+        "deze week beschikbaar"
       ],
       "doorsturen": false,
-      "ms": 6540,
-      "ms_server": 5977,
+      "ms": 4567,
+      "ms_server": 4040,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1790,
-          "invoer": 5160,
-          "uitvoer": 130
+          "ms": 1470,
+          "invoer": 5319,
+          "uitvoer": 133
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2290,
-          "invoer": 3449,
-          "uitvoer": 194
+          "ms": 2558,
+          "invoer": 3588,
+          "uitvoer": 217
         }
       ],
       "begrip": {
         "soort": "dienst_of_bedrijf",
         "categorieen": [
-          "Diensten > CV Installateur"
+          "Diensten > Cv Installateur"
         ],
         "zoekwoorden": [
           "cv-ketel",
           "cv",
           "installateur",
           "onderhoud",
-          "nakijken",
           "verwarming"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
-          "beschikbaar deze week"
+          "deze week beschikbaar"
         ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -74,29 +74,29 @@
       "uitkomst": "antwoord",
       "kaarten": [
         "Fysiotherapie Sanatoriumlaan",
-        "Fysiotherapie Zeist West",
-        "FysioHolland Medicort Zeist Bloemenheuvellaan"
+        "Fysiotherapie Stenia",
+        "Fysiotherapie Zeist West"
       ],
       "onbekend": [
         "avondspreekuur"
       ],
       "doorsturen": false,
-      "ms": 3937,
-      "ms_server": 3822,
+      "ms": 5181,
+      "ms_server": 5052,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1122,
-          "invoer": 5149,
-          "uitvoer": 116
+          "ms": 1160,
+          "invoer": 5308,
+          "uitvoer": 123
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2686,
-          "invoer": 2650,
-          "uitvoer": 366
+          "ms": 3877,
+          "invoer": 2789,
+          "uitvoer": 537
         }
       ],
       "begrip": {
@@ -114,6 +114,7 @@
         "eisen": [
           "avondspreekuur"
         ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -121,54 +122,44 @@
     {
       "nr": 3,
       "vraag": "Wat is er zaterdag te doen met kinderen?",
-      "goed": false,
-      "fouten": [
-        "geen activiteit uit de UitAgenda"
-      ],
+      "goed": true,
+      "fouten": [],
       "uitkomst": "antwoord",
       "kaarten": [
-        "DE BOSWERF",
-        "Jungle Gemz Indoor Speelparadijs",
-        "Dorpsboerderij De Brink"
+        "Slotrondleiding",
+        "DE BOSWERF"
       ],
-      "onbekend": [
-        "geschikt voor kinderen"
-      ],
+      "onbekend": [],
       "doorsturen": false,
-      "ms": 4601,
-      "ms_server": 4480,
+      "ms": 4106,
+      "ms_server": 3984,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1466,
-          "invoer": 5157,
-          "uitvoer": 127
+          "ms": 1528,
+          "invoer": 5316,
+          "uitvoer": 105
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2998,
-          "invoer": 3927,
-          "uitvoer": 344
+          "ms": 2440,
+          "invoer": 3644,
+          "uitvoer": 207
         }
       ],
       "begrip": {
         "soort": "activiteit",
-        "categorieen": [
-          "Vrije tijd"
-        ],
+        "categorieen": [],
         "zoekwoorden": [
           "kinderen",
-          "kinderactiviteit",
-          "evenement",
-          "voorstelling"
+          "kinderactiviteit"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
-        "eisen": [
-          "geschikt voor kinderen"
-        ],
+        "eisen": [],
+        "periode": "anders",
         "datum_van": "2026-12-05",
         "datum_tot": "2026-12-05"
       }
@@ -186,22 +177,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 4087,
-      "ms_server": 3976,
+      "ms": 5888,
+      "ms_server": 5766,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1205,
-          "invoer": 5154,
-          "uitvoer": 119
+          "ms": 2240,
+          "invoer": 5313,
+          "uitvoer": 126
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2744,
-          "invoer": 2221,
-          "uitvoer": 343
+          "ms": 3516,
+          "invoer": 2360,
+          "uitvoer": 484
         }
       ],
       "begrip": {
@@ -218,6 +209,7 @@
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -225,34 +217,31 @@
     {
       "nr": 5,
       "vraag": "Wie helpt met verhuizen?",
-      "goed": false,
-      "fouten": [
-        "eerste kaart is geen lid"
-      ],
+      "goed": true,
+      "fouten": [],
       "uitkomst": "antwoord",
       "kaarten": [
-        "VAN BEEK VERHUIZINGEN",
         "MIDLAND GROEP (lid)",
-        "Verhuizen & Persoonsgegevens"
+        "VAN BEEK VERHUIZINGEN"
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 4145,
-      "ms_server": 4016,
+      "ms": 3601,
+      "ms_server": 3477,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1508,
-          "invoer": 5151,
-          "uitvoer": 119
+          "ms": 1446,
+          "invoer": 5310,
+          "uitvoer": 129
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2497,
-          "invoer": 1669,
-          "uitvoer": 221
+          "ms": 2017,
+          "invoer": 1835,
+          "uitvoer": 162
         }
       ],
       "begrip": {
@@ -262,13 +251,14 @@
         ],
         "zoekwoorden": [
           "verhuizen",
+          "verhuizing",
           "verhuisbedrijf",
-          "verhuizer",
-          "transport"
+          "verhuizer"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -286,22 +276,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 3756,
-      "ms_server": 3633,
+      "ms": 3709,
+      "ms_server": 3591,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1495,
-          "invoer": 5163,
-          "uitvoer": 114
+          "ms": 1697,
+          "invoer": 5322,
+          "uitvoer": 122
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2101,
-          "invoer": 3491,
-          "uitvoer": 188
+          "ms": 1837,
+          "invoer": 4519,
+          "uitvoer": 182
         }
       ],
       "begrip": {
@@ -313,11 +303,12 @@
           "fiets",
           "reparatie",
           "fietsenmaker",
-          "herstellen"
+          "onderhoud"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -330,49 +321,51 @@
       "uitkomst": "antwoord",
       "kaarten": [
         "BOEKHOUDER ZEIST (lid)",
-        "TAFKA Advies en Administratie",
-        "HOFMAN ACCOUNTANTS"
+        "TAFKA ADVIES EN ADMINISTRATIE",
+        "BERKMAN & BERKMAN"
       ],
       "onbekend": [
-        "Ondersteuning bij zzp-administratie"
+        "boekhouding voor een zzp-administratie"
       ],
       "doorsturen": true,
-      "ms": 3936,
-      "ms_server": 3813,
+      "ms": 5726,
+      "ms_server": 5602,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1212,
-          "invoer": 5162,
-          "uitvoer": 143
+          "ms": 1971,
+          "invoer": 5321,
+          "uitvoer": 168
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2581,
-          "invoer": 2677,
-          "uitvoer": 315
+          "ms": 3610,
+          "invoer": 2786,
+          "uitvoer": 467
         }
       ],
       "begrip": {
         "soort": "dienst_of_bedrijf",
         "categorieen": [
           "Diensten > Accountant",
-          "Diensten > Administratiekantoor"
+          "Diensten > Belastingadviseur",
+          "Diensten > ZZP Adviseur"
         ],
         "zoekwoorden": [
           "boekhouder",
           "boekhouding",
-          "zzp",
           "administratie",
-          "accountant"
+          "zzp",
+          "administratiekantoor"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
-          "Ondersteuning bij zzp-administratie"
+          "boekhouding voor een zzp-administratie"
         ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -384,28 +377,28 @@
       "fouten": [],
       "uitkomst": "antwoord",
       "kaarten": [
+        "KARAKTER PARKET (lid)",
         "ZONWERING RIDDERBOS (lid)",
-        "KEISTAD VLOEREN & WONEN ZEIST",
-        "KARAKTER PARKET (lid)"
+        "KEISTAD VLOEREN & WONEN ZEIST"
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 3517,
-      "ms_server": 3394,
+      "ms": 3616,
+      "ms_server": 3506,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1228,
-          "invoer": 5153,
-          "uitvoer": 121
+          "ms": 1557,
+          "invoer": 5312,
+          "uitvoer": 134
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2158,
-          "invoer": 1678,
-          "uitvoer": 198
+          "ms": 1938,
+          "invoer": 1817,
+          "uitvoer": 193
         }
       ],
       "begrip": {
@@ -415,14 +408,15 @@
         ],
         "zoekwoorden": [
           "zonwering",
-          "zonneweringen",
-          "zonnescherm",
+          "zonneweringspecialist",
+          "zonwering plaatsen",
           "screens",
           "markiezen"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -438,24 +432,26 @@
         "ZUIVER & REIN CLEANING",
         "GLAZENWASSER EN SCHOONMAAKBEDRIJF J.R. GEERATHS"
       ],
-      "onbekend": [],
+      "onbekend": [
+        "schoonmaak voor een kantoor"
+      ],
       "doorsturen": true,
-      "ms": 3930,
-      "ms_server": 3819,
+      "ms": 4687,
+      "ms_server": 4569,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1082,
-          "invoer": 5158,
-          "uitvoer": 120
+          "ms": 1713,
+          "invoer": 5317,
+          "uitvoer": 152
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2715,
-          "invoer": 2982,
-          "uitvoer": 337
+          "ms": 2844,
+          "invoer": 3131,
+          "uitvoer": 368
         }
       ],
       "begrip": {
@@ -465,12 +461,16 @@
         ],
         "zoekwoorden": [
           "schoonmaak",
+          "schoonmaakbedrijf",
           "kantoor",
-          "schoonmaakbedrijf"
+          "kantoorschoonmaak"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
-        "eisen": [],
+        "eisen": [
+          "schoonmaak voor een kantoor"
+        ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -488,22 +488,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 3697,
-      "ms_server": 3580,
+      "ms": 5675,
+      "ms_server": 5556,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1226,
-          "invoer": 5149,
-          "uitvoer": 112
+          "ms": 1451,
+          "invoer": 5308,
+          "uitvoer": 121
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2345,
-          "invoer": 3066,
-          "uitvoer": 247
+          "ms": 3030,
+          "invoer": 2340,
+          "uitvoer": 341
         }
       ],
       "begrip": {
@@ -513,13 +513,14 @@
         ],
         "zoekwoorden": [
           "personal trainer",
-          "trainer",
-          "fitness",
-          "sport"
+          "personaltrainer",
+          "training",
+          "fitness"
         ],
         "bedrijfsnaam": "",
         "plaats": "Zeist",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -535,24 +536,26 @@
         "VADEKA VAN DE KAMP BV",
         "COLENBRANDER INSTALLATIE"
       ],
-      "onbekend": [],
+      "onbekend": [
+        "spoedreparatie bij lekkage"
+      ],
       "doorsturen": false,
-      "ms": 4103,
-      "ms_server": 3986,
+      "ms": 4654,
+      "ms_server": 4533,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1188,
-          "invoer": 5158,
-          "uitvoer": 124
+          "ms": 1444,
+          "invoer": 5317,
+          "uitvoer": 140
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2790,
-          "invoer": 1717,
-          "uitvoer": 316
+          "ms": 3076,
+          "invoer": 1866,
+          "uitvoer": 343
         }
       ],
       "begrip": {
@@ -564,12 +567,14 @@
           "loodgieter",
           "lekkage",
           "loodgietersbedrijf",
-          "leidingwerk",
-          "waterlek"
+          "waterlekkage"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
-        "eisen": [],
+        "eisen": [
+          "spoedreparatie bij lekkage"
+        ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -585,25 +590,25 @@
         "VOLT TECHNIEK"
       ],
       "onbekend": [
-        "nieuwe groepenkast"
+        "nieuwe groepenkast plaatsen"
       ],
       "doorsturen": false,
-      "ms": 3739,
-      "ms_server": 3624,
+      "ms": 3763,
+      "ms_server": 3636,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1214,
-          "invoer": 5157,
-          "uitvoer": 123
+          "ms": 1825,
+          "invoer": 5316,
+          "uitvoer": 135
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2398,
-          "invoer": 1663,
-          "uitvoer": 149
+          "ms": 1802,
+          "invoer": 1807,
+          "uitvoer": 158
         }
       ],
       "begrip": {
@@ -621,8 +626,9 @@
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
-          "nieuwe groepenkast"
+          "nieuwe groepenkast plaatsen"
         ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -640,22 +646,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3869,
-      "ms_server": 3753,
+      "ms": 3996,
+      "ms_server": 3877,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1345,
-          "invoer": 5153,
-          "uitvoer": 112
+          "ms": 1419,
+          "invoer": 5312,
+          "uitvoer": 114
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2387,
-          "invoer": 4228,
-          "uitvoer": 252
+          "ms": 2440,
+          "invoer": 4307,
+          "uitvoer": 253
         }
       ],
       "begrip": {
@@ -665,13 +671,14 @@
         ],
         "zoekwoorden": [
           "schilder",
-          "schilderwerk",
+          "schilderen",
           "huis",
-          "buitenschilderwerk"
+          "schilderwerk"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -689,22 +696,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 3506,
-      "ms_server": 3390,
+      "ms": 3841,
+      "ms_server": 3725,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1164,
-          "invoer": 5152,
-          "uitvoer": 120
+          "ms": 1722,
+          "invoer": 5311,
+          "uitvoer": 125
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2220,
-          "invoer": 1732,
-          "uitvoer": 215
+          "ms": 1994,
+          "invoer": 2177,
+          "uitvoer": 211
         }
       ],
       "begrip": {
@@ -715,11 +722,12 @@
         "zoekwoorden": [
           "huishoudelijke hulp",
           "schoonmaak",
-          "hulp in huis"
+          "huishouden"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -737,22 +745,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3642,
-      "ms_server": 3527,
+      "ms": 4212,
+      "ms_server": 4088,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1062,
-          "invoer": 5154,
-          "uitvoer": 109
+          "ms": 1955,
+          "invoer": 5313,
+          "uitvoer": 129
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2455,
-          "invoer": 4065,
-          "uitvoer": 261
+          "ms": 2114,
+          "invoer": 4213,
+          "uitvoer": 250
         }
       ],
       "begrip": {
@@ -768,7 +776,10 @@
         ],
         "bedrijfsnaam": "",
         "plaats": "",
-        "eisen": [],
+        "eisen": [
+          "makelaar om huis te verkopen"
+        ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -786,22 +797,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3592,
-      "ms_server": 3473,
+      "ms": 4161,
+      "ms_server": 4045,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1383,
-          "invoer": 5153,
-          "uitvoer": 120
+          "ms": 1920,
+          "invoer": 5312,
+          "uitvoer": 118
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2083,
-          "invoer": 3475,
-          "uitvoer": 203
+          "ms": 2099,
+          "invoer": 3614,
+          "uitvoer": 190
         }
       ],
       "begrip": {
@@ -813,12 +824,12 @@
           "telefoon",
           "reparatie",
           "scherm",
-          "kapot",
-          "telefoonreparatie"
+          "kapot"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -831,29 +842,29 @@
       "uitkomst": "antwoord",
       "kaarten": [
         "Tandartspraktijk de Clomp",
-        "Boca Sana Tandartsen",
-        "Samenwerkende Tandartsen Zeist – XQdent"
+        "Tandartspraktijk Kerckebosch",
+        "Tandartspraktijk Prins Hendriklaan"
       ],
       "onbekend": [
         "neemt nieuwe patiënten aan"
       ],
       "doorsturen": false,
-      "ms": 4308,
-      "ms_server": 4185,
+      "ms": 5797,
+      "ms_server": 5671,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1492,
-          "invoer": 5158,
-          "uitvoer": 122
+          "ms": 2586,
+          "invoer": 5317,
+          "uitvoer": 130
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2685,
-          "invoer": 2238,
-          "uitvoer": 358
+          "ms": 3073,
+          "invoer": 2377,
+          "uitvoer": 435
         }
       ],
       "begrip": {
@@ -863,14 +874,15 @@
         ],
         "zoekwoorden": [
           "tandarts",
-          "nieuwe patiënten",
-          "tandheelkunde"
+          "tandartspraktijk",
+          "nieuwe patiënten"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
           "neemt nieuwe patiënten aan"
         ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -884,8 +896,8 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 116,
-      "ms_server": 0,
+      "ms": 122,
+      "ms_server": 1,
       "stappen": []
     },
     {
@@ -897,15 +909,15 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1389,
-      "ms_server": 1265,
+      "ms": 1574,
+      "ms_server": 1455,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1265,
-          "invoer": 5166,
-          "uitvoer": 73
+          "ms": 1455,
+          "invoer": 5325,
+          "uitvoer": 80
         }
       ],
       "begrip": {
@@ -915,6 +927,7 @@
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -930,22 +943,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 2385,
-      "ms_server": 2273,
+      "ms": 3520,
+      "ms_server": 3391,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 999,
-          "invoer": 5156,
-          "uitvoer": 100
+          "ms": 1374,
+          "invoer": 5315,
+          "uitvoer": 102
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1266,
-          "invoer": 2426,
-          "uitvoer": 75
+          "ms": 2003,
+          "invoer": 2565,
+          "uitvoer": 81
         }
       ],
       "begrip": {
@@ -954,12 +967,12 @@
           "Zorgverleners > Apotheek"
         ],
         "zoekwoorden": [
-          "apotheek",
-          "farmacie"
+          "apotheek"
         ],
         "bedrijfsnaam": "",
         "plaats": "Den Dolder",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -976,22 +989,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 2871,
-      "ms_server": 2756,
+      "ms": 3435,
+      "ms_server": 3320,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1385,
-          "invoer": 5156,
-          "uitvoer": 111
+          "ms": 1336,
+          "invoer": 5315,
+          "uitvoer": 110
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1360,
-          "invoer": 6936,
-          "uitvoer": 138
+          "ms": 1969,
+          "invoer": 7075,
+          "uitvoer": 136
         }
       ],
       "begrip": {
@@ -1002,13 +1015,12 @@
         "zoekwoorden": [
           "Indiaas",
           "restaurant",
-          "eten",
-          "curry",
-          "tandoori"
+          "eten"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -1016,35 +1028,32 @@
     {
       "nr": 22,
       "vraag": "sportschool in Zeist",
-      "goed": false,
-      "fouten": [
-        "geen van de verwachte namen getoond (kreeg: Basic-Fit; Sportcity - Huis ter Heideweg; Anytime Fitness)",
-        "eerste kaart is geen lid"
-      ],
+      "goed": true,
+      "fouten": [],
       "uitkomst": "antwoord",
       "kaarten": [
-        "Basic-Fit",
-        "Sportcity - Huis ter Heideweg",
-        "Anytime Fitness"
+        "Fitcentrale Zeist (lid)",
+        "Anytime Fitness",
+        "Basic-Fit"
       ],
       "onbekend": [],
-      "doorsturen": false,
-      "ms": 3789,
-      "ms_server": 3672,
+      "doorsturen": true,
+      "ms": 6435,
+      "ms_server": 6310,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1043,
-          "invoer": 5147,
-          "uitvoer": 107
+          "ms": 2182,
+          "invoer": 5306,
+          "uitvoer": 111
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2620,
-          "invoer": 3370,
-          "uitvoer": 331
+          "ms": 4100,
+          "invoer": 2616,
+          "uitvoer": 501
         }
       ],
       "begrip": {
@@ -1055,12 +1064,12 @@
         "zoekwoorden": [
           "sportschool",
           "fitness",
-          "gym",
-          "sport"
+          "gym"
         ],
         "bedrijfsnaam": "",
         "plaats": "Zeist",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -1078,22 +1087,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 3709,
-      "ms_server": 3593,
+      "ms": 3559,
+      "ms_server": 3438,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1297,
-          "invoer": 5150,
-          "uitvoer": 103
+          "ms": 1227,
+          "invoer": 5309,
+          "uitvoer": 114
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2281,
-          "invoer": 6446,
-          "uitvoer": 253
+          "ms": 2188,
+          "invoer": 6585,
+          "uitvoer": 234
         }
       ],
       "begrip": {
@@ -1103,12 +1112,14 @@
         ],
         "zoekwoorden": [
           "bloemen",
+          "bloemenwinkel",
           "bloemist",
-          "bloemenwinkel"
+          "boeket"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -1116,35 +1127,31 @@
     {
       "nr": 24,
       "vraag": "Is er dit weekend iets in het theater?",
-      "goed": false,
-      "fouten": [
-        "activiteit \"Open Podium met muziek, kleinkunst en comedy\" valt niet in het weekend (2026-11-29 t/m 2026-11-29)",
-        "activiteit \"Alex Roeka\" valt niet in het weekend (2026-11-29 t/m 2026-11-29)"
-      ],
+      "goed": true,
+      "fouten": [],
       "uitkomst": "antwoord",
       "kaarten": [
-        "Open Podium met muziek, kleinkunst en comedy",
-        "Alex Roeka",
-        "CultuurZeist"
+        "Dorine Wiersma – Gaandeweg",
+        "Bene Deluxe: songs uit de Lage Landen"
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3442,
-      "ms_server": 3329,
+      "ms": 3960,
+      "ms_server": 3848,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1263,
-          "invoer": 5153,
-          "uitvoer": 104
+          "ms": 2025,
+          "invoer": 5312,
+          "uitvoer": 102
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2044,
-          "invoer": 2992,
-          "uitvoer": 214
+          "ms": 1790,
+          "invoer": 3526,
+          "uitvoer": 144
         }
       ],
       "begrip": {
@@ -1159,8 +1166,9 @@
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
-        "datum_van": "2026-12-05",
-        "datum_tot": "2026-12-06"
+        "periode": "dit_weekend",
+        "datum_van": "",
+        "datum_tot": ""
       }
     },
     {
@@ -1173,31 +1181,31 @@
         "EVIDENT BOUW"
       ],
       "onbekend": [
-        "prijs van een dakkapel"
+        "kosten van een dakkapel"
       ],
       "doorsturen": false,
-      "ms": 3095,
-      "ms_server": 2973,
+      "ms": 3508,
+      "ms_server": 3380,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1376,
-          "invoer": 5159,
-          "uitvoer": 121
+          "ms": 1554,
+          "invoer": 5318,
+          "uitvoer": 128
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1585,
-          "invoer": 3252,
-          "uitvoer": 101
+          "ms": 1815,
+          "invoer": 2930,
+          "uitvoer": 105
         }
       ],
       "begrip": {
         "soort": "dienst_of_bedrijf",
         "categorieen": [
-          "Bouwen & Wonen"
+          "Diensten > Aannemer"
         ],
         "zoekwoorden": [
           "dakkapel",
@@ -1207,8 +1215,9 @@
         "bedrijfsnaam": "Evident Bouw",
         "plaats": "",
         "eisen": [
-          "prijs van een dakkapel"
+          "kosten van een dakkapel"
         ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -1222,21 +1231,21 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 2888,
-      "ms_server": 2769,
+      "ms": 3522,
+      "ms_server": 3407,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1218,
-          "invoer": 5161,
-          "uitvoer": 145
+          "ms": 2236,
+          "invoer": 5320,
+          "uitvoer": 152
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1541,
-          "invoer": 1636,
+          "ms": 1161,
+          "invoer": 1775,
           "uitvoer": 36
         }
       ],
@@ -1255,6 +1264,7 @@
         "eisen": [
           "sluitingstijd"
         ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -1268,15 +1278,15 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1262,
-      "ms_server": 1143,
+      "ms": 1759,
+      "ms_server": 1640,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1134,
-          "invoer": 5150,
-          "uitvoer": 102
+          "ms": 1631,
+          "invoer": 5309,
+          "uitvoer": 104
         }
       ],
       "begrip": {
@@ -1285,11 +1295,12 @@
         "zoekwoorden": [
           "dierenarts",
           "dierenkliniek",
-          "dierenartspraktijk"
+          "veterinair"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -1307,33 +1318,31 @@
         "openingstijden"
       ],
       "doorsturen": false,
-      "ms": 2779,
-      "ms_server": 2662,
+      "ms": 3200,
+      "ms_server": 3088,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1198,
-          "invoer": 5151,
-          "uitvoer": 119
+          "ms": 1233,
+          "invoer": 5310,
+          "uitvoer": 112
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1454,
-          "invoer": 2785,
-          "uitvoer": 92
+          "ms": 1849,
+          "invoer": 2904,
+          "uitvoer": 91
         }
       ],
       "begrip": {
         "soort": "dienst_of_bedrijf",
         "categorieen": [
-          "Vrije tijd",
           "Sport & Bewegen"
         ],
         "zoekwoorden": [
           "zwembad",
-          "zwemmen",
           "openingstijden"
         ],
         "bedrijfsnaam": "",
@@ -1341,6 +1350,7 @@
         "eisen": [
           "openingstijden"
         ],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -1354,15 +1364,15 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1263,
-      "ms_server": 1146,
+      "ms": 1531,
+      "ms_server": 1417,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1146,
-          "invoer": 5154,
-          "uitvoer": 75
+          "ms": 1417,
+          "invoer": 5313,
+          "uitvoer": 82
         }
       ],
       "begrip": {
@@ -1372,6 +1382,7 @@
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }
@@ -1385,15 +1396,15 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1651,
-      "ms_server": 1526,
+      "ms": 1813,
+      "ms_server": 1694,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1526,
-          "invoer": 5170,
-          "uitvoer": 71
+          "ms": 1694,
+          "invoer": 5329,
+          "uitvoer": 78
         }
       ],
       "begrip": {
@@ -1403,6 +1414,7 @@
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
+        "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
       }

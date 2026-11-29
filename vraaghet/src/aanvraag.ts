@@ -332,6 +332,12 @@ ${aanvraag.email ? `<p>E-mail: <a href="mailto:${esc(aanvraag.email)}">${esc(aan
         where a.gemeente = $1 and to_char(a.tijd at time zone 'Europe/Amsterdam', 'YYYY-MM') = $2 group by 1`,
       [gemeente, maand],
     );
+    const klikken = await pool.query(
+      `select aanbieder as id, count(*) filter (where soort = 'bellen')::int as klik_bellen, count(*) filter (where soort = 'website')::int as klik_website,
+              count(*) filter (where soort = 'route')::int as klik_route
+         from klik where gemeente = $1 and to_char(tijd at time zone 'Europe/Amsterdam', 'YYYY-MM') = $2 group by 1`,
+      [gemeente, maand],
+    );
     const namen = await pool.query(
       `select sleutel as id, naam, lid from aanbieder where gemeente = $1 union all select sleutel, titel, false from activiteit where gemeente = $1`,
       [gemeente],
@@ -340,6 +346,7 @@ ${aanvraag.email ? `<p>E-mail: <a href="mailto:${esc(aanvraag.email)}">${esc(aan
     const per = new Map<string, Record<string, unknown>>();
     for (const r of getoond.rows as { id: string; getoond: number; bovenaan: number }[]) per.set(r.id, { ...r });
     for (const r of aanvragen.rows as { id: string }[]) per.set(r.id, { ...(per.get(r.id) || { id: r.id, getoond: 0, bovenaan: 0 }), ...r });
+    for (const r of klikken.rows as { id: string }[]) per.set(r.id, { ...(per.get(r.id) || { id: r.id, getoond: 0, bovenaan: 0 }), ...r });
     const perAanbieder = [...per.values()]
       .map((r) => ({ naam: naamVan.get(String(r.id))?.naam || String(r.id), lid: naamVan.get(String(r.id))?.lid || false, ...r }))
       .sort((a, b) => Number((b as { getoond?: number }).getoond || 0) - Number((a as { getoond?: number }).getoond || 0));
