@@ -145,6 +145,27 @@ Nieuw inzicht: winkel- en horecapagina's bevatten wél openingstijden. Die worde
 - Bij 7 van de 30 vragen wisselt nog welke niet-leden op plek 2 en 3 staan. Uitkomst, leden en gegevens blijven gelijk.
 - Haiku als kiezer valt af: het zegt "weet ik niet" als een eis niet na te gaan is, in plaats van de zorgverleners te tonen. Opus scoort gelijk aan Sonnet en is duurder. Keuze blijft Haiku 5.5 + Sonnet 5.5.
 
+**Tweede testset: 30 nieuwe vragen (29-11, nacht)**
+
+De eerste set is gebruikt om bij te stellen; een score daarop zegt dus weinig over vragen die er niet in staan. Daarom een tweede set van 30 nieuwe vragen (`testset/vragen-nieuw.json`), met de verwachtingen in git vastgelegd vóór de eerste run.
+
+| Run | Goed | Verzonnen | Traagste | Mediaan |
+|---|---|---|---|---|
+| Eerste run, niets bijgesteld | 29/30 | 0 | 6,7 s | 3,6 s |
+| Na de eerste drie herstelpunten hieronder | 29/30 | 0 | 5,1 s | 3,5 s |
+| Na aanscherpen van de afwijsregel, drie runs | 30/30, 30/30, 30/30 | 0 | 5,8 s | 3,4 s |
+| Eerste set opnieuw na dezelfde wijzigingen, twee runs | 30/30, 30/30 | 0 | 5,9 s | 3,6 s |
+
+De eerlijke maat is de eerste regel: 29 van 30 op vragen waar niet op was bijgesteld. De 30/30 daarna is gehaald nadat de set bekend was en telt dus niet meer als onafhankelijke meting.
+
+Wat de nieuwe set liet zien, en wat eraan gedaan is:
+
+- **Bedrijf bij naam gevraagd dat er niet in staat** (de ene fout in de eerste run): het systeem toonde andere garages zonder te zeggen dat het gevraagde bedrijf niet in de app staat. Nu zegt het antwoord dat eerst ("… staat niet in de ZeistApp") en toont daarna wat wel past. De verwachting bij die vraag is daarop aangepast; dat staat bij de vraag zelf. Open keuze voor Martijn: na die melding wel of geen andere bedrijven tonen.
+- **Hetzelfde bedrijf onder twee namen** (Profile Verkade, zelfde adres en telefoon) nam bij 3 van de 30 vragen twee van de drie kaarten in. Zulke regels worden nu samengevoegd tot één kaart.
+- **Vraag of iets open is**: de kaart toonde de openingstijden, maar de tekst zei "dit weet ik niet" en de reden op de kaart ging over de werking van het systeem. De tekst verwijst nu naar de openingstijden op de kaart; zo'n reden komt niet meer op de kaart. Het systeem zegt zelf nog steeds niet of iets open of dicht is.
+- **Wisselende uitkomst**: "Wanneer wordt het oud papier opgehaald?" ging in de eerste run goed en werd in de tweede run afgewezen als "niet over Zeist". De regel is aangescherpt: vragen over gemeentezaken horen bij zoeken, en bij twijfel wordt niet afgewezen.
+- Met de hand nagekeken: de huisartsen bij "huisarts in Den Dolder" zitten echt in Den Dolder; bij "pizza bestellen" kwam alleen Villa Ducale, omdat de meeste horecapagina's nog niet gelezen zijn.
+
 **Wat misging**
 
 - **CMS-inlog van de sessiedienst geweigerd (sinds 29-11 20:35, nog niet hersteld).** Tijden hieronder zijn Nederlandse tijd.
@@ -165,5 +186,6 @@ Nieuw inzicht: winkel- en horecapagina's bevatten wél openingstijden. Die worde
 3. Bronlink: de kaart toont de plek in de app als tekst. Een klikbare link naar de app-pagina kan pas als er per CMS-pagina een adres bestaat dat in de app opent.
 4. Duurzaam wonen bevat categoriepagina's; die staan nu als één pagina in de gegevens, niet per bedrijf.
 5. Formulier in het venster in de app (iPhone en Android): proefpagina 32324399 in de TemplateApp wijst naar de testversie; nog niet door Martijn getest.
-6. Aanvraagadres per lid uit het Excelbestand staat nog niet in de testversie (in de test gaat alles naar het testadres).
-7. Export van de meting naar Sheets, GooiseMeren als proef op de configuratie, telefoonnummer huisartsenpost in de zorgtekst.
+6. Aanvraagadres per partner: staat er nu in, in een eigen tabel (`lid_adres`), ingelezen uit de ledenlijst (55 adressen). Alle 41 partners die in de gegevens gekoppeld zijn hebben een adres. Er wordt nog steeds alleen naar het testadres gemaild; het bedoelde adres staat in de testmail. **14 van de 55 klanten uit de ledenlijst zijn aan geen vermelding gekoppeld** en worden dus nergens als partner getoond en kunnen geen aanvraag krijgen (`/beheer/lidadressen` laat ze zien). Voor 9 staat er een vermelding met vrijwel dezelfde naam in de gegevens; koppelen na akkoord van Martijn: Az Kurk & Parket Specialist, Lin-Fa, CIR, Echte Bakker van der Woerd, Pandarve, 't Jagershuys, Een Een Negen, trainmetgrip, Wereldwinkel Zeist. Voor 5 is geen vermelding gevonden: Fit & Funclub, Kaashandel BSM, Nonvisiongames, Peer Attention, Pedicurepraktijk Marjolein.
+7. Tweede gemeente: Gooise Meren staat als tweede blok in de configuratie (`/gooisemeren`), zonder één regel code erbij. Er zijn nog geen gegevens ingelezen, dus elk antwoord is "dat weet ik niet"; kleuren en adres zijn voorlopig.
+8. Export van de meting naar Sheets en het telefoonnummer van de huisartsenpost in de zorgtekst.
