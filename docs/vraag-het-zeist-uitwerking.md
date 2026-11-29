@@ -9,6 +9,7 @@ Stand: 29 november 2026. Wacht op akkoord; er is niets gebouwd, verstuurd of gew
 1. **Bereik is het grootste risico, niet de techniek.** Diensten krijgt 6 opens per dag op ongeveer 200 app-starts. Een extra pagina tussen 29 rubrieken verandert dat niet vanzelf. Mijn schatting als gewone pagina: 150 tot 300 vragen en 15 tot 35 doorgestuurde aanvragen per maand, verdeeld over álle dienstverleners. Per ondernemer is dat meestal 0 tot 2. Bovenaan het startscherm kan niet. Nodig is dus promotie in de app (pop-up, vastgezet bericht, banner in Deze week) én buiten de app (zeistapp.nl, nieuwsbrief, socials, QR).
 2. **Rapporteer drie niveaus**: getoond in een antwoord, klik op bellen/website/route, doorgestuurde aanvraag. Met alleen aanvragen staat in de meeste maandrapporten een nul.
 3. **27 van 30 zegt niets over de handel.** Spreek vooraf een grens af, bijvoorbeeld na 8 weken minstens 150 vragen en 20 aanvragen per maand; anders plaatsing aanpassen of stoppen.
+4. **Weinig leden zijn dienstverlener.** Van de 51 unieke lopende leden zitten er ongeveer 30 in winkels, horeca en sport. Naar schatting 14 tot 18 zijn dienstverlener (uitvaart, boekhouding, schoonmaak, klussen, zonwering, stoffering, auto, pedicure, kliniek, zorg). Op naam zit er geen installateur en geen fysiotherapeut bij. Met doorsturen alleen naar leden leveren de twee voorbeeldvragen uit de opdracht dus geen aanvraag op. De lijst met gemiste aanvragen per branche is in het begin de belangrijkste opbrengst.
 
 ## 1. Stappen
 
@@ -79,7 +80,7 @@ Aanname: 1.200 + 4.000 tokens invoer en 150 + 400 tokens uitvoer per vraag. Eenm
 | Voelt als reclame | Regel uit 2, zichtbaar label |
 | Gezondheidsgegevens | Apart vinkje, geen persoonsgegevens in mail, bewaartermijn |
 | CMS-opmaak wijzigt | App draait door op laatste goede gegevens |
-| CMS-pagina laat een vraagveld niet toe | Nog niet bewezen. In de GooiseMerenApp staan 10 live pagina's met een ingesloten venster naar Railway, maar op slot: zonder script en formulier. Code in een pagina komt ook live voor, maar nergens praat die met een server. Eén proefpagina in de TemplateApp beantwoordt beide; dat is de eerste test van fase 2. Een tegel is geen uitweg |
+| CMS-pagina laat een vraagveld niet toe | Proef op 29-11 in de TemplateApp: het CMS bewaart een venster zonder slot, een venster met script en formulier toegestaan, en code in de pagina alle drie ongewijzigd. Het slot op de bestaande agendapagina's was dus een eigen keuze. Nog te bevestigen in de app zelf: draait de code, komt een aanroep naar buiten aan, en tonen de vensters. Een tegel is geen uitweg |
 
 ## 7. Eerste versie
 
