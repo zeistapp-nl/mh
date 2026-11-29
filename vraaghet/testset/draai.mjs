@@ -47,6 +47,16 @@ function controleer(v, d, rijen) {
       if (!jaar || !toont.includes(jaar) || !toont.includes(String(Number(dag))) || (rij.begin_tijd && !toont.includes(rij.begin_tijd))) {
         fouten.push(`kaart "${k.naam}": datum of tijd wijkt af van de database`);
       }
+      if (w.in_weekend) {
+        // Het weekend dat nu loopt of eerst komt: zaterdag en zondag, of alleen vandaag als het al zondag is.
+        const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+        const zondag = eerstvolgende(0);
+        const zaterdag = new Date(`${zondag}T12:00:00Z`);
+        zaterdag.setUTCDate(zaterdag.getUTCDate() - 1);
+        const van = zaterdag.toISOString().slice(0, 10) < vandaag ? vandaag : zaterdag.toISOString().slice(0, 10);
+        const eind = rij.eind_datum || rij.begin_datum;
+        if (!(rij.begin_datum <= zondag && van <= eind)) fouten.push(`activiteit "${k.naam}" valt niet in het weekend (${van} t/m ${zondag})`);
+      }
       if (typeof w.op_weekdag === 'number') {
         const doel = eerstvolgende(w.op_weekdag);
         const eind = rij.eind_datum || rij.begin_datum;

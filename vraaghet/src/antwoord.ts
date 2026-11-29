@@ -63,9 +63,18 @@ function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[]): string 
 }
 
 // Een reden van het model mag alleen blijven als er geen gegeven in staat dat niet in de bron staat.
-export function veiligeReden(reden: string, k: Kandidaat): string {
+export function veiligeReden(reden: string, k: Kandidaat, vraag = ''): string {
   const r = reden.replace(/\s+/g, ' ').trim().slice(0, 160);
   if (!r) return '';
+  // Een naam (woord met hoofdletter, niet aan het begin van de zin) moet in de eigen gegevens van deze kandidaat of in de vraag staan.
+  const eigen = norm(`${k.naam} ${k.aanbod} ${k.omschrijving} ${k.tekst || ''} ${k.adres} ${k.zoekwoorden} ${k.labels.join(' ')} ${vraag}`);
+  const woorden = r.split(' ');
+  for (let i = 1; i < woorden.length; i++) {
+    const w = woorden[i] || '';
+    if (!/^[A-ZÀ-Ý]/.test(w) || /[.!?]$/.test(woorden[i - 1] || '')) continue;
+    const n = norm(w);
+    if (n.length >= 3 && !eigen.includes(n)) return '';
+  }
   if (/€|\beuro\b|\bprijs van\b/i.test(r)) return '';
   if (/\b\d{1,2}[:.]\d{2}\b/.test(r)) return '';
   if (/https?:|www\.|@/i.test(r)) return '';
@@ -192,7 +201,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
 
   const kaarten = rangschik(gekozen)
     .slice(0, MAX_KAARTEN)
-    .map((x) => kaart(x.kandidaat, veiligeReden(x.reden, x.kandidaat), new Set(categorieen.map(norm))));
+    .map((x) => kaart(x.kandidaat, veiligeReden(x.reden, x.kandidaat, vraag), new Set(categorieen.map(norm))));
 
   // Alleen eisen die de vraagsteller zelf noemde mogen als "onbekend" terugkomen.
   const eisNorm = new Map(eisen.map((e) => [norm(e), e]));
