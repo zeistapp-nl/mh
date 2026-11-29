@@ -1,0 +1,29 @@
+{
+  "name": "net-te-koop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Net te koop: wat kwam er deze week te koop en wat is verkocht, per gebied. Voor BuurtApps.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "test": "tsx --test test/*.test.ts",
+    "toets:adressen": "tsx scripts/toets-adressen.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "@fastify/formbody": "^8.0.0",
+    "@fontsource/poppins": "^5.1.0",
+    "cheerio": "^1.0.0",
+    "fastify": "^5.1.0",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

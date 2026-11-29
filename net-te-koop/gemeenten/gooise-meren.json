@@ -1,0 +1,30 @@
+{
+  "id": "gooise-meren",
+  "naam": "Gooise Meren",
+  "appNaam": "GooiseMerenApp",
+  "hosts": [],
+  "instellingen": {
+    "pdokGemeente": "Gooise Meren",
+    "hoofdplaats": "",
+    "titel": "Net te koop",
+    "ondertitel": "bij makelaars in Gooise Meren",
+    "kleurLicht": "#F5A623",
+    "kleurDonker": "#D4471A",
+    "afzenderNaam": "GooiseMerenApp",
+    "afzenderEmail": "info@gooisemerenapp.nl",
+    "verantwoordelijke": "GooiseMerenApp",
+    "privacyContact": "info@gooisemerenapp.nl",
+    "appSite": "https://www.gooisemerenapp.nl",
+    "kantorenTotaal": 0,
+    "nieuwDagen": 7,
+    "verkochtDagen": 7,
+    "bewaarDagen": 90,
+    "gebieden": [
+      { "sleutel": "bussum", "naam": "Bussum", "woonplaatsen": ["Bussum"] },
+      { "sleutel": "naarden", "naam": "Naarden", "woonplaatsen": ["Naarden"] },
+      { "sleutel": "muiden", "naam": "Muiden", "woonplaatsen": ["Muiden"] },
+      { "sleutel": "muiderberg", "naam": "Muiderberg", "woonplaatsen": ["Muiderberg"] }
+    ]
+  },
+  "kantoren": []
+}

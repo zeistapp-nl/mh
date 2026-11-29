@@ -1,0 +1,618 @@
+{
+  "gemaaktOp": "2026-11-29T14:59:17.666Z",
+  "referentie": "CBS, Buurt, wijk en gemeente 2026 voor postcode huisnummer (peildatum 1 augustus 2026); kern op basis van postcode",
+  "zaad": 2026,
+  "aantal": 50,
+  "goed": 50,
+  "perGebied": {
+    "austerlitz": {
+      "goed": 4,
+      "totaal": 4
+    },
+    "bosch-en-duin": {
+      "goed": 5,
+      "totaal": 5
+    },
+    "centrum": {
+      "goed": 8,
+      "totaal": 8
+    },
+    "den-dolder": {
+      "goed": 6,
+      "totaal": 6
+    },
+    "huis-ter-heide": {
+      "goed": 5,
+      "totaal": 5
+    },
+    "noord": {
+      "goed": 6,
+      "totaal": 6
+    },
+    "oost": {
+      "goed": 6,
+      "totaal": 6
+    },
+    "west": {
+      "goed": 10,
+      "totaal": 10
+    }
+  },
+  "uitkomsten": [
+    {
+      "invoer": {
+        "postcode": "3711BH",
+        "huisnummer": "53"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "austerlitz",
+      "gekregen": "austerlitz",
+      "buurt": "Austerlitz",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Gramserweg",
+        "huisnummer": "91",
+        "plaats": "Austerlitz"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "austerlitz",
+      "gekregen": "austerlitz",
+      "buurt": "Austerlitz",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3711BX",
+        "huisnummer": "17"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "austerlitz",
+      "gekregen": "austerlitz",
+      "buurt": "Austerlitz",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Weideweg",
+        "huisnummer": "32",
+        "plaats": "Austerlitz"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "austerlitz",
+      "gekregen": "austerlitz",
+      "buurt": "Austerlitz",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3735KH",
+        "huisnummer": "25"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "bosch-en-duin",
+      "gekregen": "bosch-en-duin",
+      "buurt": "Bosch en Duin",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Reelaan",
+        "huisnummer": "2",
+        "plaats": "Bosch en Duin"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "bosch-en-duin",
+      "gekregen": "bosch-en-duin",
+      "buurt": "Bosch en Duin",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3735LS",
+        "huisnummer": "22"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "bosch-en-duin",
+      "gekregen": "bosch-en-duin",
+      "buurt": "Bosch en Duin",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Biltseweg",
+        "huisnummer": "38",
+        "plaats": "Bosch en Duin"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "bosch-en-duin",
+      "gekregen": "bosch-en-duin",
+      "buurt": "Bosch en Duin",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3701JV",
+        "huisnummer": "7"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "centrum",
+      "gekregen": "centrum",
+      "buurt": "Carré",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Wilhelminalaan",
+        "huisnummer": "5",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "centrum",
+      "gekregen": "centrum",
+      "buurt": "Centrumschil-Zuid",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3701CB",
+        "huisnummer": "39"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "centrum",
+      "gekregen": "centrum",
+      "buurt": "Centrumschil-Zuid",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Jan Meerdinklaan",
+        "huisnummer": "19",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "centrum",
+      "gekregen": "centrum",
+      "buurt": "Centrumschil-Noord",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3734EE",
+        "huisnummer": "145"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "den-dolder",
+      "gekregen": "den-dolder",
+      "buurt": "Den Dolder-Noord",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Willem Coxlaan",
+        "huisnummer": "21",
+        "plaats": "Den Dolder"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "den-dolder",
+      "gekregen": "den-dolder",
+      "buurt": "Den Dolder-Noord",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3734CE",
+        "huisnummer": "35"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "den-dolder",
+      "gekregen": "den-dolder",
+      "buurt": "Den Dolder-Zuid",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Dr. Ramaerlaan",
+        "huisnummer": "36",
+        "plaats": "Den Dolder"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "den-dolder",
+      "gekregen": "den-dolder",
+      "buurt": "Den Dolder-Noord",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3712EB",
+        "huisnummer": "30"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "huis-ter-heide",
+      "gekregen": "huis-ter-heide",
+      "buurt": "Beukbergen",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Planetenlaan",
+        "huisnummer": "23",
+        "plaats": "Huis ter Heide"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "huis-ter-heide",
+      "gekregen": "huis-ter-heide",
+      "buurt": "Sterrenberg",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3712XA",
+        "huisnummer": "69"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "huis-ter-heide",
+      "gekregen": "huis-ter-heide",
+      "buurt": "Sterrenberg",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Prins Alexanderweg",
+        "huisnummer": "8",
+        "plaats": "Huis ter Heide"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "huis-ter-heide",
+      "gekregen": "huis-ter-heide",
+      "buurt": "Huis ter Heide-Zuid",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3705CN",
+        "huisnummer": "40"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "noord",
+      "gekregen": "noord",
+      "buurt": "Staatsliedenkwartier",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Schermerslaan",
+        "huisnummer": "48",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "noord",
+      "gekregen": "noord",
+      "buurt": "Patijnpark",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3706CD",
+        "huisnummer": "127"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "noord",
+      "gekregen": "noord",
+      "buurt": "Vollenhove",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Laan van Vollenhove",
+        "huisnummer": "2859",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "noord",
+      "gekregen": "noord",
+      "buurt": "Vollenhove",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3708ZT",
+        "huisnummer": "15"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "oost",
+      "gekregen": "oost",
+      "buurt": "Kerckebosch",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Prinses Alexialaan",
+        "huisnummer": "63",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "oost",
+      "gekregen": "oost",
+      "buurt": "Kerckebosch",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3708CS",
+        "huisnummer": "25"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "oost",
+      "gekregen": "oost",
+      "buurt": "Hoge Dennen",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Louise de Colignyplein",
+        "huisnummer": "15",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "oost",
+      "gekregen": "oost",
+      "buurt": "Hoge Dennen",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3704BE",
+        "huisnummer": "5218"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "Nijenheim",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Jacoba van Beierenlaan",
+        "huisnummer": "22",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "Griffensteijn/Kersbergen",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3704LS",
+        "huisnummer": "3709"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "Brugakker",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Nijenheim",
+        "huisnummer": "4213",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "Nijenheim",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3704GK",
+        "huisnummer": "13"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "Vogelwijk",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Uranushof",
+        "huisnummer": "60",
+        "plaats": "Huis ter Heide"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "huis-ter-heide",
+      "gekregen": "huis-ter-heide",
+      "buurt": "Sterrenberg",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3701TB",
+        "huisnummer": "23"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "centrum",
+      "gekregen": "centrum",
+      "buurt": "Centrumschil-Zuid",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Slotlaan",
+        "huisnummer": "152",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "centrum",
+      "gekregen": "centrum",
+      "buurt": "Carré",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3704KS",
+        "huisnummer": "1944"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "De Clomp",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Louise de Colignyplein",
+        "huisnummer": "16",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "oost",
+      "gekregen": "oost",
+      "buurt": "Hoge Dennen",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3707XK",
+        "huisnummer": "14"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "centrum",
+      "gekregen": "centrum",
+      "buurt": "Centrumschil-Noord",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Nijenheim",
+        "huisnummer": "9417",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "Nijenheim",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3734HC",
+        "huisnummer": "1"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "den-dolder",
+      "gekregen": "den-dolder",
+      "buurt": "Den Dolder-Zuid",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Bergweg",
+        "huisnummer": "212",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "noord",
+      "gekregen": "noord",
+      "buurt": "Dijnselburg",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3706EG",
+        "huisnummer": "967"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "noord",
+      "gekregen": "noord",
+      "buurt": "Vollenhove",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Crosestein",
+        "huisnummer": "3111",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "Crosestein",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3701EJ",
+        "huisnummer": "98"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "centrum",
+      "gekregen": "centrum",
+      "buurt": "Carré",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Jozef Israëlslaan",
+        "huisnummer": "8",
+        "plaats": "Bosch en Duin"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "bosch-en-duin",
+      "gekregen": "bosch-en-duin",
+      "buurt": "Bosch en Duin",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3703AT",
+        "huisnummer": "13"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "Griffensteijn/Kersbergen",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Dassenlaan",
+        "huisnummer": "1",
+        "plaats": "Den Dolder"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "den-dolder",
+      "gekregen": "den-dolder",
+      "buurt": "Den Dolder-Zuid",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "postcode": "3708ZS",
+        "huisnummer": "80"
+      },
+      "vorm": "postcode en huisnummer",
+      "verwacht": "oost",
+      "gekregen": "oost",
+      "buurt": "Kerckebosch",
+      "klopt": true
+    },
+    {
+      "invoer": {
+        "straat": "Nijenheim",
+        "huisnummer": "5201",
+        "plaats": "Zeist"
+      },
+      "vorm": "straat, huisnummer en plaats",
+      "verwacht": "west",
+      "gekregen": "west",
+      "buurt": "Nijenheim",
+      "klopt": true
+    }
+  ]
+}

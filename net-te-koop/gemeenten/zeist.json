@@ -1,0 +1,48 @@
+{
+  "id": "zeist",
+  "naam": "Zeist",
+  "appNaam": "ZeistApp",
+  "hosts": [],
+  "instellingen": {
+    "pdokGemeente": "Zeist",
+    "hoofdplaats": "Zeist",
+    "titel": "Net te koop",
+    "ondertitel": "bij Zeister makelaars",
+    "kleurLicht": "#F5A623",
+    "kleurDonker": "#D4471A",
+    "afzenderNaam": "ZeistApp",
+    "afzenderEmail": "info@zeistapp.nl",
+    "verantwoordelijke": "ZeistApp",
+    "privacyContact": "info@zeistapp.nl",
+    "appSite": "https://www.zeistapp.nl",
+    "kantorenTotaal": 20,
+    "nieuwDagen": 7,
+    "verkochtDagen": 7,
+    "bewaarDagen": 90,
+    "gebieden": [
+      { "sleutel": "centrum", "naam": "Zeist-Centrum", "wijkcodes": ["WK035501"] },
+      { "sleutel": "noord", "naam": "Zeist-Noord", "wijkcodes": ["WK035502"] },
+      { "sleutel": "west", "naam": "Zeist-West", "wijkcodes": ["WK035503"] },
+      { "sleutel": "oost", "naam": "Zeist-Oost", "wijkcodes": ["WK035504"] },
+      { "sleutel": "den-dolder", "naam": "Den Dolder", "woonplaatsen": ["Den Dolder"], "wijkcodes": ["WK035505"] },
+      { "sleutel": "bosch-en-duin", "naam": "Bosch en Duin", "woonplaatsen": ["Bosch en Duin"] },
+      { "sleutel": "huis-ter-heide", "naam": "Huis ter Heide", "woonplaatsen": ["Huis ter Heide"] },
+      { "sleutel": "austerlitz", "naam": "Austerlitz", "woonplaatsen": ["Austerlitz"] }
+    ]
+  },
+  "kantoren": [
+    { "naam": "Patist Makelaardij", "website": "https://www.patistmakelaardij.nl", "partner": true },
+    { "naam": "Molenbeek Makelaars", "website": "https://molenbeek.nl" },
+    { "naam": "Van Pas Makelaars", "website": "https://vanpasmakelaars.nl" },
+    { "naam": "Giesberts Makelaars", "website": "https://www.giesberts.nl" },
+    { "naam": "Nijland Makelaars", "website": "https://www.nijland.nl" },
+    { "naam": "Visser & van Ingen", "website": "https://www.visserenvaningen.nl" },
+    { "naam": "DIRK Makelaars", "website": "https://www.dirkmakelaars.nl" },
+    { "naam": "Halbertsma van den Boom", "website": "https://www.hvdb-online.nl" },
+    { "naam": "Antoon Verkaik", "website": "https://www.antoonverkaik.nl" },
+    { "naam": "Drieklomp", "website": "https://www.drieklomp.nl" },
+    { "naam": "Parkland Makelaardij", "website": "https://www.parkland.nl" },
+    { "naam": "DM van de Kuil", "website": "https://www.dmvandekuilmakelaardij.nl" },
+    { "naam": "Style Makelaars", "website": "https://www.stylemakelaars.nl" }
+  ]
+}
