@@ -339,11 +339,18 @@ ${aanvraag.email ? `<p>E-mail: <a href="mailto:${esc(aanvraag.email)}">${esc(aan
     );
     const rijen = r.rows as { klant: string; naam: string; heeft_adres: boolean }[];
     const adressen = await pool.query('select count(*)::int as n from lid_adres where gemeente = $1', [gemeente]);
+    // Klanten uit de ledenlijst die aan geen enkele vermelding gekoppeld zijn: die worden nergens als partner getoond.
+    const los = await pool.query(
+      `select l.klant from lid_adres l where l.gemeente = $1
+          and not exists (select 1 from aanbieder a where a.gemeente = l.gemeente and a.lid and a.lid_klant = l.klant) order by 1`,
+      [gemeente],
+    );
     return {
       adressen_in_lijst: (adressen.rows[0] as { n: number }).n,
       partners_in_gegevens: rijen.length,
       met_adres: rijen.filter((x) => x.heeft_adres).length,
       zonder_adres: rijen.filter((x) => !x.heeft_adres).map((x) => x.naam),
+      in_ledenlijst_maar_niet_gekoppeld: (los.rows as { klant: string }[]).map((x) => x.klant),
     };
   });
 
