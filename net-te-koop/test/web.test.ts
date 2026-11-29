@@ -202,3 +202,56 @@ test('tweede gemeente is alleen configuratie: ander webadres, andere gebieden', 
   await app.close();
   await db.sluit();
 });
+
+test('ingebed in de app: geen vastgeplakte knop, links openen buiten het kader, filter blijft erin', async () => {
+  const { db, app } = await metAanbod();
+  const r = await app.inject({ url: '/', headers: { ...mens, 'sec-fetch-dest': 'iframe' } });
+  assert.ok(!r.body.includes('class="vast"'), 'geen vastgeplakte balk');
+  assert.match(r.body, /<a class="knop" href="\/waardebepaling" target="_blank">Wat is mijn huis waard\?<\/a>/);
+  assert.match(r.body, /<a class="titel" href="\/w\/\d+" rel="nofollow noopener" target="_blank">/);
+  assert.match(r.body, /href="\/\?gebied=austerlitz&amp;ingebed=1"/);
+  assert.ok(!/class="chip[^"]*"[^>]*target=/.test(r.body), 'het filter blijft in het kader');
+  const los = await app.inject({ url: '/', headers: mens });
+  assert.ok(los.body.includes('class="vast"') && !los.body.includes('target="_blank"'));
+  assert.match((await app.inject({ url: '/?ingebed=1', headers: mens })).body, /target="_blank"/);
+  await app.close();
+  await db.sluit();
+});
+
+test('beheer legt toestemming vast die buiten het formulier is gegeven, met wie, hoe en door wie', async () => {
+  const { db } = await testDb();
+  const app = await maakApp({ db, inst, nu: () => dag(4, 12) });
+  const in1 = await app.inject({ method: 'POST', url: '/beheer/inloggen', ...formulier({ sleutel: 'beheer-geheim' }) });
+  const koek = String(in1.headers['set-cookie']).split(';')[0];
+  const dash = await app.inject({ url: '/beheer', headers: { cookie: koek } });
+  const csrf = dash.body.match(/name="csrf" value="([^"]+)"/)![1];
+  const post = (url: string, velden: string) => app.inject({ method: 'POST', url, headers: { cookie: koek, 'content-type': 'application/x-www-form-urlencoded' }, payload: `${velden}&csrf=${encodeURIComponent(csrf)}` });
+  const id = async (naam: string) => (await db.query<any>('select id from makelaar where naam = $1', [naam])).rows[0].id;
+  const molenbeek = await id('Molenbeek Makelaars');
+  const vanpas = await id('Van Pas Makelaars');
+  const patist = await id('Patist Makelaardij');
+
+  const bulk = await post('/beheer/toestemmingen', `kantoor=${molenbeek}&kantoor=${vanpas}&wijze=telefoon&toelichting=gebeld+op+29-11`);
+  assert.equal(bulk.statusCode, 303);
+  const rijen = (await db.query<any>('select * from toestemming order by id')).rows;
+  assert.equal(rijen.length, 2);
+  assert.deepEqual([rijen[0].vastgelegd_door, rijen[0].wijze, rijen[0].toelichting, rijen[0].naam_ondertekenaar], ['beheerder', 'telefoon', 'gebeld op 29-11', '(niet opgegeven)']);
+  const o0 = typeof rijen[0].onderdelen === 'string' ? JSON.parse(rijen[0].onderdelen) : rijen[0].onderdelen;
+  assert.deepEqual(o0, { aanbod: true, foto_tekst: false, verkoopprijs: false });
+  assert.equal((await db.query<any>('select actief from bron where makelaar_id = $1', [molenbeek])).rows[0].actief, false, 'bron staat klaar maar uit');
+
+  // Partner: foto en tekst kan alleen hier, met naam van de contactpersoon.
+  await post(`/beheer/kantoor/${patist}/toestemming`, 'contact=J.+Patist&wijze=e-mail&foto_tekst=ja');
+  const p = (await db.query<any>('select * from toestemming where makelaar_id = $1', [patist])).rows[0];
+  const op = typeof p.onderdelen === 'string' ? JSON.parse(p.onderdelen) : p.onderdelen;
+  assert.deepEqual([p.naam_ondertekenaar, p.wijze, op.foto_tekst], ['J. Patist', 'e-mail', true]);
+  // Niet-lid kan foto en tekst niet aanzetten.
+  await post(`/beheer/kantoor/${molenbeek}/toestemming`, 'contact=M.+Jansen&wijze=gesprek&foto_tekst=ja');
+  const m2 = (await db.query<any>('select * from toestemming where makelaar_id = $1 and ingetrokken_op is null', [molenbeek])).rows;
+  assert.equal(m2.length, 1, 'de eerdere toestemming is vervangen');
+  const om = typeof m2[0].onderdelen === 'string' ? JSON.parse(m2[0].onderdelen) : m2[0].onderdelen;
+  assert.equal(om.foto_tekst, false);
+  assert.match((await app.inject({ url: `/beheer/kantoor/${molenbeek}`, headers: { cookie: koek } })).body, /vastgelegd door de beheerder \(akkoord via gesprek; contact: M\. Jansen\)/);
+  await app.close();
+  await db.sluit();
+});

@@ -118,7 +118,10 @@ export async function maakApp(o: AppOpties): Promise<FastifyInstance> {
   });
 
   // --- Overzicht ---
-  app.get<{ Querystring: { gebied?: string } }>('/', async (req, reply) => {
+  // In een kader (iframe) in de app: de browser meldt dat zelf; ?ingebed=1 is het vangnet voor oudere toestellen.
+  const isIngebed = (req: FastifyRequest) => req.headers['sec-fetch-dest'] === 'iframe' || (req.query as any)?.ingebed === '1';
+
+  app.get<{ Querystring: { gebied?: string; ingebed?: string } }>('/', async (req, reply) => {
     const g = await kern.gemeenteVan(req);
     const moment = nu();
     const overzicht = await haalOverzicht(db, g, moment, req.query.gebied);
@@ -126,12 +129,12 @@ export async function maakApp(o: AppOpties): Promise<FastifyInstance> {
       await telWeergaven(db, moment, [...overzicht.nieuw, ...overzicht.verkocht].map((w) => w.id));
       await telPagina(db, moment, g.id, 'overzicht');
     }
-    return html(reply, overzichtPagina(g, overzicht, moment, kader));
+    return html(reply, overzichtPagina(g, overzicht, moment, { ...kader, ingebed: isIngebed(req) }));
   });
 
-  app.get<{ Querystring: { gebied?: string } }>('/voorbeeld', async (req, reply) => {
+  app.get<{ Querystring: { gebied?: string; ingebed?: string } }>('/voorbeeld', async (req, reply) => {
     const g = await kern.gemeenteVan(req);
-    return html(reply, overzichtPagina(g, voorbeeldOverzicht(g, nu(), req.query.gebied), nu(), { ...kader, voorbeeld: true }));
+    return html(reply, overzichtPagina(g, voorbeeldOverzicht(g, nu(), req.query.gebied), nu(), { ...kader, voorbeeld: true, ingebed: isIngebed(req) }));
   });
   app.get('/voorbeeld/foto/:id', async (_req, reply) => reply.header('cache-control', 'public, max-age=86400').type('image/svg+xml').send(voorbeeldFoto));
 

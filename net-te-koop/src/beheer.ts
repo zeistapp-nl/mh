@@ -6,6 +6,7 @@ import { lezers } from './lezers/index.js';
 import { verstuurWachtrij } from './mail.js';
 import { maandCijfers, partners } from './overzicht.js';
 import { geldigeToestemming } from './ronde.js';
+import { VERSIE_KANTOOR } from './teksten.js';
 import { datumNl, maandNaam, wanneer } from './tijd.js';
 import type { Kern } from './web.js';
 import { html, type Veilig } from './weergave/html.js';
@@ -26,8 +27,26 @@ function leesKoek(req: FastifyRequest): string | null {
   return m ? decodeURIComponent(m.slice(KOEK.length + 1)) : null;
 }
 
+const WIJZEN = ['e-mail', 'telefoon', 'gesprek', 'anders'];
+
 export async function registreerBeheer(app: FastifyInstance, kern: Kern): Promise<void> {
   const { db, inst } = kern;
+
+  /**
+   * Legt toestemming vast die het kantoor buiten het formulier om gaf (mail, telefoon, gesprek).
+   * Er staat bij dat de beheerder dit vastlegde, en hoe het akkoord is gegeven.
+   */
+  async function legVast(makelaarId: number, website: string | null, t: { contact: string; email: string; wijze: string; toelichting: string; fotoTekst: boolean; verkoopprijs: boolean }) {
+    const nu = kern.nu();
+    await db.query('update toestemming set ingetrokken_op = $2 where makelaar_id = $1 and ingetrokken_op is null', [makelaarId, nu]);
+    await db.query(
+      `insert into toestemming (makelaar_id, naam_ondertekenaar, email, tekst_versie, onderdelen, gegeven_op, wijze, toelichting, vastgelegd_door)
+       values ($1,$2,$3,$4,$5::jsonb,$6,$7,$8,'beheerder')`,
+      [makelaarId, t.contact, t.email, VERSIE_KANTOOR, JSON.stringify({ aanbod: true, foto_tekst: t.fotoTekst, verkoopprijs: t.verkoopprijs }), nu, t.wijze, t.toelichting || null],
+    );
+    const bron = await db.query('select id from bron where makelaar_id = $1', [makelaarId]);
+    if (!bron.rows.length) await db.query(`insert into bron (makelaar_id, soort, adres, actief) values ($1,'site',$2,false)`, [makelaarId, website]);
+  }
 
   function ingelogd(req: FastifyRequest): string | null {
     const koek = leesKoek(req);
@@ -158,6 +177,15 @@ ${kantoren.rows.map((m) => html`<tr>
 <div class="rij"><div><label for="nk-naam">Naam</label><input type="text" id="nk-naam" name="naam" required maxlength="80"></div>
 <div><label for="nk-site">Website</label><input type="url" id="nk-site" name="website" placeholder="https://" maxlength="200"></div></div>
 <div class="knoppen"><button class="knop licht" type="submit">Toevoegen</button></div></form>
+${kantoren.rows.some((m) => !m.toestemming_op)
+  ? html`<form method="post" action="/beheer/toestemmingen" class="blok" style="margin-top:12px">${k}
+<h2>Toestemming vastleggen voor meerdere kantoren</h2>
+<p class="klein">Voor akkoord dat je zelf van een kantoor kreeg, buiten het formulier om. Vink alleen kantoren aan die echt akkoord gaven. Toestemming voor foto en tekst leg je vast op de pagina van het kantoor.</p>
+${kantoren.rows.filter((m) => !m.toestemming_op).map((m) => html`<label class="keuze"><input type="checkbox" name="kantoor" value="${m.id}"> ${m.naam}</label>`)}
+<div class="rij"><div><label for="bt-wijze">Hoe kreeg je het akkoord?</label><select id="bt-wijze" name="wijze">${WIJZEN.map((w) => html`<option value="${w}">${w}</option>`)}</select></div>
+<div><label for="bt-toelichting">Toelichting <small>mag leeg blijven</small></label><input type="text" id="bt-toelichting" name="toelichting" maxlength="200"></div></div>
+<div class="knoppen"><button class="knop licht" type="submit">Leg toestemming vast</button></div></form>`
+  : ''}
 
 <h2>Cijfers per kantoor: ${maandNaam(maand)}</h2>
 <form method="get" action="/beheer" class="rij" style="max-width:420px;margin-bottom:10px"><input type="hidden" name="gemeente" value="${g.id}">
@@ -246,6 +274,24 @@ ${rondes.rows.map((r) => html`<tr><td>${r.naam}</td><td>${tijd(r.gestart_op)}</t
     return terug(reply, g, `${naam} toegevoegd.`);
   });
 
+  app.post('/beheer/toestemmingen', async (req, reply) => {
+    if (!(await toegang(req, reply))) return;
+    const g = await gemeenteBeheer(req);
+    const b = req.body as any;
+    const ids = (Array.isArray(b?.kantoor) ? b.kantoor : b?.kantoor ? [b.kantoor] : []).map(Number).filter(Number.isInteger);
+    if (!ids.length) return terug(reply, g, 'Vink minstens één kantoor aan.');
+    const wijze = WIJZEN.includes(String(b?.wijze)) ? String(b.wijze) : 'anders';
+    const toelichting = String(b?.toelichting ?? '').trim().slice(0, 200);
+    const namen: string[] = [];
+    for (const id of ids) {
+      const m = (await db.query<any>('select id, naam, website from makelaar where id = $1 and gemeente_id = $2', [id, g.id])).rows[0];
+      if (!m) continue;
+      await legVast(m.id, m.website, { contact: '(niet opgegeven)', email: '', wijze, toelichting, fotoTekst: false, verkoopprijs: false });
+      namen.push(m.naam);
+    }
+    return terug(reply, g, `Toestemming vastgelegd voor ${namen.length} kanto${namen.length === 1 ? 'or' : 'ren'}: ${namen.join(', ')}.`);
+  });
+
   // --- Eén kantoor ---
   async function kantoor(id: string) {
     const r = await db.query<any>('select * from makelaar where id = $1', [Number(id) || 0]);
@@ -283,10 +329,22 @@ ${melding ? html`<p class="goed">${melding}</p>` : ''}${fout ? html`<p class="fo
 ${toest.rows.length
   ? html`<ul>${toest.rows.map((t) => {
       const o = typeof t.onderdelen === 'string' ? JSON.parse(t.onderdelen) : t.onderdelen;
-      return html`<li>${wanneer(new Date(t.gegeven_op), nu)} door ${t.naam_ondertekenaar} (${t.email}), versie ${t.tekst_versie}: aanbod${o.foto_tekst ? ', foto en tekst' : ''}${o.verkoopprijs ? ', verkoopprijs' : ''}${t.ingetrokken_op ? html` · <strong>ingetrokken</strong> ${wanneer(new Date(t.ingetrokken_op), nu)}` : ''}</li>`;
+      const hoe = t.vastgelegd_door ? `vastgelegd door de ${t.vastgelegd_door} (akkoord via ${t.wijze ?? 'onbekend'}; contact: ${t.naam_ondertekenaar}${t.email ? `, ${t.email}` : ''})${t.toelichting ? `, ${t.toelichting}` : ''}` : `door ${t.naam_ondertekenaar} (${t.email}) via het formulier`;
+      return html`<li>${wanneer(new Date(t.gegeven_op), nu)} ${hoe}, versie ${t.tekst_versie}: aanbod${o.foto_tekst ? ', foto en tekst' : ''}${o.verkoopprijs ? ', verkoopprijs' : ''}${t.ingetrokken_op ? html` · <strong>ingetrokken</strong> ${wanneer(new Date(t.ingetrokken_op), nu)}` : ''}</li>`;
     })}</ul>
 <form method="post" action="/beheer/kantoor/${m.id}/intrekken">${k}<button class="knop rustig" type="submit">Toestemming intrekken (aanbod verdwijnt direct)</button></form>`
   : html`<p class="leeg">Nog geen toestemming. Zonder toestemming wordt er niets uitgelezen of getoond.</p>`}</div>
+
+<div class="blok" style="margin-top:12px"><h2>Toestemming vastleggen</h2>
+<p class="klein">Voor akkoord dat het kantoor je buiten het formulier om gaf. Een eerdere toestemming wordt hierdoor vervangen.</p>
+<form method="post" action="/beheer/kantoor/${m.id}/toestemming">${k}
+<label for="contact">Wie gaf akkoord bij het kantoor?</label><input type="text" id="contact" name="contact" maxlength="80" required>
+<label for="contact_email">E-mail van die persoon <small>mag leeg blijven</small></label><input type="email" id="contact_email" name="contact_email" maxlength="120">
+<label for="wijze">Hoe kreeg je het akkoord?</label><select id="wijze" name="wijze">${WIJZEN.map((w) => html`<option value="${w}">${w}</option>`)}</select>
+<label for="toelichting">Toelichting <small>mag leeg blijven</small></label><input type="text" id="toelichting" name="toelichting" maxlength="200">
+${m.partner_tot && m.partner_tot >= datumNl(nu) ? html`<label class="vink"><input type="checkbox" name="foto_tekst" value="ja"><span>Het kantoor gaf ook akkoord voor één foto en een korte beschrijving per woning, en bevestigde dat het die mag laten tonen.</span></label>` : ''}
+<label class="vink"><input type="checkbox" name="verkoopprijs" value="ja"><span>De verkoopprijs mag worden getoond als die op de site van het kantoor staat.</span></label>
+<div class="knoppen"><button class="knop licht" type="submit">Leg toestemming vast</button></div></form></div>
 
 <div class="blok" style="margin-top:12px"><h2>Bron</h2>
 <form method="post" action="/beheer/kantoor/${m.id}/bron">${k}
@@ -315,6 +373,25 @@ ${bron ? html`<p class="klein">Laatste geslaagde ronde: ${bron.laatste_succes_op
       m.id, t('naam', 80), t('website', 200) || null, t('aanvraag_email', 120) || null, /^https:\/\//.test(t('logo_url', 300)) ? t('logo_url', 300) : null, partnerTot,
     ]);
     return naarKantoor(reply, m.id, 'melding', 'Bewaard.');
+  });
+
+  app.post<{ Params: { id: string } }>('/beheer/kantoor/:id/toestemming', async (req, reply) => {
+    if (!(await toegang(req, reply))) return;
+    const m = await kantoor(req.params.id);
+    if (!m) return reply.code(404).send('Kantoor niet gevonden');
+    const b = req.body as any;
+    const contact = String(b?.contact ?? '').trim().slice(0, 80);
+    if (contact.length < 2) return naarKantoor(reply, m.id, 'fout', 'Vul in wie bij het kantoor akkoord gaf.');
+    const partner = !!m.partner_tot && m.partner_tot >= datumNl(kern.nu());
+    await legVast(m.id, m.website, {
+      contact,
+      email: String(b?.contact_email ?? '').trim().slice(0, 120),
+      wijze: WIJZEN.includes(String(b?.wijze)) ? String(b.wijze) : 'anders',
+      toelichting: String(b?.toelichting ?? '').trim().slice(0, 200),
+      fotoTekst: partner && b?.foto_tekst === 'ja',
+      verkoopprijs: b?.verkoopprijs === 'ja',
+    });
+    return naarKantoor(reply, m.id, 'melding', 'Toestemming vastgelegd.');
   });
 
   app.post<{ Params: { id: string } }>('/beheer/kantoor/:id/intrekken', async (req, reply) => {

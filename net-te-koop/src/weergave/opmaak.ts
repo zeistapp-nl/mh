@@ -89,6 +89,8 @@ export interface PaginaOpties {
   /** Tekst onder de kop, bijvoorbeeld van wie het aanbod is. */
   onderKop?: Veilig | string;
   vasteKnop?: { tekst: string; href: string };
+  /** Waar de titel naartoe linkt; standaard de startpagina. */
+  thuis?: string;
   band?: string;
   breed?: boolean;
   vindbaar?: boolean;
@@ -110,7 +112,7 @@ ${o.vindbaar ? '' : ruw('<meta name="robots" content="noindex, nofollow">')}
 <body>
 ${o.band ? html`<div class="band">${o.band}</div>` : ''}
 <header class="kop"><div class="binnen${o.breed ? ' breed' : ''}">
-<h1><a href="/">${i.titel} <span>${i.ondertitel}</span></a></h1>
+<h1><a href="${o.thuis ?? '/'}">${i.titel} <span>${i.ondertitel}</span></a></h1>
 ${o.onderKop ? html`<p>${o.onderKop}</p>` : ''}
 </div></header>
 <main class="vak${o.breed ? ' breed' : ''}${o.vasteKnop ? ' metknop' : ''}">

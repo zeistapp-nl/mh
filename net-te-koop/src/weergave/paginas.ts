@@ -3,13 +3,18 @@ import type { Gemeente } from '../gemeente.js';
 import type { Overzicht, OverzichtWoning, Partner } from '../overzicht.js';
 import { toestemmingInwoner, toestemmingKantoor } from '../teksten.js';
 import { dagNaam, euro, wanneer } from '../tijd.js';
-import { html, type Veilig } from './html.js';
+import { html, ruw, type Veilig } from './html.js';
 import { pagina } from './opmaak.js';
 
 export interface Kader {
   vindbaar: boolean;
   /** Voorbeeldpagina met verzonnen woningen: links en knoppen doen niets. */
   voorbeeld?: boolean;
+  /**
+   * De pagina staat in een kader (iframe) in de app. Dan is er geen vastgeplakte knop en openen
+   * alle links behalve het gebiedsfilter buiten het kader.
+   */
+  ingebed?: boolean;
 }
 
 const adres = (w: { straat: string; huisnummer: string | null }) => [w.straat, w.huisnummer].filter(Boolean).join(' ');
@@ -21,10 +26,12 @@ function opsomming(namen: string[]): string {
   return `${namen.slice(0, -1).join(', ')} en ${namen[namen.length - 1]}`;
 }
 
-function voet(g: Gemeente): Veilig {
+const buiten = (k?: Kader) => (k?.ingebed ? ruw(' target="_blank"') : '');
+
+function voet(g: Gemeente, k?: Kader): Veilig {
   return html`<nav class="voet" aria-label="Meer informatie">
-<a href="/uitleg">Hoe werkt dit overzicht?</a>
-<a href="/privacy">Privacy</a>
+<a href="/uitleg"${buiten(k)}>Hoe werkt dit overzicht?</a>
+<a href="/privacy"${buiten(k)}>Privacy</a>
 <a href="mailto:${g.instellingen.privacyContact}?subject=Meedoen%20met%20${encodeURIComponent(g.instellingen.titel)}">Makelaar? Doe mee</a>
 </nav>`;
 }
@@ -47,7 +54,7 @@ function woningItem(w: OverzichtWoning, nu: Date, k: Kader): Veilig {
   const titel = `${adres(w)}${plek(w) ? ` · ${plek(w)}` : ''}`;
   const link = k.voorbeeld ? '#' : `/w/${w.id}`;
   if (!w.partner) {
-    return html`<li class="regel"><a class="titel" href="${link}" rel="nofollow noopener">${titel}</a><p>${bijtekst(w, nu)}</p></li>`;
+    return html`<li class="regel"><a class="titel" href="${link}" rel="nofollow noopener"${buiten(k)}>${titel}</a><p>${bijtekst(w, nu)}</p></li>`;
   }
   const p = prijs(w);
   return html`<li class="kaart">
@@ -58,8 +65,8 @@ ${p ? html`<p class="prijs">${w.status === 'onder_bod' ? 'Onder bod · ' : ''}${
 ${w.tekst ? html`<p class="tekst">${w.tekst}</p>` : ''}
 <p class="wie">${w.logoUrl ? html`<img src="${w.logoUrl}" alt="" loading="lazy">` : ''}<span>${w.makelaarNaam}</span><span class="label">Partner</span>${w.nieuwVanaf ? html`<span>sinds ${dagNaam(w.nieuwVanaf, nu)}</span>` : ''}</p>
 <div class="knoppen">
-<a class="knop" href="${k.voorbeeld ? '#' : `/bezichtiging/${w.id}`}">Bezichtiging aanvragen</a>
-<a class="knop licht" href="${link}" rel="nofollow noopener">Bekijk bij ${w.makelaarNaam}</a>
+<a class="knop" href="${k.voorbeeld ? '#' : `/bezichtiging/${w.id}`}"${buiten(k)}>Bezichtiging aanvragen</a>
+<a class="knop licht" href="${link}" rel="nofollow noopener"${buiten(k)}>Bekijk bij ${w.makelaarNaam}</a>
 </div>
 </div></li>`;
 }
@@ -67,6 +74,9 @@ ${w.tekst ? html`<p class="tekst">${w.tekst}</p>` : ''}
 export function overzichtPagina(g: Gemeente, o: Overzicht, nu: Date, k: Kader): string {
   const i = g.instellingen;
   const basis = k.voorbeeld ? '/voorbeeld' : '/';
+  const heel = k.ingebed ? `${basis}?ingebed=1` : basis;
+  const metGebied = (sleutel: string) => `${basis}?gebied=${sleutel}${k.ingebed ? '&ingebed=1' : ''}`;
+  const waardeKnop = o.partners.length ? { tekst: 'Wat is mijn huis waard?', href: k.voorbeeld ? '#' : '/waardebepaling' } : undefined;
   const namen = o.kantoren.map((x) => x.naam);
   const bijgewerkt = o.bijgewerkt ? ` Bijgewerkt ${wanneer(o.bijgewerkt, nu)}.` : '';
   const onderKop =
@@ -74,33 +84,35 @@ export function overzichtPagina(g: Gemeente, o: Overzicht, nu: Date, k: Kader): 
       ? 'Nog geen kantoren aangesloten. De eerste makelaars volgen binnenkort.'
       : namen.length <= 5
         ? `Aanbod van ${namen.length} van de ± ${i.kantorenTotaal} kantoren: ${opsomming(namen)}.${bijgewerkt}`
-        : html`Aanbod van ${namen.length} van de ± ${i.kantorenTotaal} kantoren.${bijgewerkt} <a href="/uitleg#kantoren">Welke kantoren?</a>`;
+        : html`Aanbod van ${namen.length} van de ± ${i.kantorenTotaal} kantoren.${bijgewerkt} <a href="/uitleg#kantoren"${buiten(k)}>Welke kantoren?</a>`;
   const gebiedNaam = o.gekozenGebied ? i.gebieden.find((x) => x.sleutel === o.gekozenGebied)?.naam : null;
   const totaal = o.gebieden.reduce((s, x) => s + x.aantal, 0);
 
   const inhoud = html`
 <nav class="chips" aria-label="Kies een gebied">
-<a class="chip${o.gekozenGebied ? '' : ' aan'}" href="${basis}">Heel ${g.naam}<i>${totaal}</i></a>
-${o.gebieden.map((x) => html`<a class="chip${o.gekozenGebied === x.sleutel ? ' aan' : ''}" href="${basis}?gebied=${x.sleutel}">${x.naam}<i>${x.aantal}</i></a>`)}
+<a class="chip${o.gekozenGebied ? '' : ' aan'}" href="${heel}">Heel ${g.naam}<i>${totaal}</i></a>
+${o.gebieden.map((x) => html`<a class="chip${o.gekozenGebied === x.sleutel ? ' aan' : ''}" href="${metGebied(x.sleutel)}">${x.naam}<i>${x.aantal}</i></a>`)}
 </nav>
+${k.ingebed && waardeKnop ? html`<div class="knoppen"><a class="knop" href="${waardeKnop.href}" target="_blank">${waardeKnop.tekst}</a></div>` : ''}
 
 <h2>Nieuw te koop <small>laatste ${i.nieuwDagen} dagen${gebiedNaam ? ` in ${gebiedNaam}` : ''}</small></h2>
 ${o.nieuw.length
   ? html`<ul class="lijst">${o.nieuw.map((w) => woningItem(w, nu, k))}</ul>`
-  : html`<p class="leeg">${gebiedNaam ? `Deze week niets nieuws in ${gebiedNaam}.` : 'Deze week nog niets nieuws.'}${o.gekozenGebied ? html` <a href="${basis}">Bekijk heel ${g.naam}</a>.` : ''}</p>`}
+  : html`<p class="leeg">${gebiedNaam ? `Deze week niets nieuws in ${gebiedNaam}.` : 'Deze week nog niets nieuws.'}${o.gekozenGebied ? html` <a href="${heel}">Bekijk heel ${g.naam}</a>.` : ''}</p>`}
 
 <h2>Verkocht <small>laatste ${i.verkochtDagen} dagen</small></h2>
 ${o.verkocht.length
   ? html`<ul class="lijst">${o.verkocht.map((w) => html`<li class="regel verkocht"><span class="titel">${adres(w)}${plek(w) ? ` · ${plek(w)}` : ''}</span><p>${verkochtTekst(w, nu)}</p></li>`)}</ul>`
   : html`<p class="leeg">${gebiedNaam ? `Deze week niets verkocht in ${gebiedNaam}.` : 'Deze week nog niets verkocht.'}</p>`}
 
-${voet(g)}`;
+${voet(g, k)}`;
 
   return pagina(g, {
     titel: `${i.titel} ${i.ondertitel}`,
     inhoud,
     onderKop,
-    vasteKnop: o.partners.length ? { tekst: 'Wat is mijn huis waard?', href: k.voorbeeld ? '#' : '/waardebepaling' } : undefined,
+    thuis: heel,
+    vasteKnop: k.ingebed ? undefined : waardeKnop,
     band: k.voorbeeld ? 'Voorbeeld met verzonnen woningen en kantoren' : undefined,
     vindbaar: k.vindbaar,
   });
