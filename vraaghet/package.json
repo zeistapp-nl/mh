@@ -1,0 +1,22 @@
+{
+  "name": "vraaghet",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Vraag het Zeist: één vraagveld met antwoorden uit de eigen gids, per gemeente te configureren.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test dist/"
+  },
+  "dependencies": {
+    "fastify": "^5.2.0",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.7.0"
+  }
+}
