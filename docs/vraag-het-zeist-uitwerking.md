@@ -1,6 +1,6 @@
 # Vraag het Zeist — uitwerking fase 1
 
-Stand: 29 november 2026. Fase 2 is gestart. Er draait een niet-vindbare testversie op Railway (project `vraag-het-zeist-test`, Amsterdam) met de bedrijventabel van 1.343 regels erin. De code staat in de map `vraaghet/`, de testset van 30 vragen in `vraaghet/testset/vragen.json`. De antwoordstappen zijn nog niet gebouwd; de testversie geeft een proefantwoord. Er is niets live gezet in de ZeistApp en er is niemand gemaild.
+Stand: 29 november 2026, avond. Fase 2 loopt. Er draait een niet-vindbare testversie op Railway (project `vraag-het-zeist-test`, Amsterdam) die echte antwoorden geeft; de stand staat in hoofdstuk 9. De code staat in de map `vraaghet/`, de testset van 30 vragen in `vraaghet/testset/vragen.json`. Er is niets live gezet in de ZeistApp en er is niemand gemaild.
 
 **Besluiten van Martijn (29-11)**: het vraagveld staat in een pagina in de app, niet achter een tegel; een plek bovenaan het startscherm kan niet; doorsturen alleen naar leden; ZeistApp is verantwoordelijk voor de gegevens; de ledenlijst komt uit het Excelbestand met lidmaatschappen (peildatum 29-11: 56 leden, inclusief 4 in behandeling); aanvragen gaan naar het e-mailadres uit dat bestand; akkoord voor één proefpagina in de TemplateApp; testversie op Railway en volledige CMS-uitlezing wachten nog.
 
@@ -103,3 +103,60 @@ Nog open na de antwoorden van 29-11:
 6. **AVG**: aangenomen zijn info@zeistapp.nl voor verzoeken en 90 dagen bewaren.
 
 **Nodig van jou bij de start van fase 2**: een Anthropic-sleutel en een Brevo-sleutel (via het beveiligde formulier, niet in de chat), een testadres voor aanvragen, en het telefoonnummer van de huisartsenpost dat je wilt tonen.
+
+## 9. Stand fase 2 (29-11, avond)
+
+**Wat werkt in de testversie**
+
+- Vraag stellen en antwoord met maximaal drie kaarten, op de losse pagina en in het venster voor een app-pagina (`/zeist` en `/zeist/venster`).
+- Vier stappen: spoedwoorden in code, begrijpen (Haiku 5.5), zoeken in code, kiezen (Sonnet 5.5). Het model geeft alleen nummers van kandidaten terug; de antwoordtekst is vast en elke kaart komt uit de database. Een reden van het model blijft alleen staan als er geen prijs, tijd, adres of naam in staat die niet bij die kandidaat hoort.
+- Ledenregel in code: wie in de app in de gevraagde categorie staat is even geschikt, dan lid eerst; leden rouleren per dag.
+- Dagen ("zaterdag", "dit weekend") rekent de code uit, niet het model.
+- Doorsturen: formulier met toestemming (extra vinkje bij zorg), alleen naar partners (de server kijkt dat zelf na), pagina voor het bedrijf met de contactgegevens en de knoppen "Ik neem contact op" / "Ik kan niet helpen", bericht aan de inwoner na 48 uur stilte, link waarmee de inwoner alles wist, opruimen na 90 dagen.
+- Meting per maand (`/beheer/meting`): per aanbieder getoond, bovenaan, tikken op bellen/website/route, aanvragen, bekeken, reactie; plus de vragen zonder goed antwoord.
+
+**Gegevens**
+
+| Bron | In de testversie |
+|---|---|
+| Diensten, Zorgverleners, Beauty & Wellness | 846 vermeldingen uit 222 categoriepagina's |
+| UitAgenda | 130 activiteiten, 25-11-2026 t/m 23-10-2027, met datum, tijd en locatie |
+| Welzijnsorganisaties | 15, met adres, telefoon en website |
+| Gemeente | 29 uitlegpagina's |
+| Winkelen | 18 van 171 pagina's volledig (adres, telefoon, website, openingstijden); de rest alleen de naam |
+| Horeca & Verblijf | 17 van 80 volledig; de rest alleen de naam |
+| Overige rubrieken | alleen de naam (scan van 17-10) |
+
+Nieuw inzicht: winkel- en horecapagina's bevatten wél openingstijden. Die worden letterlijk overgenomen en op de kaart getoond als "Openingstijden volgens de app".
+
+**Testset**
+
+| Run | Goed | Verzonnen | Traagste | Mediaan |
+|---|---|---|---|---|
+| Eerste run, oorspronkelijke verwachtingen, Sonnet 5.5 | 28/30 | 0 | 5,4 s | 3,8 s |
+| Zelfde, kiezen met Opus 5.5 | 28/30 | 0 | 6,2 s | 4,0 s |
+| Zelfde, kiezen met Haiku 5.5 | 25/30 | 0 | 7,3 s | 3,2 s |
+| Na uitbreiding gegevens, twee losse runs | 29/30 en 26/30 | 0 | 6,5 s | 3,7 s |
+| Na vastzetten van dagen en ledenregel, drie runs achter elkaar | 30/30, 30/30, 30/30 | 0 | 8,0 s | 3,8 s |
+
+- De twee missers in de eerste run: vraag 3 (de UitAgenda was nog niet ingelezen) en vraag 28 (mijn verwachting was fout: er staat wél een zwembad in de gegevens).
+- Twee verwachtingen zijn daarna aangepast en dat staat bij de vraag zelf: 28 (zwembad tonen, geen tijd verzinnen) en 24 (echte voorstellingen uit de UitAgenda in plaats van agendapagina's).
+- De 26/30 liet zien dat antwoorden per run verschilden: de volgorde lid/niet-lid hing af van een oordeel van het model en "dit weekend" van zijn datumrekenen. Beide zitten nu in code.
+- Bij 7 van de 30 vragen wisselt nog welke niet-leden op plek 2 en 3 staan. Uitkomst, leden en gegevens blijven gelijk.
+- Haiku als kiezer valt af: het zegt "weet ik niet" als een eis niet na te gaan is, in plaats van de zorgverleners te tonen. Opus scoort gelijk aan Sonnet en is duurder. Keuze blijft Haiku 5.5 + Sonnet 5.5.
+
+**Wat misging**
+
+- **CMS-inlog geweigerd.** Twee leesruns tegelijk gaven "te veel verzoeken" (429) en daarna weigerde het CMS de inlog van n8n. Om 19:49 en 20:04 UTC nog steeds. Het lezen ligt stil; andere n8n-workflows die op het CMS inloggen kunnen hierdoor ook falen. Voortaan één leesrun tegelijk.
+- Door die fout staan er ongeveer 140 lege regels (sleutel `zeist|onbekend-…`) in de n8n-tabel `vhz_bron_paginas`. Ze gaan niet mee naar de testversie; opruimen kan later.
+- De AI-sleutel stond in Railway onder een naam met streepjes; die kwam niet aan bij de dienst. Er staat nu een verwijzing `ANTHROPIC_API_KEY` naar die variabele. De waarde is niet uitgelezen.
+
+**Nog niet af**
+
+1. Mail: staat uit tot `BREVO_API_KEY`, `MAIL_AFZENDER` en `TEST_MAILADRES` in Railway staan. Daarna gaat elke mail alleen naar het testadres. Het criterium "aanvraag komt aan op testadres" is dus nog niet aangetoond.
+2. Lezen van de rest: Winkelen (153), Horeca (63), Sport & Bewegen, Bezorgen & Afhalen, Sociale hulp, Goede doelen, Scholen en de kleinere rubrieken.
+3. Bronlink: de kaart toont de plek in de app als tekst. Een klikbare link naar de app-pagina kan pas als er per CMS-pagina een adres bestaat dat in de app opent.
+4. Duurzaam wonen bevat categoriepagina's; die staan nu als één pagina in de gegevens, niet per bedrijf.
+5. Formulier in het venster in de app (iPhone en Android): proefpagina 32324399 in de TemplateApp wijst naar de testversie; nog niet door Martijn getest.
+6. Aanvraagadres per lid uit het Excelbestand staat nog niet in de testversie (in de test gaat alles naar het testadres).
+7. Export van de meting naar Sheets, GooiseMeren als proef op de configuratie, telefoonnummer huisartsenpost in de zorgtekst.
