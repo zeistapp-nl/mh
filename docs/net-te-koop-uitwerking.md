@@ -1,12 +1,12 @@
-# Net te koop — uitwerking fase 1, versie 4
+# Net te koop — uitwerking, versie 5 (besloten)
 
-Stand: 29 november 2026, met jouw antwoorden, de grotere startgroep en de twee soorten vermelding verwerkt. Wacht op akkoord voor fase 2; er is niets gebouwd, uitgelezen, verstuurd of gewijzigd.
+Stand: 29 november 2026. Fase 2 is akkoord en het systeem is gebouwd; de stand daarvan staat in `net-te-koop-fase2.md`. Er is niets uitgelezen bij makelaars, niemand benaderd en niets in het CMS gewijzigd.
 
 **Bouw een kleine webapp en zet die in een pagina in Bouwen & Wonen.** Een losse CMS-pagina via de bestaande straat kan het overzicht tonen, maar niet per woning meten, geen aanvraag met toestemming doorsturen en geen reactie volgen. Jouw keuzes leveren drie knelpunten op:
 
 1. **De plek bepaalt het bereik.** Een pagina in een rubriek krijgt weinig bezoek: Diensten haalt 6 opens per dag voor alle dienstverleners samen. Zonder aanvoer reken ik op 0 tot 2 waardebepalingen per maand (aanname: 50 tot 200 weergaven, 0,3 tot 1 procent vraagt aan). Zet er daarom elke week een regel met link in Weekend in Zeist bij.
-2. **Eén partner, dertien kantoren.** Elke aanvraag gaat naar Patist, een van de kleinere kantoren. Molenbeek en Van Pas doen samen ruwweg een derde van de Zeister verkopen; haken zij daarom af, dan is het overzicht dun. Zeg het vooraf en overweeg een proef van drie maanden waarin ook zij waardebepalingen krijgen.
-3. **De pagina wordt vooral een lijst met titels.** Niet-leden staan er met alleen een titel en link. Patist verkoopt volgens een vergelijkingssite ongeveer 17 woningen per jaar, dus de meeste weken staat er geen vermelding met foto. Zet daarom de vraagprijs in de titelregel; die maakt de lijst voor buren de moeite waard. Dertien kantoren leveren naar schatting 9 tot 12 nieuwe woningen per week.
+2. **Eén partner, dertien kantoren.** Elke aanvraag gaat naar Patist, een van de kleinere kantoren. Molenbeek en Van Pas doen samen ruwweg een derde van de Zeister verkopen; haken zij daarom af, dan is het overzicht dun. Zeg het vooraf. Een proefperiode waarin ook zij waardebepalingen krijgen komt er niet.
+3. **De pagina wordt vooral een lijst met titels.** Niet-leden staan er met alleen een titel en link. Patist verkoopt volgens een vergelijkingssite ongeveer 17 woningen per jaar, dus de meeste weken staat er geen vermelding met foto. De vraagprijs staat daarom in de korte tekst onder de titel; die maakt de lijst voor buren de moeite waard. Dertien kantoren leveren naar schatting 9 tot 12 nieuwe woningen per week.
 
 ## 1. Bronnen
 
@@ -21,7 +21,7 @@ Stand: 29 november 2026, met jouw antwoorden, de grotere startgroep en de twee s
 
 ## 2. Spelregels
 
-- **Wie doet mee.** Elk kantoor dat in Zeist verkoopt, gratis, met alleen een titelregel (adres en gebied) en een link naar de eigen site.
+- **Wie doet mee.** Elk kantoor dat in Zeist verkoopt, gratis, met een titel (adres en gebied) die naar de eigen site linkt, en een korte tekst met de vraagprijs.
 - **Leden** krijgen een uitgebreide vermelding (foto, korte beschrijving, vraagprijs, logo, knop "Bezichtiging aanvragen") met het label "Partner", de waardebepalingen en een maandoverzicht.
 - **Volgorde.** Altijd nieuwste eerst; betalen verandert de volgorde niet.
 - **Eerlijke titel.** "Net te koop bij Zeister makelaars", met eronder "Aanbod van 13 van de ± 20 kantoren: [namen]. Bijgewerkt vandaag 06:00."
@@ -58,11 +58,13 @@ Eén dienst op Railway (EU): TypeScript, Postgres, lichte pagina's. n8n doet all
 
 **Niet:** Realworks-koppeling (komt zodra een kantoor erom vraagt), Kadaster-prijzen, raad de vraagprijs (een oordeel over de prijs terwijl de woning te koop staat), zoekfilters, kaart, huur, nieuwbouw, bedrijfspanden, melding per gebied, inlog voor makelaars.
 
-## 7. Nog open
+## 7. Besloten op 29 november
 
-1. **Startgroep.** Akkoord met deze dertien, of streep je namen weg?
-2. **Titelregel.** Mag de vraagprijs erin, bijvoorbeeld "Slotlaan 12 · Zeist-Centrum · € 595.000"?
-3. **Proef.** Krijgen Molenbeek en Van Pas drie maanden op proef ook waardebepalingen?
-4. **Aanvoer.** Mag er wekelijks een regel met link in Weekend in Zeist en een blok in de nieuwsbrief? Zijn de 4.216 weergaven daar per week, per maand of in totaal?
-5. **Grens en adres.** Na 8 weken minstens 500 weergaven en 2 waardebepalingen per maand? Adres nettekoop.zeistapp.nl?
-6. **Akkoord voor fase 2.** Ik lever dan eerst het toestemmingsformulier; jij benadert de kantoren. Pas na hun toestemming lees ik hun sites uit. Verder nodig: een Brevo-sleutel en een testadres, via het beveiligde formulier.
+1. **Startgroep:** de dertien kantoren. Jij regelt hun toestemming.
+2. **Vermelding:** Patist als partner met foto en korte beschrijving; de andere kantoren een titel met link en een korte tekst met de vraagprijs. De prijs staat niet in de titel.
+3. **Proef:** geen proefperiode voor Molenbeek en Van Pas.
+4. **Aanvoer:** wekelijks een regel met link in Weekend in Zeist en een blok in de nieuwsbrief.
+5. **Grens:** na 8 weken minstens 500 weergaven en 2 waardebepalingen per maand, anders plaats of opzet aanpassen.
+6. **Adres:** op Railway, nu `koopwoningen-zeistapp-production.up.railway.app`.
+
+**Nog open:** het aanvraagadres van Patist, de Brevo-sleutel en een testadres, en of de 4.216 weergaven van Weekend in Zeist per week, per maand of in totaal zijn.
