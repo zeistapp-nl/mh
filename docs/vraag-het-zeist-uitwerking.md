@@ -82,7 +82,7 @@ Aanname: 1.200 + 4.000 tokens invoer en 150 + 400 tokens uitvoer per vraag. Eenm
 | Voelt als reclame | Regel uit 2, zichtbaar label |
 | Gezondheidsgegevens | Apart vinkje, geen persoonsgegevens in mail, bewaartermijn |
 | CMS-opmaak wijzigt | App draait door op laatste goede gegevens |
-| CMS-pagina laat een vraagveld niet toe | Proef op 29-11 in de TemplateApp: het CMS bewaart een venster zonder slot, een venster met script en formulier toegestaan, en code in de pagina alle drie ongewijzigd. Het slot op de bestaande agendapagina's was dus een eigen keuze. Nog te bevestigen in de app zelf: draait de code, komt een aanroep naar buiten aan, en tonen de vensters. Een tegel is geen uitweg |
+| CMS-pagina laat een vraagveld niet toe | Getest op 29-11 in de TemplateApp op een iPhone. Code in de pagina draait, een invoerveld met knop werkt en de getypte tekst komt aan op een server buiten de app (bevestigd in n8n). Een ingesloten venster toont alleen als het script en formulier uitdrukkelijk toestaat; zonder die toevoeging blijft het leeg, terwijl de server de pagina wel leverde. Het CMS bewaart alles ongewijzigd. Nog niet getest: Android, en een formulier binnen het venster. De pagina draait vanaf het toestel zelf, zonder webadres; de server kan dus niet zien dat een aanroep uit de app komt |
 
 ## 7. Eerste versie
 
