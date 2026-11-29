@@ -48,6 +48,8 @@ Gereageerd = de ondernemer tikt een knop óf de inwoner bevestigt contact.
 
 De gegevenslaag wordt 's nachts gevuld uit het CMS. Een model haalt de velden uit de paginatekst; code controleert dat elk telefoonnummer, adres en tijdstip letterlijk in de bron staat. Wat er niet staat, blijft leeg. Dunne pagina's komen op een lijst.
 
+**Bevinding 29-11**: in de ZeistApp bestaan Diensten (98), Zorgverleners (40) en Beauty & Wellness (58) uit categoriepagina's zoals "CV Installateur" en "Fysiotherapeut". De bedrijven staan in de tekst van die 196 pagina's; geen enkele n8n-tabel heeft ze als eigen regel. De n8n-tabel `tip_inventaris` (scan van 17-10) heeft wel 16 rubrieken met 716 regels, maar mist de niet-commerciële rubrieken en de UitAgenda. De gegevenslaag moet dus één regel per bedrijf krijgen, en daarvoor moeten die 196 pagina's gelezen en gesplitst worden.
+
 ## 4. Opbouw
 
 - **Eén dienst op Railway (EU)**: TypeScript, Postgres, lichte pagina zonder framework. n8n doet alleen de nachtelijke CMS-uitlezing (bestaande Gateway, alleen lezen), Cockpit-meldingen en de export naar Sheets. n8n zit niet in het pad van vraag naar antwoord.
