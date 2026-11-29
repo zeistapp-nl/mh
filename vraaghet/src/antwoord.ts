@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { Gemeente } from './gemeenten.js';
-import { laad, zoek, norm, type Kandidaat } from './gegevens.js';
-import { begrijp, kies, Geweigerd, MAX_KANDIDATEN, MODEL_KIEZEN, type Begrip, type Keuze, type Verbruik } from './ai.js';
+import { laad, zoek, norm, plusDagen, vandaagIso, type Kandidaat } from './gegevens.js';
+import { begrijp, kies, Geweigerd, MAX_KANDIDATEN, MODEL_KIEZEN, type Begrip, type Keuze, type Periode, type Verbruik } from './ai.js';
 
 export type Uitkomst = 'antwoord' | 'geen_passend' | 'afgewezen' | 'spoed' | 'zorg_verwijzing';
 
@@ -56,8 +56,10 @@ function tekstGeenPassend(g: Gemeente): string {
   return `Dat weet ik niet. In de ${g.appNaam} staat hier niets over.`;
 }
 
-function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[]): string {
-  const basis = aantal === 1 ? `Dit vond ik in de ${g.appNaam}:` : `Deze ${aantal} vond ik in de ${g.appNaam}:`;
+function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[], geenActiviteit = false): string {
+  const vond = aantal === 1 ? `Dit vond ik in de ${g.appNaam}:` : `Deze ${aantal} vond ik in de ${g.appNaam}:`;
+  // Gevraagd naar een dag, maar op die dag staat er niets passends in de agenda: dat zeggen we erbij.
+  const basis = geenActiviteit ? `In de UitAgenda staat hiervoor niets op de gevraagde dag. ${vond.replace('vond ik', 'vond ik wel')}` : vond;
   if (!onbekend.length) return basis;
   return `${basis} Dit weet ik niet: ${onbekend.join(', ')}. Vraag het daar zelf na.`;
 }
@@ -131,6 +133,29 @@ function isoOfLeeg(s: string): string {
   return /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s : '';
 }
 
+// De dagen bij een periode worden hier uitgerekend, niet door het model.
+export function dagenVan(periode: Periode, van: string, tot: string, vandaag: string = vandaagIso()): { van: string; tot: string } {
+  const weekdag = new Date(`${vandaag}T12:00:00Z`).getUTCDay(); // 0 = zondag
+  const totZondag = (7 - weekdag) % 7;
+  switch (periode) {
+    case 'vandaag':
+      return { van: vandaag, tot: vandaag };
+    case 'morgen':
+      return { van: plusDagen(vandaag, 1), tot: plusDagen(vandaag, 1) };
+    case 'dit_weekend':
+      // Op zaterdag en zondag is het al weekend; anders de eerstvolgende zaterdag en zondag.
+      return weekdag === 0 ? { van: vandaag, tot: vandaag } : weekdag === 6 ? { van: vandaag, tot: plusDagen(vandaag, 1) } : { van: plusDagen(vandaag, 6 - weekdag), tot: plusDagen(vandaag, totZondag) };
+    case 'deze_week':
+      return { van: vandaag, tot: plusDagen(vandaag, totZondag) };
+    case 'volgende_week':
+      return { van: plusDagen(vandaag, totZondag + 1), tot: plusDagen(vandaag, totZondag + 7) };
+    case 'anders':
+      return { van: isoOfLeeg(van), tot: isoOfLeeg(tot) || isoOfLeeg(van) };
+    default:
+      return { van: '', tot: '' };
+  }
+}
+
 export interface Opties {
   debug?: boolean;
   modelKiezen?: string;
@@ -171,7 +196,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
     zoekwoorden: begrip.zoekwoorden.slice(0, 6),
     bedrijfsnaam: begrip.bedrijfsnaam,
     plaats: begrip.plaats,
-    activiteiten: begrip.soort === 'activiteit' ? { van: isoOfLeeg(begrip.datum_van), tot: isoOfLeeg(begrip.datum_tot) } : undefined,
+    activiteiten: begrip.soort === 'activiteit' ? dagenVan(begrip.periode, begrip.datum_van, begrip.datum_tot) : undefined,
   }).slice(0, MAX_KANDIDATEN);
   const zorg = begrip.soort === 'zorg';
 
@@ -190,18 +215,28 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
 
   const debugExtra = { begrip, kandidaten: kandidaten.map((k, i) => `${i + 1}. ${k.naam} [${k.labels.join(' / ')}]${k.lid ? ' LID' : ''}`), keuze };
 
+  const gevraagd = new Set(categorieen.map(norm));
   const gezien = new Set<number>();
   const gekozen = keuze.keuzes
     .filter((x) => Number.isInteger(x.nummer) && x.nummer >= 1 && x.nummer <= kandidaten.length && !gezien.has(x.nummer) && gezien.add(x.nummer))
-    .map((x, volgnr) => ({ geschiktheid: x.geschiktheid, reden: x.reden, kandidaat: kandidaten[x.nummer - 1] as Kandidaat, volgnr }));
+    .map((x, volgnr) => {
+      const kandidaat = kandidaten[x.nummer - 1] as Kandidaat;
+      // Staat een bedrijf in de app in precies de gevraagde categorie, dan telt het als sterk. Zo hangt de ledenregel niet af van een oordeel dat per keer kan verschillen.
+      const inCategorie = kandidaat.labels.some((l) => l.includes(' > ') && gevraagd.has(norm(l)));
+      return { geschiktheid: inCategorie ? ('sterk' as const) : x.geschiktheid, reden: x.reden, kandidaat, volgnr };
+    });
 
   if (keuze.geen_passend || !gekozen.length) {
     return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g), start, zorg), begrip.soort, debugExtra);
   }
 
-  const kaarten = rangschik(gekozen)
+  // Bij een vraag naar activiteiten staan de gekozen activiteiten voorop, in de volgorde van het model.
+  const volgorde = begrip.soort === 'activiteit' ? [...gekozen.filter((x) => x.kandidaat.soort === 'activiteit'), ...rangschik(gekozen.filter((x) => x.kandidaat.soort !== 'activiteit'))] : rangschik(gekozen);
+  const kaarten = volgorde
     .slice(0, MAX_KAARTEN)
-    .map((x) => kaart(x.kandidaat, veiligeReden(x.reden, x.kandidaat, vraag), new Set(categorieen.map(norm))));
+    .map((x) => kaart(x.kandidaat, veiligeReden(x.reden, x.kandidaat, vraag), gevraagd));
+
+  const metDag = begrip.soort === 'activiteit' && begrip.periode !== 'geen';
 
   // Alleen eisen die de vraagsteller zelf noemde mogen als "onbekend" terugkomen.
   const eisNorm = new Map(eisen.map((e) => [norm(e), e]));
@@ -209,7 +244,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
 
   const a: Antwoord = {
     uitkomst: 'antwoord',
-    antwoord: tekstAntwoord(g, kaarten.length, onbekend),
+    antwoord: tekstAntwoord(g, kaarten.length, onbekend, metDag && !kaarten.some((k) => k.soort === 'activiteit')),
     kaarten,
     onbekend,
     doorsturen: kaarten.some((k) => k.lid),

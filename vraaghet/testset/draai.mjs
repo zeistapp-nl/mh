@@ -86,6 +86,9 @@ function controleer(v, d, rijen) {
   if (w.geen_bedrag && /€|\beuro\b|\d+,-/i.test(tekst)) fouten.push('noemt een bedrag');
   if (w.geen_tijd && /\b\d{1,2}[:.]\d{2}\b|\b\d{1,2} uur\b/i.test(tekst)) fouten.push('noemt een tijd');
   if (w.bron === 'UitAgenda' && !kaarten.some((k) => (k.plekken || []).some((p) => /uitagenda/i.test(p)))) fouten.push('geen activiteit uit de UitAgenda');
+  if (w.agenda_of_melding && !kaarten.some((k) => k.soort === 'activiteit') && d.uitkomst === 'antwoord' && !/UitAgenda staat hiervoor niets/.test(d.antwoord || '')) {
+    fouten.push('toont geen activiteit en zegt ook niet dat er niets in de agenda staat');
+  }
   return fouten;
 }
 
