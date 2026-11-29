@@ -50,7 +50,7 @@ De gegevenslaag wordt 's nachts gevuld uit het CMS. Een model haalt de velden ui
 ## 4. Opbouw
 
 - **Eén dienst op Railway (EU)**: TypeScript, Postgres, lichte pagina zonder framework. n8n doet alleen de nachtelijke CMS-uitlezing (bestaande Gateway, alleen lezen), Cockpit-meldingen en de export naar Sheets. n8n zit niet in het pad van vraag naar antwoord.
-- **In de app**: één CMS-pagina met een klein stukje code dat de schermen ophaalt bij Railway. Verbeteringen vragen dan geen wijziging in het CMS. Dezelfde schermen staan ook op een eigen adres, voor gebruik buiten de app en voor de pagina van de ondernemer.
+- **In de app**: één CMS-pagina. Voorkeur 1 is een ingesloten venster naar de schermen op Railway: geen CMS-beperkingen en verbeteringen vragen geen wijziging in het CMS. Voorkeur 2 is de code van het vraagveld in de pagina zelf, die met Railway praat. Een proefpagina bepaalt welke werkt. Dezelfde schermen staan ook op een eigen adres, voor gebruik buiten de app en voor de pagina van de ondernemer.
 - **Antwoord in vier stappen**: (1) begrijpen: soort vraag, categorie uit een vaste lijst, eisen, datum, zorg/spoed; (2) zoeken in Postgres, hooguit 15 kandidaten; (3) kiezen: het model kan technisch alleen id's uit die 15 teruggeven, plus één zin reden; (4) code controleert dat elke naam en elk getal in die zin in de bron staat, anders een standaardzin. Kaarten komen uit de database, nooit uit modeltekst.
 - **Tweede gemeente** = een rij in `gemeente` plus eigen CMS-app-id. GooiseMerenApp gaat in fase 2 mee als proef op de configuratie.
 - **Misbruik**: limiet per apparaat, maximale vraaglengte, dagplafond op AI-kosten, onzichtbare botcontrole op het formulier.
@@ -79,7 +79,7 @@ Aanname: 1.200 + 4.000 tokens invoer en 150 + 400 tokens uitvoer per vraag. Eenm
 | Voelt als reclame | Regel uit 2, zichtbaar label |
 | Gezondheidsgegevens | Apart vinkje, geen persoonsgegevens in mail, bewaartermijn |
 | CMS-opmaak wijzigt | App draait door op laatste goede gegevens |
-| CMS-pagina laat de code niet toe | Eerste test van fase 2, in de TemplateApp. Terugval: code in de pagina zelf, daarna een ingesloten venster. Een tegel is geen uitweg |
+| CMS-pagina laat een vraagveld niet toe | Nog niet bewezen. In de GooiseMerenApp staan 10 live pagina's met een ingesloten venster naar Railway, maar op slot: zonder script en formulier. Code in een pagina komt ook live voor, maar nergens praat die met een server. Eén proefpagina in de TemplateApp beantwoordt beide; dat is de eerste test van fase 2. Een tegel is geen uitweg |
 
 ## 7. Eerste versie
 
