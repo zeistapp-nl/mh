@@ -205,3 +205,9 @@ create table melding (
   op timestamptz not null default now(),
   afgehandeld_op timestamptz
 );
+
+-- Wanneer een vaste taak voor het laatst is gestart; voorkomt dat twee processen hetzelfde doen.
+create table taak (
+  naam text primary key,
+  laatst timestamptz
+);

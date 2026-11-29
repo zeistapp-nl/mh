@@ -226,3 +226,35 @@ async function verwijderFoto(db: Db, woningId: number, fotoId: number) {
   await db.query('update woning set foto_id = null, foto_bron_url = null where id = $1', [woningId]);
   await db.query('delete from foto where id = $1', [fotoId]);
 }
+
+export interface Steekproef {
+  gelijk: boolean;
+  inBron: number;
+  bijOns: number;
+  ontbreekt: string[];
+  teVeel: string[];
+  statusVerschil: string[];
+}
+
+/**
+ * Steekproef: leest de bron van één kantoor nu opnieuw en vergelijkt met wat wij hebben.
+ * Wijzigt niets. Gelijk betekent: geen woning ontbreekt, er staat niets te veel en elke status klopt.
+ */
+export async function steekproef(db: Db, makelaarId: number, ophaler: Ophaler, extraLezers: Record<string, Lezer> = {}): Promise<Steekproef> {
+  if (!(await geldigeToestemming(db, makelaarId))) throw new Error('geen geldige toestemming');
+  const b = (await db.query<any>('select * from bron where makelaar_id = $1 order by id limit 1', [makelaarId])).rows[0];
+  if (!b) throw new Error('dit kantoor heeft nog geen bron');
+  const lezer = { ...lezers, ...extraLezers }[b.soort as string];
+  if (!lezer) throw new Error(`er is nog geen lezer voor "${b.soort}"`);
+  const instellingen = typeof b.instellingen === 'string' ? JSON.parse(b.instellingen) : b.instellingen;
+  const gelezen = schoon(await lezer.lees({ id: b.id, makelaar_id: b.makelaar_id, soort: b.soort, adres: b.adres, instellingen }, ophaler));
+  const ons = (await db.query<any>("select bron_sleutel, straat, huisnummer, status from woning where bron_id = $1 and status <> 'verdwenen'", [b.id])).rows;
+  const perSleutel = new Map(ons.map((w) => [w.bron_sleutel as string, w]));
+  const inBron = new Set(gelezen.map((w) => w.sleutel));
+  const ontbreekt = gelezen.filter((w) => !perSleutel.has(w.sleutel)).map((w) => w.adres);
+  const teVeel = ons.filter((w) => !inBron.has(w.bron_sleutel)).map((w) => [w.straat, w.huisnummer].filter(Boolean).join(' '));
+  const statusVerschil = gelezen
+    .filter((w) => perSleutel.has(w.sleutel) && perSleutel.get(w.sleutel)!.status !== w.status)
+    .map((w) => `${w.adres} (bron: ${w.status}, bij ons: ${perSleutel.get(w.sleutel)!.status})`);
+  return { gelijk: !ontbreekt.length && !teVeel.length && !statusVerschil.length, inBron: gelezen.length, bijOns: ons.length, ontbreekt, teVeel, statusVerschil };
+}
