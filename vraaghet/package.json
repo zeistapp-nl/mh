@@ -4,13 +4,16 @@
   "version": "0.1.0",
   "description": "Vraag het Zeist: één vraagveld met antwoorden uit de eigen gids, per gemeente te configureren.",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc -p .",
     "start": "node dist/server.js",
     "test": "npm run build && node --test dist/"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "fastify": "^5.2.0",
     "pg": "^8.13.0"
   },

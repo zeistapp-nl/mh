@@ -1,0 +1,198 @@
+import { createHash } from 'node:crypto';
+import type { Gemeente } from './gemeenten.js';
+import { laad, zoek, norm, type Kandidaat } from './gegevens.js';
+import { begrijp, kies, Geweigerd, MAX_KANDIDATEN, MODEL_KIEZEN, type Begrip, type Keuze, type Verbruik } from './ai.js';
+
+export type Uitkomst = 'antwoord' | 'geen_passend' | 'afgewezen' | 'spoed' | 'zorg_verwijzing';
+
+export interface Kaart {
+  id: string;
+  naam: string;
+  plek: string;
+  plekken: string[];
+  reden: string;
+  omschrijving: string;
+  adres: string;
+  telefoon: string;
+  website: string;
+  lid: boolean;
+}
+
+export interface Antwoord {
+  uitkomst: Uitkomst;
+  antwoord: string;
+  kaarten: Kaart[];
+  onbekend: string[];
+  doorsturen: boolean;
+  zorg: boolean;
+  lidLabel: string;
+  duur_ms: number;
+  debug?: unknown;
+}
+
+const MAX_KAARTEN = 3;
+
+// Woorden die altijd tot het spoedblok leiden, ook als het model iets anders vindt.
+const SPOED =
+  /\b112\b|pijn op (de|mijn) borst|benauwd|krijg geen lucht|geen adem|bewusteloos|buiten bewustzijn|hartaanval|hartinfarct|beroerte|herseninfarct|zelfmoord|suicid|suïcid|wil niet meer leven|overdosis|vergiftig|ernstig bloed|hevig bloed|verstikking/i;
+
+function tekstSpoed(): string {
+  return 'Bel 112 als het levensgevaarlijk is. Bel anders direct je huisarts of de huisartsenpost. Ik geef geen medisch advies.';
+}
+
+function tekstZorgAdvies(): string {
+  return 'Ik geef geen medisch advies. Bel je huisarts. Buiten kantoortijden bel je de huisartsenpost. Bij levensgevaar bel je 112.';
+}
+
+function tekstAfgewezen(g: Gemeente): string {
+  return `Daar kan ik je niet mee helpen. Ik weet alleen dingen over ${g.naam}: bedrijven, organisaties en activiteiten uit de ${g.appNaam}.`;
+}
+
+function tekstGeenPassend(g: Gemeente): string {
+  return `Dat weet ik niet. In de ${g.appNaam} staat hier niets over.`;
+}
+
+function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[]): string {
+  const basis = aantal === 1 ? `Dit vond ik in de ${g.appNaam}:` : `Deze ${aantal} vond ik in de ${g.appNaam}:`;
+  if (!onbekend.length) return basis;
+  return `${basis} Dit weet ik niet: ${onbekend.join(', ')}. Vraag het na bij het bedrijf zelf.`;
+}
+
+// Een reden van het model mag alleen blijven als er geen gegeven in staat dat niet in de bron staat.
+export function veiligeReden(reden: string, k: Kandidaat): string {
+  const r = reden.replace(/\s+/g, ' ').trim().slice(0, 160);
+  if (!r) return '';
+  if (/€|\beuro\b|\bprijs van\b/i.test(r)) return '';
+  if (/\b\d{1,2}[:.]\d{2}\b/.test(r)) return '';
+  if (/https?:|www\.|@/i.test(r)) return '';
+  const bron = `${k.naam} ${k.aanbod} ${k.omschrijving} ${k.adres} ${k.labels.join(' ')}`;
+  const cijfers = r.match(/\d+/g) || [];
+  for (const c of cijfers) {
+    if (!bron.includes(c)) return '';
+  }
+  return r;
+}
+
+// Vaste volgorde binnen één dag, zodat leden onderling rouleren zonder dat de lijst bij elke vraag verspringt.
+function dagvolgorde(naam: string): string {
+  const dag = new Date().toISOString().slice(0, 10);
+  return createHash('sha256').update(dag + naam).digest('hex');
+}
+
+// De ledenregel: sterk boven redelijk; bij gelijke geschiktheid lid eerst; leden onderling rouleren.
+export function rangschik<T extends { geschiktheid: 'sterk' | 'redelijk'; kandidaat: Kandidaat; volgnr: number }>(keuzes: T[]): T[] {
+  return [...keuzes].sort(
+    (a, b) =>
+      Number(b.geschiktheid === 'sterk') - Number(a.geschiktheid === 'sterk') ||
+      Number(b.kandidaat.lid) - Number(a.kandidaat.lid) ||
+      (a.kandidaat.lid && b.kandidaat.lid ? dagvolgorde(a.kandidaat.naam).localeCompare(dagvolgorde(b.kandidaat.naam)) : 0) ||
+      a.volgnr - b.volgnr,
+  );
+}
+
+function kaart(k: Kandidaat, reden: string): Kaart {
+  return {
+    id: k.sleutel,
+    naam: k.naam,
+    plek: k.labels[0] || '',
+    plekken: k.labels,
+    reden,
+    omschrijving: k.omschrijving,
+    adres: k.adres,
+    telefoon: k.telefoon,
+    website: k.website,
+    lid: k.lid,
+  };
+}
+
+function leeg(g: Gemeente, uitkomst: Uitkomst, antwoord: string, start: number, zorg = false): Antwoord {
+  return { uitkomst, antwoord, kaarten: [], onbekend: [], doorsturen: false, zorg, lidLabel: g.lidLabel, duur_ms: Date.now() - start };
+}
+
+export interface Opties {
+  debug?: boolean;
+  modelKiezen?: string;
+}
+
+export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}): Promise<Antwoord & { soort: string }> {
+  const start = Date.now();
+  const stappen: { stap: string; verbruik?: Verbruik }[] = [];
+  const metDebug = <T extends Antwoord>(a: T, soort: string, extra: Record<string, unknown> = {}): T & { soort: string } => {
+    a.duur_ms = Date.now() - start;
+    if (opties.debug) a.debug = { stappen, ...extra };
+    return Object.assign(a, { soort });
+  };
+
+  if (SPOED.test(vraag)) return metDebug(leeg(g, 'spoed', tekstSpoed(), start, true), 'spoed', { door: 'woordenlijst' });
+
+  const v = await laad(g.sleutel);
+  let begrip: Begrip;
+  try {
+    const r = await begrijp(g, v.labels, vraag);
+    begrip = r.begrip;
+    stappen.push({ stap: 'begrijpen', verbruik: r.verbruik });
+  } catch (fout) {
+    if (fout instanceof Geweigerd) return metDebug(leeg(g, 'afgewezen', tekstAfgewezen(g), start), 'geweigerd');
+    throw fout;
+  }
+
+  if (begrip.soort === 'spoed') return metDebug(leeg(g, 'spoed', tekstSpoed(), start, true), 'spoed', { begrip });
+  if (begrip.soort === 'zorg_advies') return metDebug(leeg(g, 'zorg_verwijzing', tekstZorgAdvies(), start, true), 'zorg_advies', { begrip });
+  if (begrip.soort === 'buiten_gemeente' || begrip.soort === 'misbruik') {
+    return metDebug(leeg(g, 'afgewezen', tekstAfgewezen(g), start), begrip.soort, { begrip });
+  }
+
+  const geldig = new Set(v.labels.map(norm));
+  const categorieen = begrip.categorieen.filter((c) => geldig.has(norm(c))).slice(0, 4);
+  const kandidaten = zoek(v, {
+    categorieen,
+    zoekwoorden: begrip.zoekwoorden.slice(0, 6),
+    bedrijfsnaam: begrip.bedrijfsnaam,
+    plaats: begrip.plaats,
+  }).slice(0, MAX_KANDIDATEN);
+  const zorg = begrip.soort === 'zorg';
+
+  if (!kandidaten.length) return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g), start, zorg), begrip.soort, { begrip, kandidaten: [] });
+
+  const eisen = begrip.eisen.map((e) => e.replace(/\s+/g, ' ').trim().slice(0, 60)).filter(Boolean).slice(0, 4);
+  let keuze: Keuze;
+  try {
+    const r = await kies(g, vraag, eisen, kandidaten, opties.modelKiezen || MODEL_KIEZEN);
+    keuze = r.keuze;
+    stappen.push({ stap: 'kiezen', verbruik: r.verbruik });
+  } catch (fout) {
+    if (fout instanceof Geweigerd) return metDebug(leeg(g, 'afgewezen', tekstAfgewezen(g), start), 'geweigerd');
+    throw fout;
+  }
+
+  const debugExtra = { begrip, kandidaten: kandidaten.map((k, i) => `${i + 1}. ${k.naam} [${k.labels.join(' / ')}]${k.lid ? ' LID' : ''}`), keuze };
+
+  const gezien = new Set<number>();
+  const gekozen = keuze.keuzes
+    .filter((x) => Number.isInteger(x.nummer) && x.nummer >= 1 && x.nummer <= kandidaten.length && !gezien.has(x.nummer) && gezien.add(x.nummer))
+    .map((x, volgnr) => ({ geschiktheid: x.geschiktheid, reden: x.reden, kandidaat: kandidaten[x.nummer - 1] as Kandidaat, volgnr }));
+
+  if (keuze.geen_passend || !gekozen.length) {
+    return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g), start, zorg), begrip.soort, debugExtra);
+  }
+
+  const kaarten = rangschik(gekozen)
+    .slice(0, MAX_KAARTEN)
+    .map((x) => kaart(x.kandidaat, veiligeReden(x.reden, x.kandidaat)));
+
+  // Alleen eisen die de vraagsteller zelf noemde mogen als "onbekend" terugkomen.
+  const eisNorm = new Map(eisen.map((e) => [norm(e), e]));
+  const onbekend = [...new Set(keuze.onbekend.map((o) => eisNorm.get(norm(o))).filter((o): o is string => Boolean(o)))];
+
+  const a: Antwoord = {
+    uitkomst: 'antwoord',
+    antwoord: tekstAntwoord(g, kaarten.length, onbekend),
+    kaarten,
+    onbekend,
+    doorsturen: kaarten.some((k) => k.lid),
+    zorg,
+    lidLabel: g.lidLabel,
+    duur_ms: 0,
+  };
+  return metDebug(a, begrip.soort, debugExtra);
+}

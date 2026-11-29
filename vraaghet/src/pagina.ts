@@ -41,6 +41,15 @@ export function pagina(g: Gemeente, opties: { venster: boolean }): string {
   .antwoord { background: var(--zacht); border-radius: 14px; padding: 14px 16px; }
   .fout { color: var(--donker); font-weight: 600; }
   .klein { color: var(--grijs); font-size: 0.8rem; margin-top: 18px; }
+  .kaart { border: 1px solid var(--rand); border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
+  .kaart h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .lid { display: inline-block; font-size: 0.72rem; font-weight: 600; color: var(--donker); background: var(--zacht); border: 1px solid var(--kleur); border-radius: 999px; padding: 2px 9px; margin: 6px 0 0; }
+  .plek { color: var(--grijs); font-size: 0.8rem; margin: 4px 0 0; }
+  .kaart p { margin: 8px 0 0; font-size: 0.92rem; }
+  .knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .knoppen a { font-size: 0.88rem; font-weight: 600; text-decoration: none; color: var(--tekst); border: 1.5px solid var(--kleur); border-radius: 10px; padding: 8px 12px; }
+  .doorsturen { margin-top: 14px; width: 100%; }
+  .uitleg { color: var(--grijs); font-size: 0.8rem; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -74,6 +83,54 @@ ${opties.venster ? '' : `<div class="kop"><h1>${esc(g.titel)}</h1><p>Typ je vraa
     uit.appendChild(p);
   }
 
+  function maak(soort, klasse, tekst) {
+    var el = document.createElement(soort);
+    if (klasse) el.className = klasse;
+    if (tekst) el.textContent = tekst;
+    return el;
+  }
+
+  function link(tekst, adresLink) {
+    var a = maak('a', '', tekst);
+    a.href = adresLink;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  }
+
+  function toonAntwoord(d) {
+    uit.textContent = '';
+    uit.appendChild(maak('p', 'antwoord', String(d.antwoord || '')));
+    var kaarten = d.kaarten || [];
+    var heeftLid = false;
+    for (var i = 0; i < kaarten.length; i++) {
+      var k = kaarten[i];
+      var kaart = maak('div', 'kaart', '');
+      kaart.appendChild(maak('h2', '', k.naam));
+      if (k.lid) { heeftLid = true; kaart.appendChild(maak('span', 'lid', d.lidLabel || 'Partner')); }
+      if (k.plek) kaart.appendChild(maak('div', 'plek', k.plek));
+      if (k.reden) kaart.appendChild(maak('p', '', k.reden));
+      if (k.omschrijving) kaart.appendChild(maak('p', '', k.omschrijving.length > 180 ? k.omschrijving.slice(0, 177) + '...' : k.omschrijving));
+      if (k.adres) kaart.appendChild(maak('p', '', k.adres));
+      var knoppen = maak('div', 'knoppen', '');
+      if (k.telefoon) knoppen.appendChild(link('Bellen', 'tel:' + k.telefoon));
+      if (k.website) knoppen.appendChild(link('Website', /^https?:/i.test(k.website) ? k.website : 'https://' + k.website));
+      if (k.adres) knoppen.appendChild(link('Route', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(k.naam + ' ' + k.adres)));
+      if (knoppen.childNodes.length) kaart.appendChild(knoppen);
+      uit.appendChild(kaart);
+    }
+    if (d.doorsturen) {
+      var knopDoor = maak('button', 'knop doorsturen', 'Stuur mijn vraag naar deze bedrijven');
+      knopDoor.type = 'button';
+      knopDoor.addEventListener('click', function () {
+        knopDoor.disabled = true;
+        knopDoor.textContent = 'Doorsturen komt in de volgende testversie';
+      });
+      uit.appendChild(knopDoor);
+    }
+    if (heeftLid) uit.appendChild(maak('p', 'uitleg', 'Partners van de app staan bij gelijke geschiktheid bovenaan.'));
+  }
+
   function stuur() {
     var tekst = veld.value.replace(/\\s+/g, ' ').trim();
     if (!tekst) { veld.focus(); return; }
@@ -87,7 +144,7 @@ ${opties.venster ? '' : `<div class="kop"><h1>${esc(g.titel)}</h1><p>Typ je vraa
       return r.json().then(function (d) { return { ok: r.ok, d: d }; });
     }).then(function (x) {
       if (!x.ok) { toon('fout', x.d && x.d.melding ? x.d.melding : 'Dat lukte niet. Probeer het nog eens.'); return; }
-      toon('antwoord', String(x.d.antwoord || ''));
+      toonAntwoord(x.d);
     }).catch(function () {
       toon('fout', 'Geen verbinding. Probeer het nog eens.');
     }).then(function () {

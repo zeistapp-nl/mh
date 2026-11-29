@@ -3,6 +3,9 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { vindGemeente } from './gemeenten.js';
 import { pagina } from './pagina.js';
 import { dbWerkt, migreer, pool } from './db.js';
+import { beantwoord } from './antwoord.js';
+import { aiBeschikbaar, ApiFout } from './ai.js';
+import { laad } from './gegevens.js';
 
 const app = Fastify({ logger: true, trustProxy: true, bodyLimit: 2 * 1024 * 1024 });
 
@@ -77,14 +80,21 @@ app.get<{ Params: { gemeente: string } }>('/:gemeente/venster', async (verzoek, 
   return antwoord.type('text/html; charset=utf-8').send(pagina(g, { venster: true }));
 });
 
-// Voorlopig een proefantwoord: de zoek- en antwoordstappen volgen in de volgende versie.
-app.post<{ Params: { gemeente: string }; Body: { vraag?: unknown; kanaal?: unknown } }>(
+// Contactgegevens die iemand zelf in de vraag typt, gaan niet het logboek in.
+function zonderContact(tekst: string): string {
+  return tekst
+    .replace(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi, '[e-mail]')
+    .replace(/(?:\+31|0)\d[\d\s-]{7,13}\d/g, '[telefoon]');
+}
+
+app.post<{ Params: { gemeente: string }; Body: { vraag?: unknown; kanaal?: unknown; debug?: unknown; model_kiezen?: unknown } }>(
   '/api/:gemeente/vraag',
   async (verzoek, antwoord) => {
     const start = Date.now();
     const g = vindGemeente(verzoek.params.gemeente);
     if (!g) return antwoord.code(404).send({ melding: 'Onbekende gemeente.' });
-    if (!binnenLimiet(verzoek.ip)) {
+    const beheer = sleutelKlopt(verzoek.headers['x-import-sleutel']);
+    if (!beheer && !binnenLimiet(verzoek.ip)) {
       return antwoord.code(429).send({ melding: 'Je hebt veel vragen gesteld. Probeer het over een minuut nog eens.' });
     }
     const ruw = verzoek.body && typeof verzoek.body.vraag === 'string' ? verzoek.body.vraag : '';
@@ -92,26 +102,34 @@ app.post<{ Params: { gemeente: string }; Body: { vraag?: unknown; kanaal?: unkno
     if (vraag.length < 3) return antwoord.code(400).send({ melding: 'Typ eerst je vraag.' });
     const kanaal = verzoek.body && typeof verzoek.body.kanaal === 'string' ? verzoek.body.kanaal.slice(0, 20) : '';
 
-    let aantal: number | null = null;
-    if (pool) {
-      try {
-        const r = await pool.query('select count(*)::int as n from aanbieder where gemeente = $1', [g.sleutel]);
-        aantal = r.rows[0]?.n ?? 0;
-        await pool.query(
-          'insert into vraag (gemeente, tekst, kanaal, soort, uitkomst, duur_ms) values ($1, $2, $3, $4, $5, $6)',
-          [g.sleutel, vraag, kanaal, 'proef', 'proef', Date.now() - start],
-        );
-      } catch (fout) {
-        verzoek.log.error(fout, 'opslaan van de vraag mislukt');
-      }
+    if (!aiBeschikbaar()) {
+      return { uitkomst: 'storing', antwoord: 'De testversie heeft nog geen AI-sleutel. Je vraag is wel aangekomen.', kaarten: [], onbekend: [], doorsturen: false };
     }
-    return {
-      soort: 'proef',
-      antwoord:
-        `Je vraag is aangekomen: "${vraag}". Dit is een testversie; het echte antwoord volgt nog.` +
-        (aantal === null ? '' : ` Er staan nu ${aantal} vermeldingen klaar.`),
-      kaarten: [],
-    };
+
+    try {
+      const uit = await beantwoord(g, vraag, {
+        debug: beheer && verzoek.body?.debug === true,
+        modelKiezen: beheer && typeof verzoek.body?.model_kiezen === 'string' ? verzoek.body.model_kiezen : undefined,
+      });
+      if (pool) {
+        pool
+          .query('insert into vraag (gemeente, tekst, kanaal, soort, uitkomst, getoond, duur_ms) values ($1, $2, $3, $4, $5, $6, $7)', [
+            g.sleutel,
+            zonderContact(vraag),
+            kanaal,
+            uit.soort,
+            uit.uitkomst,
+            JSON.stringify(uit.kaarten.map((k, i) => ({ id: k.id, positie: i + 1, lid: k.lid }))),
+            uit.duur_ms,
+          ])
+          .catch((fout) => verzoek.log.error(fout, 'opslaan van de vraag mislukt'));
+      }
+      return uit;
+    } catch (fout) {
+      if (fout instanceof ApiFout) verzoek.log.error({ status: fout.status, melding: fout.message }, 'AI-aanroep mislukt');
+      else verzoek.log.error(fout, 'beantwoorden mislukt');
+      return antwoord.code(503).send({ melding: 'Het lukt nu even niet. Probeer het straks nog eens.', duur_ms: Date.now() - start });
+    }
   },
 );
 
@@ -176,6 +194,7 @@ app.post<{ Body: { gemeente?: unknown; regels?: unknown } }>('/beheer/import/aan
   } finally {
     klant.release();
   }
+  await laad(g.sleutel, true);
   return { ok: true, ontvangen: regels.length, bewaard };
 });
 
@@ -213,6 +232,18 @@ app.get<{ Querystring: { gemeente?: string; rubriek?: string; namen?: string } }
       `${x.rubriek} > ${x.categorie || '(eigen pagina)'}${x.bron_zichtbaar ? '' : ' [onzichtbaar]'} | ${x.n} | leden: ${x.leden || '-'} | ${(x.namen || []).join('; ')}`,
   );
   return antwoord.type('text/plain; charset=utf-8').send(regels.join('\n') + '\n');
+});
+
+// Rijen op sleutel, zodat de testset kan nagaan dat elke getoonde kaart letterlijk uit de database komt.
+app.post<{ Body: { sleutels?: unknown } }>('/beheer/aanbieders', async (verzoek, antwoord) => {
+  if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
+  if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
+  const sleutels = Array.isArray(verzoek.body?.sleutels) ? (verzoek.body.sleutels as unknown[]).filter((x): x is string => typeof x === 'string').slice(0, 200) : [];
+  const r = await pool.query(
+    'select sleutel, rubriek, categorie, naam, aanbod, omschrijving, adres, telefoon, website, lid, bron_zichtbaar from aanbieder where sleutel = any($1)',
+    [sleutels],
+  );
+  return { rijen: r.rows };
 });
 
 const poort = Number(process.env.PORT || 3000);
