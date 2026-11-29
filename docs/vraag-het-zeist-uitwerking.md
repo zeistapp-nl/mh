@@ -82,7 +82,7 @@ Aanname: 1.200 + 4.000 tokens invoer en 150 + 400 tokens uitvoer per vraag. Eenm
 | Voelt als reclame | Regel uit 2, zichtbaar label |
 | Gezondheidsgegevens | Apart vinkje, geen persoonsgegevens in mail, bewaartermijn |
 | CMS-opmaak wijzigt | App draait door op laatste goede gegevens |
-| CMS-pagina laat een vraagveld niet toe | Getest op 29-11 in de TemplateApp op een iPhone. Code in de pagina draait, een invoerveld met knop werkt en de getypte tekst komt aan op een server buiten de app (bevestigd in n8n). Een ingesloten venster toont alleen als het script en formulier uitdrukkelijk toestaat; zonder die toevoeging blijft het leeg, terwijl de server de pagina wel leverde. Het CMS bewaart alles ongewijzigd. Nog niet getest: Android, en een formulier binnen het venster. De pagina draait vanaf het toestel zelf, zonder webadres; de server kan dus niet zien dat een aanroep uit de app komt |
+| CMS-pagina laat een vraagveld niet toe | Getest op 29-11 in de TemplateApp op iPhone en Android. Op beide draait code in de pagina en komt een aanroep aan op een server buiten de app (bevestigd in n8n). Invoerveld met knop: bevestigd op iPhone, op Android nog niet uitgevoerd. Een ingesloten venster dat script en formulier uitdrukkelijk toestaat, toont op beide; zonder die toevoeging blijft het op iPhone leeg. Het CMS bewaart alles ongewijzigd. Nog niet getest: een formulier binnen het venster. De herkomst van een aanroep verschilt per toestel (iPhone: geen, Android: een app-adres); de server kan daar dus niet op vertrouwen |
 
 ## 7. Eerste versie
 
