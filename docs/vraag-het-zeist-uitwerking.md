@@ -147,7 +147,14 @@ Nieuw inzicht: winkel- en horecapagina's bevatten wél openingstijden. Die worde
 
 **Wat misging**
 
-- **CMS-inlog geweigerd.** Twee leesruns tegelijk gaven "te veel verzoeken" (429) en daarna weigerde het CMS de inlog van n8n. Om 19:49 en 20:04 UTC nog steeds. Het lezen ligt stil; andere n8n-workflows die op het CMS inloggen kunnen hierdoor ook falen. Voortaan één leesrun tegelijk.
+- **CMS-inlog van de sessiedienst geweigerd (sinds 29-11 20:35, nog niet hersteld).** Tijden hieronder zijn Nederlandse tijd.
+  - De CMS-sessie verloopt elk kwartier; de sessiedienst op Railway (`cms-sessie`) logt dan opnieuw in met het wachtwoord. Dat ging de hele dag goed, voor het laatst om 20:20.
+  - Om 20:35 verliep de sessie terwijl twee leesruns van Vraag het Zeist én de zondagse Linktracking tegelijk liepen. Elk verzoek startte een eigen inlogpoging; vanaf dat moment weigert het CMS de inlog van de sessiedienst. Daarna probeerde elk volgend verzoek het opnieuw: honderden pogingen in vijf minuten door de leesruns, daarna 6 per 5 minuten door Linktracking tot 22:00.
+  - Niet de oorzaak: het wachtwoord (werkte om 20:20), 2FA (geen code gevraagd) en het account zelf (Martijn kan inloggen; het Platform gebruikt hetzelfde account en werkt).
+  - Linktracking | Rubriek verwerken (`Bld2G21UyF6RFpEf`) is om 22:05 met akkoord van Martijn gepauzeerd. 107 pagina's staan in `linktracking_migratie` op status "fout" (91 keer inlog geweigerd, 16 keer 429); alle bij het lezen, er is niets in het CMS geschreven. Terugzetten in de wachtrij en weer aanzetten moet nog.
+  - 27 minuten zonder één inlogpoging was niet genoeg: pogingen om 22:27 en 22:29 (uit een andere sessie) zijn ook geweigerd.
+  - Lessen: nooit twee leesruns tegelijk, niet lezen terwijl Linktracking draait, pauze tussen verzoeken, en stoppen bij de eerste fout. De sessiedienst zelf start bij een verlopen sessie voor elk gelijktijdig verzoek een eigen inlogpoging en wacht niet na een weigering; dat is het eigenlijke lek.
+  - Alle ruim 40 gepubliceerde n8n-workflows die het CMS gebruiken lopen via deze sessiedienst en mislukken zolang dit duurt. Martijn wil dat ze via de inlog van het BuurtApps Platform gaan lopen; dat is een apart project (zie projectregister, CMS-sessieservice).
 - Door die fout staan er ongeveer 140 lege regels (sleutel `zeist|onbekend-…`) in de n8n-tabel `vhz_bron_paginas`. Ze gaan niet mee naar de testversie; opruimen kan later.
 - De AI-sleutel stond in Railway onder een naam met streepjes; die kwam niet aan bij de dienst. Er staat nu een verwijzing `ANTHROPIC_API_KEY` naar die variabele. De waarde is niet uitgelezen.
 
