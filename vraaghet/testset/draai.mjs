@@ -9,6 +9,9 @@ const basis = process.env.VHZ_BASIS || 'https://vraaghet-production.up.railway.a
 const sleutel = process.env.VHZ_SLEUTEL || '';
 const gemeente = process.env.VHZ_GEMEENTE || 'zeist';
 const model = process.argv[2] || '';
+// Andere set draaien: VHZ_SET=vragen-nieuw.json
+const setNaam = process.env.VHZ_SET || 'vragen.json';
+const setDeel = setNaam === 'vragen.json' ? '' : setNaam.replace(/\.json$/, '') + '-';
 if (!sleutel) {
   console.error('Zet VHZ_SLEUTEL.');
   process.exit(2);
@@ -62,6 +65,10 @@ function controleer(v, d, rijen) {
         const eind = rij.eind_datum || rij.begin_datum;
         if (!(rij.begin_datum <= doel && doel <= eind)) fouten.push(`activiteit "${k.naam}" is niet op ${doel}`);
       }
+      if (w.op_datum) {
+        const eind = rij.eind_datum || rij.begin_datum;
+        if (!(rij.begin_datum <= w.op_datum && w.op_datum <= eind)) fouten.push(`activiteit "${k.naam}" is niet op ${w.op_datum}`);
+      }
     }
     const bron = `${rij.naam} ${rij.aanbod} ${rij.omschrijving} ${rij.adres} ${(k.plekken || []).join(' ')}`;
     for (const c of String(k.reden || '').match(/\d+/g) || []) {
@@ -106,7 +113,7 @@ function kaartIsLidElders(k, rijen) {
   return false;
 }
 
-const set = JSON.parse(await readFile(path.join(hier, 'vragen.json'), 'utf8'));
+const set = JSON.parse(await readFile(path.join(hier, setNaam), 'utf8'));
 const uitslag = [];
 for (const v of set.vragen) {
   const body = { vraag: v.vraag, kanaal: 'testset', debug: true };
@@ -157,4 +164,4 @@ const samenvatting = {
   tokens_uitvoer: uitvoer,
 };
 console.log('\n' + JSON.stringify(samenvatting));
-await writeFile(path.join(hier, `uitslag-${model || 'standaard'}.json`), JSON.stringify({ samenvatting, uitslag }, null, 2));
+await writeFile(path.join(hier, `uitslag-${setDeel}${model || 'standaard'}.json`), JSON.stringify({ samenvatting, uitslag }, null, 2));
