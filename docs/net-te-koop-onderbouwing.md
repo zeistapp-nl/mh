@@ -2,36 +2,38 @@
 
 Stand: 29 november 2026. **Nagelezen bij de bron:** de werkwijze van Realworks en Kolibri, het Kadaster-tarief, de CBS-cijfers, PDOK en de wijkindeling van de gemeente. **Uit zoekresultaten, niet nagelezen:** de kantorenlijst, de prijzen van Realworks en Kolibri, de juridische punten en de overige verkoopprijsbronnen. Makelaarssites en Funda zijn niet geopend. Er zijn geen woninggegevens opgehaald en er is niemand benaderd.
 
-## 1. Kantoren in de gemeente Zeist
+## 1. Kantoren en startgroep
 
-Schatting: ongeveer 20 actieve kantoren (18 tot 24), alle in Zeist of Den Dolder. Het systeem is afgeleid uit webadressen en bestandsnamen in zoekresultaten, niet uit de sites zelf.
+Schatting: ongeveer 20 actieve kantoren in de gemeente (18 tot 24), alle in Zeist of Den Dolder. Het systeem is afgeleid uit webadressen en bestandsnamen in zoekresultaten, niet uit de sites zelf. De verkoopcijfers komen van vergelijkingssites, gaan over twaalf maanden en spreken elkaar tegen; lees ze als orde van grootte. Die sites tellen samen 300 tot 340 verkopen in Zeist.
 
-| Kantoor | Plaats | Systeem | Sitebouwer | Zekerheid |
-|---|---|---|---|---|
-| Giesberts Makelaars | Zeist | Realworks | Realworks Websites | hoog |
-| Nijland Makelaars | Zeist | Realworks | Realworks Websites | hoog |
-| Patist Makelaardij | Zeist | Realworks | Realworks Websites | hoog |
-| Visser & van Ingen | Zeist | Realworks | Goes & Roos | hoog |
-| DIRK Makelaars | Zeist | Realworks (waarschijnlijk) | Goes & Roos | middel |
-| Halbertsma van den Boom | Zeist | Realworks (waarschijnlijk) | Goes & Roos | middel |
-| WVO Makelaars | Zeist | Realworks (waarschijnlijk) | onbekend | middel |
-| Van Pas Makelaars | Zeist | Realworks (waarschijnlijk) | onbekend | middel |
-| Ralph van Vulpen | Zeist | Realworks (waarschijnlijk) | onbekend | middel |
-| Van Ee Makelaars | Zeist | Kolibri (waarschijnlijk) | Kolibri of Goes & Roos | middel |
-| Woningadviseurs | Zeist | Kolibri (waarschijnlijk) | Kolibri Websites | middel |
-| Drieklomp | Zeist | onbekend | Goes & Roos | middel |
-| Antoon Verkaik | Zeist | onbekend | Goes & Roos | middel |
-| Parkland Makelaardij | Den Dolder | onbekend | Goes & Roos | middel |
-| DM van de Kuil | Den Dolder | onbekend | Goes & Roos | middel |
-| Style Makelaars | Zeist | onbekend | Goes & Roos | middel |
-| Molenbeek Makelaars | Zeist | onbekend, zwakke aanwijzing Realworks | maatwerk | laag |
-| Burgersdijk Makelaars | Zeist, Den Dolder | onbekend, zwakke aanwijzing Realworks | maatwerk | laag |
-| Nassau Makelaars | Zeist | onbekend, zwakke aanwijzing Realworks | onbekend | laag |
-| Meijs, Jeannette van Veen, DVC | Zeist | onbekend | onbekend | alleen gidsvermelding, mogelijk niet meer actief |
+| Kantoor | Plaats | Verkopen in Zeist | Systeem | Sitebouwer | Start |
+|---|---|---|---|---|---|
+| Molenbeek Makelaars | Zeist | 56 tot 131 | onbekend | maatwerk | ja, eigen lezer |
+| Van Pas Makelaars | Zeist | 55 tot 115 | Realworks (waarschijnlijk) | onbekend | ja, eigen lezer |
+| Patist Makelaardij | Zeist | 17 | Realworks | Realworks Websites | ja, partner |
+| Giesberts Makelaars | Zeist | 18 tot 23 | Realworks | Realworks Websites | ja, lezer van Patist |
+| Nijland Makelaars | Zeist, Den Dolder | 12 tot 30 | Realworks | Realworks Websites | ja, lezer van Patist |
+| Visser & van Ingen | Zeist | 14 tot 33 | Realworks | Goes & Roos | ja |
+| DIRK Makelaars | Zeist | 13 tot 30 | Realworks (waarschijnlijk) | Goes & Roos | ja |
+| Halbertsma van den Boom | Zeist | onbekend | Realworks (waarschijnlijk) | Goes & Roos | ja |
+| Antoon Verkaik | Zeist | onbekend | onbekend | Goes & Roos | ja |
+| Drieklomp | Zeist | onbekend | onbekend | Goes & Roos | ja |
+| Parkland Makelaardij | Den Dolder | onbekend | onbekend | Goes & Roos | ja |
+| DM van de Kuil | Den Dolder | onbekend | onbekend | Goes & Roos | ja |
+| Style Makelaars | Zeist | onbekend | onbekend | Goes & Roos | ja |
+| Van Ee Makelaars | Zeist | 13 | Kolibri (waarschijnlijk) | Kolibri of Goes & Roos | daarna |
+| Burgersdijk Makelaars | Zeist, Den Dolder | onbekend | onbekend | maatwerk | daarna |
+| WVO Makelaars | Zeist | onbekend | Realworks (waarschijnlijk) | onbekend | daarna |
+| Woningadviseurs | Zeist | onbekend | Kolibri (waarschijnlijk) | Kolibri Websites | daarna |
+| Nassau Makelaars | Zeist | onbekend | onbekend | onbekend | daarna |
+| Ralph van Vulpen | Zeist | onbekend | Realworks (waarschijnlijk) | onbekend | daarna |
+| Sträter Makelaardij | Soest | 21 | onbekend | onbekend | daarna |
 
-Telling: Realworks 9 (4 zeker, 5 waarschijnlijk) plus 3 met een zwakke aanwijzing; Kolibri 2; onbekend 8. Acht sites draaien bij Goes & Roos. Yes-co, Eye-Move en andere systemen: geen aanwijzing gevonden. Kantoren van buiten de gemeente die in Zeist verkopen zijn niet onderzocht.
+**Startgroep (voorstel).** De dertien met "ja" doen samen naar schatting twee derde van de verkopen; Molenbeek en Van Pas alleen al ruwweg een derde. Vier lezers dekken ze: het sitesysteem van Realworks (Patist, Giesberts, Nijland), Goes & Roos (acht kantoren), Molenbeek en Van Pas. Dat de acht sites van Goes & Roos met één lezer te lezen zijn is een aanname uit hun webadressen. Molenbeek heeft ook vestigingen buiten Zeist; daar filter ik op gemeente. Parkland en DM van de Kuil vullen Den Dolder en Bosch en Duin; Van Ee is daarna de eerste voor Austerlitz.
 
-**De eerste drie (keuze van 29 november).** Patist is lid en gebruikt Realworks met een site van Realworks. Van Pas gebruikt waarschijnlijk Realworks en heeft een eigen site. Van Molenbeek is het systeem onbekend; de site is maatwerk en het kantoor heeft ook vestigingen buiten Zeist, dus daar filter ik op gemeente. Drie verschillende sites betekent drie lezers.
+**Ook genoemd, niet onderzocht.** DPS Real Estate (Bosch en Duin), Mark Renkema, Van Groningen, Carine Fabisch, Meijs, Jeannette van Veen en DVC. Van buiten de gemeente actief in Zeist: Brecheisen en De Keizer (beide Utrecht).
+
+Telling systemen: Realworks 9 (4 zeker, 5 waarschijnlijk) plus 3 met een zwakke aanwijzing; Kolibri 2; onbekend 8. Vindplaatsen verkoopcijfers: [Krib](https://krib.nl/en/real-estate-agent/zeist), [JuisteMakelaar](https://juistemakelaar.nl/makelaars/utrecht/zeist/), [Makelaarsscan](https://makelaarsscan.nl/makelaars/zeist).
 
 ## 2. Toegang per systeem
 
@@ -82,7 +84,7 @@ De gemeente en het CBS gebruiken vijf wijken; jij wilt de kernen apart. Dat geef
 | Austerlitz | 802 | ± 630 | ± 0,6 |
 | Bosch en Duin | 741 | ± 600 | ± 0,6 |
 
-Samen ongeveer 15 per week, dus 13 tot 18. Met drie van de ± 20 kantoren is dat 2 tot 3 per week. Welke buurt bij welke kern hoort is hier mijn afleiding uit de buurtnamen; in de bouw bepaalt de woonplaats uit de basisregistratie het gebied, en binnen de woonplaats Zeist de CBS-wijk.
+Samen ongeveer 15 per week, dus 13 tot 18. Met de startgroep van dertien kantoren is dat naar schatting 9 tot 12 per week. Welke buurt bij welke kern hoort is hier mijn afleiding uit de buurtnamen; in de bouw bepaalt de woonplaats uit de basisregistratie het gebied, en binnen de woonplaats Zeist de CBS-wijk.
 
 Getest bij PDOK: adressen in Austerlitz, Den Dolder, Bosch en Duin en Huis ter Heide komen terug met de juiste woonplaats; een adres aan Het Rond geeft wijk Zeist Centrum. Voor de toets van 50 adressen gebruik ik het CBS-bestand "Buurt, wijk en gemeente voor postcode huisnummer" plus de woonplaats. Vindplaats: [CBS-bestand 2026](https://www.cbs.nl/nl-nl/maatwerk/2026/38/buurt-wijk-en-gemeente-2026-voor-postcode-huisnummer).
 
