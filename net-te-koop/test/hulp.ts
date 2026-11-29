@@ -1,8 +1,23 @@
-import { migreer, pglite, type Db } from '../src/db.js';
+import { migreer, pglite, postgres, type Db } from '../src/db.js';
 import { alleGemeenten, laadGemeenten, type Gemeente } from '../src/gemeente.js';
 
+/**
+ * Database voor een test. Standaard in het geheugen; met TEST_PG_URL op een echte Postgres,
+ * waar elke test een eigen schema krijgt.
+ */
 export async function testDb(): Promise<{ db: Db; zeist: Gemeente; gemeenten: Gemeente[] }> {
-  const db = await pglite();
+  let db: Db;
+  if (process.env.TEST_PG_URL) {
+    const schema = `t_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    const eerst = await postgres(process.env.TEST_PG_URL);
+    await eerst.query(`create schema ${schema}`);
+    await eerst.sluit();
+    const u = new URL(process.env.TEST_PG_URL);
+    u.searchParams.set('options', `-c search_path=${schema}`);
+    db = await postgres(u.toString());
+  } else {
+    db = await pglite();
+  }
   await migreer(db);
   await laadGemeenten(db);
   const gemeenten = await alleGemeenten(db);

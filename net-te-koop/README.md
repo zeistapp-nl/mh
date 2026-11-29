@@ -24,6 +24,12 @@ npm run build && npm start  # productie
 
 `/voorbeeld` toont het overzicht met verzonnen woningen en kantoren.
 
+De tests draaien standaard op een database in het geheugen. Met `TEST_PG_URL=postgres://...` draaien ze op een echte Postgres.
+
+## Railway
+
+Project `net-te-koop`, dienst `koopwoningen-zeistapp` met een Postgres ernaast. De dienst bouwt vanuit de map `net-te-koop/` van deze repo met `npm ci && npm run build`, start met `npm start` en wordt gecontroleerd op `/health`. Die instellingen staan op de dienst zelf, niet in een bestand in de repo.
+
 ## Instellingen (omgevingsvariabelen)
 
 | Naam | Waarvoor |
