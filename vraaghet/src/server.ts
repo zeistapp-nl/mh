@@ -206,7 +206,11 @@ app.get('/beheer/stand', async (verzoek, antwoord) => {
     'select gemeente, rubriek, count(*)::int as regels, count(*) filter (where lid)::int as leden from aanbieder group by 1, 2 order by 1, 2',
   );
   const vragen = await pool.query('select gemeente, kanaal, count(*)::int as n from vraag group by 1, 2 order by 1, 2');
-  return { aanbieders: perRubriek.rows, vragen: vragen.rows };
+  // Alleen de namen van instellingen, nooit de waarden.
+  const instellingen = Object.keys(process.env)
+    .filter((n) => /anthropic|vraag|sleutel|model/i.test(n))
+    .sort();
+  return { ai: aiBeschikbaar(), instellingen, aanbieders: perRubriek.rows, vragen: vragen.rows };
 });
 
 // Compact overzicht per categorie, als platte tekst: aantal, leden en de eerste namen.
