@@ -39,6 +39,22 @@ export const gemeenten: Record<string, Gemeente> = {
     privacyAdres: 'info@zeistapp.nl',
     bewaarDagen: 90,
   },
+  // Proef: een tweede gemeente is alleen dit blok. Er zijn nog geen gegevens ingelezen; kleuren en adres zijn voorlopig.
+  gooisemeren: {
+    sleutel: 'gooisemeren',
+    naam: 'Gooise Meren',
+    titel: 'Vraag het Gooise Meren',
+    appNaam: 'GooiseMerenApp',
+    kernen: ['Bussum', 'Naarden', 'Muiden', 'Muiderberg'],
+    agendaRubrieken: ['UitAgenda'],
+    infoRubrieken: ['Gemeente'],
+    kleur: '#F5A623',
+    kleurDonker: '#D4471A',
+    lidLabel: 'GooiseMerenApp-partner',
+    voorbeelden: ['Wie kan mijn cv-ketel nakijken?', 'Ik zoek een fysiotherapeut', 'Waar kan ik mijn fiets laten maken?'],
+    privacyAdres: 'info@gooisemerenapp.nl',
+    bewaarDagen: 90,
+  },
 };
 
 export function vindGemeente(sleutel: string | undefined): Gemeente | undefined {

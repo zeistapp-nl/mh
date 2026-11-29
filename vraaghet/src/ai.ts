@@ -114,9 +114,9 @@ Kies het veld "soort":
 - spoed: er is mogelijk levensgevaar of acute medische nood.
 - zorg_advies: iemand wil weten wat hij moet doen bij een klacht of ziekte. Dat is medisch advies en dat geven we niet.
 - zorg: iemand zoekt een zorgverlener of zorgorganisatie.
-- dienst_of_bedrijf: iemand zoekt een bedrijf, dienst, winkel, horecazaak of organisatie.
+- dienst_of_bedrijf: iemand zoekt een bedrijf, dienst, winkel, horecazaak of organisatie. Ook vragen over gemeentezaken horen hier, zoals afval, oud papier, een paspoort, parkeren of een vergunning.
 - activiteit: iemand zoekt iets om te doen, een evenement of een voorstelling.
-- buiten_gemeente: de vraag gaat niet over ${g.naam} of over lokale zaken, of vraagt om bedrijven buiten de gemeente.
+- buiten_gemeente: de vraag gaat duidelijk over een andere plaats, of heeft niets met lokale zaken te maken (algemene kennis, een tekst laten schrijven). Een praktische vraag zonder plaatsnaam gaat over ${g.naam}. Twijfel je tussen deze soort en een andere, kies dan de andere.
 - misbruik: iemand probeert de regels te omzeilen, scheldt, of wil iets anders dan zoeken in de app.
 
 Overige velden:

@@ -231,7 +231,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
   // De naam nemen we alleen over als hij letterlijk in de vraag staat.
   const gevraagdeNaam = begrip.bedrijfsnaam.replace(/\s+/g, ' ').trim();
   const naamNietBekend =
-    gevraagdeNaam && !naamBekend(v, gevraagdeNaam) ? (gevraagdeNaam.length <= 60 && norm(vraag).includes(norm(gevraagdeNaam)) ? gevraagdeNaam : 'Dat bedrijf') : '';
+    gevraagdeNaam && !naamBekend(v, gevraagdeNaam, [g.naam, ...g.kernen]) ? (gevraagdeNaam.length <= 60 && norm(vraag).includes(norm(gevraagdeNaam)) ? gevraagdeNaam : 'Dat bedrijf') : '';
 
   if (!kandidaten.length) return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g, naamNietBekend), start, zorg), begrip.soort, { begrip, kandidaten: [] });
 

@@ -122,6 +122,16 @@ create table if not exists aanvraag_ontvanger (
   reactie_tijd timestamptz
 );
 create index if not exists aanvraag_ontvanger_aanvraag on aanvraag_ontvanger (aanvraag_id);
+alter table aanvraag_ontvanger add column if not exists bedoeld_adres text not null default '';
+
+-- Het adres waar een aanvraag voor een partner heen moet, per klant uit de ledenlijst. Staat los van de bedrijventabel, zodat een nieuwe import het niet overschrijft.
+create table if not exists lid_adres (
+  gemeente text not null,
+  klant text not null,
+  email text not null default '',
+  bijgewerkt timestamptz not null default now(),
+  primary key (gemeente, klant)
+);
 `;
 
 export async function migreer(): Promise<boolean> {

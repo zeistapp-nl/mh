@@ -190,11 +190,14 @@ export function registreerAanvraag(app: FastifyInstance, sleutelKlopt: (gegeven:
     const fouten: string[] = [];
     for (const bedrijf of bedrijven) {
       const os = nieuweSleutel();
-      await pool.query('insert into aanvraag_ontvanger (aanvraag_id, sleutel, aanbieder, naam, telefoon) values ($1,$2,$3,$4,$5)', [
-        id, os, bedrijf.sleutel, bedrijf.naam, bedrijf.telefoon,
+      // Het adres uit de ledenlijst. In deze versie wordt er niet naartoe gemaild; het staat alleen in de testmail en in de tabel.
+      const klant = bedrijf.lid_klant || v.rijen.find((r) => r.lid && r.lid_klant && norm(r.naam) === norm(bedrijf.naam))?.lid_klant || '';
+      const adres = klant ? ((await pool.query('select email from lid_adres where gemeente = $1 and klant = $2', [g.sleutel, klant])).rows[0] as { email: string } | undefined)?.email || '' : '';
+      await pool.query('insert into aanvraag_ontvanger (aanvraag_id, sleutel, aanbieder, naam, telefoon, bedoeld_adres) values ($1,$2,$3,$4,$5,$6)', [
+        id, os, bedrijf.sleutel, bedrijf.naam, bedrijf.telefoon, adres,
       ]);
       const uit = await stuurTestmail({
-        bedoeldVoor: bedrijf.naam,
+        bedoeldVoor: `${bedrijf.naam} (${adres || 'nog geen aanvraagadres bekend'})`,
         onderwerp: `Nieuwe vraag via de ${g.appNaam}: ${vraag.slice(0, 80)}`,
         html: mailAanBedrijf(g, vraag, toelichting, `${basis}/a/${os}`),
       });
@@ -294,13 +297,63 @@ ${aanvraag.email ? `<p>E-mail: <a href="mailto:${esc(aanvraag.email)}">${esc(aan
     return { ok: true, ...(await opvolgen(uren)), mail: mailStand() };
   });
 
+  // De aanvraagadressen van de partners, uit de ledenlijst. De lijst vervangt wat er voor deze gemeente stond.
+  app.post<{ Body: { gemeente?: unknown; regels?: unknown } }>('/beheer/import/lidadressen', async (verzoek, antwoord) => {
+    if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
+    if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
+    const g = vindGemeente(typeof verzoek.body?.gemeente === 'string' ? verzoek.body.gemeente : undefined);
+    if (!g) return antwoord.code(400).send({ melding: 'Onbekende gemeente.' });
+    const regels = Array.isArray(verzoek.body?.regels) ? (verzoek.body.regels as { klant?: unknown; email?: unknown }[]) : [];
+    const goed = new Map<string, string>();
+    for (const r of regels.slice(0, 2000)) {
+      const klant = schoon(r.klant, 200);
+      const email = schoon(r.email, 200).toLowerCase();
+      if (klant && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) goed.set(klant, email);
+    }
+    const klantDb = await pool.connect();
+    try {
+      await klantDb.query('begin');
+      await klantDb.query('delete from lid_adres where gemeente = $1', [g.sleutel]);
+      for (const [klant, email] of goed) await klantDb.query('insert into lid_adres (gemeente, klant, email) values ($1,$2,$3)', [g.sleutel, klant, email]);
+      await klantDb.query('commit');
+    } catch (fout) {
+      await klantDb.query('rollback');
+      verzoek.log.error(fout, 'import van aanvraagadressen mislukt');
+      return antwoord.code(500).send({ melding: 'Import mislukt.' });
+    } finally {
+      klantDb.release();
+    }
+    return { ok: true, ontvangen: regels.length, bewaard: goed.size };
+  });
+
+  // Welke partners kunnen een aanvraag ontvangen? Alleen namen, geen adressen.
+  app.get<{ Querystring: { gemeente?: string } }>('/beheer/lidadressen', async (verzoek, antwoord) => {
+    if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
+    if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
+    const gemeente = verzoek.query.gemeente || 'zeist';
+    const r = await pool.query(
+      `select a.lid_klant as klant, min(a.naam) as naam, bool_or(coalesce(l.email, '') <> '') as heeft_adres
+         from aanbieder a left join lid_adres l on l.gemeente = a.gemeente and l.klant = a.lid_klant
+        where a.gemeente = $1 and a.lid and a.bron_zichtbaar group by a.lid_klant order by 2`,
+      [gemeente],
+    );
+    const rijen = r.rows as { klant: string; naam: string; heeft_adres: boolean }[];
+    const adressen = await pool.query('select count(*)::int as n from lid_adres where gemeente = $1', [gemeente]);
+    return {
+      adressen_in_lijst: (adressen.rows[0] as { n: number }).n,
+      partners_in_gegevens: rijen.length,
+      met_adres: rijen.filter((x) => x.heeft_adres).length,
+      zonder_adres: rijen.filter((x) => !x.heeft_adres).map((x) => x.naam),
+    };
+  });
+
   // Aanvragen met hun stand, zonder contactgegevens. Met links alleen voor de test.
   app.get<{ Querystring: { links?: string } }>('/beheer/aanvragen', async (verzoek, antwoord) => {
     if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
     if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
     const r = await pool.query(
       `select a.id, a.gemeente, a.tijd, left(a.vraag, 80) as vraag, a.zorg, a.verwijderd is not null as verwijderd, a.opvolging_verstuurd is not null as opgevolgd, a.sleutel as inwoner_sleutel,
-              o.naam as bedrijf, o.verstuurd is not null as verstuurd, o.mail_fout, o.bekeken is not null as bekeken, o.reactie, o.sleutel as bedrijf_sleutel
+              o.naam as bedrijf, o.bedoeld_adres <> '' as heeft_aanvraagadres, o.verstuurd is not null as verstuurd, o.mail_fout, o.bekeken is not null as bekeken, o.reactie, o.sleutel as bedrijf_sleutel
          from aanvraag a join aanvraag_ontvanger o on o.aanvraag_id = a.id order by a.tijd desc, o.id limit 100`,
     );
     const metLinks = verzoek.query.links === '1';

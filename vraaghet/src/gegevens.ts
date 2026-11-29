@@ -14,6 +14,8 @@ export interface Aanbieder {
   website: string;
   zoekwoorden: string;
   lid: boolean;
+  // De klantnaam uit de ledenlijst, als deze regel aan een lid gekoppeld is.
+  lid_klant: string;
   openingstijden: string;
   tekst: string;
   // Alleen bij activiteiten.
@@ -100,7 +102,7 @@ export async function laad(gemeente: string, forceer = false): Promise<Verzameli
   if (bestaand && !forceer && Date.now() - bestaand.geladen < VERS_MS) return bestaand;
   if (!pool) return bestaand ?? { geladen: Date.now(), rijen: [], activiteiten: [], labels: [] };
   const r = await pool.query(
-    `select sleutel, rubriek, categorie, soort, naam, aanbod, omschrijving, adres, telefoon, email, website, zoekwoorden, lid, openingstijden, tekst
+    `select sleutel, rubriek, categorie, soort, naam, aanbod, omschrijving, adres, telefoon, email, website, zoekwoorden, lid, lid_klant, openingstijden, tekst
        from aanbieder where gemeente = $1 and bron_zichtbaar order by sleutel`,
     [gemeente],
   );
@@ -125,6 +127,7 @@ export async function laad(gemeente: string, forceer = false): Promise<Verzameli
       website: a.website,
       zoekwoorden: '',
       lid: false,
+      lid_klant: '',
       openingstijden: '',
       tekst: a.tekst,
       begin_datum: a.begin_datum,
@@ -201,17 +204,19 @@ function zonderDubbelen(lijst: Kandidaat[]): Kandidaat[] {
 
 // Woorden die in veel bedrijfsnamen staan en dus niets zeggen over welk bedrijf bedoeld is.
 const ALGEMEEN = new Set(
-  'zeist den dolder bosch duin huis ter heide austerlitz bilthoven utrecht de het een van der en the bv vof store shop studio salon centrum service services bedrijf groep nederland garage auto autobedrijf bakker bakkerij kapsalon kapper restaurant cafe praktijk winkel slagerij apotheek tandarts huisarts fysio fysiotherapie hotel bar'.split(
+  'de het een van der den ter en the bv vof store shop studio salon centrum service services bedrijf groep nederland garage auto autobedrijf bakker bakkerij kapsalon kapper restaurant cafe praktijk winkel slagerij apotheek tandarts huisarts fysio fysiotherapie hotel bar'.split(
     ' ',
   ),
 );
 
 // Komt een bij naam gevraagd bedrijf ergens in de gegevens voor? Ruim opgevat: één onderscheidend woord uit de naam is genoeg.
 // Zo zeggen we nooit ten onrechte dat een bedrijf er niet in staat.
-export function naamBekend(v: Verzameling, naam: string): boolean {
+// plaatsen: de namen van de gemeente en haar kernen; ook die zeggen niets over welk bedrijf bedoeld is.
+export function naamBekend(v: Verzameling, naam: string, plaatsen: string[] = []): boolean {
+  const plaatsWoorden = new Set(plaatsen.flatMap((p) => norm(p).split(' ')));
   const woorden = norm(naam)
     .split(' ')
-    .filter((w) => w.length >= 3 && !ALGEMEEN.has(w));
+    .filter((w) => w.length >= 3 && !ALGEMEEN.has(w) && !plaatsWoorden.has(w));
   if (!woorden.length) return true;
   const past = (n: string) => woorden.some((w) => n.includes(w));
   return v.rijen.some((a) => past(norm(a.naam))) || v.activiteiten.some((a) => past(norm(a.naam)));
