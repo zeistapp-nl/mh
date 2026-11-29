@@ -80,6 +80,8 @@ export function veiligeReden(reden: string, k: Kandidaat, vraag = ''): string {
   if (/€|\beuro\b|\bprijs van\b/i.test(r)) return '';
   if (/\b\d{1,2}[:.]\d{2}\b/.test(r)) return '';
   if (/https?:|www\.|@/i.test(r)) return '';
+  // Of iets open is leest de bezoeker zelf af aan de openingstijden op de kaart; het model mag daar geen uitspraak over doen.
+  if (/\b(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|vandaag|morgen|open|geopend|gesloten|dicht)\b/i.test(r)) return '';
   const bron = `${k.naam} ${k.aanbod} ${k.omschrijving} ${k.adres} ${k.labels.join(' ')}`;
   const cijfers = r.match(/\d+/g) || [];
   for (const c of cijfers) {
