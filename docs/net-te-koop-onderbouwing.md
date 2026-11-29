@@ -1,6 +1,6 @@
 # Net te koop — onderbouwing bij fase 1
 
-Stand: 29 november 2026. **Alles hieronder komt uit zoekresultaten.** Makelaarssites en bronpagina's (Realworks, Kolibri, Kadaster, CBS, PDOK, Funda) waren vanuit de werkomgeving niet te openen. De links zijn vindplaatsen, geen nagelezen bronnen. Er zijn geen woninggegevens opgehaald en er is niemand benaderd.
+Stand: 29 november 2026. **Nagelezen bij de bron:** de werkwijze van Realworks en Kolibri, het Kadaster-tarief, de CBS-cijfers, PDOK en de wijkindeling van de gemeente. **Uit zoekresultaten, niet nagelezen:** de kantorenlijst, de prijzen van Realworks en Kolibri, de juridische punten en de overige verkoopprijsbronnen. Makelaarssites en Funda zijn niet geopend. Er zijn geen woninggegevens opgehaald en er is niemand benaderd.
 
 ## 1. Kantoren in de gemeente Zeist
 
@@ -33,8 +33,8 @@ Telling: Realworks 9 (4 zeker, 5 waarschijnlijk) plus 3 met een zwakke aanwijzin
 
 ## 2. Toegang per systeem
 
-- **Realworks Wonen API.** Wij registreren ons eenmalig als ontwikkelaar en krijgen een nummer. De makelaar bestelt in zijn eigen Realworks de Wonen API (Marketplace), vult ons nummer in en kiest wat hij vrijgeeft. Realworks stuurt ons een sleutel met voorwaarden; na ondertekening staat de koppeling aan. Kosten voor de makelaar volgens leveranciers: ± € 140 eenmalig en € 10 per maand. De koppeling levert alleen het actuele aanbod; wat verkocht is moeten we dus zelf bijhouden. Niet gevonden: de inhoud van de voorwaarden, de officiële prijs, limieten. Vindplaatsen: [realworks.nl/api](https://www.realworks.nl/api), [uitleg API Manager](https://faq.realworks.nl/article/hoe-werkt-de-api-manager), [Huispedia over koppelen](https://huispedia.nl/help/artikel/471/hoe-koppel-ik-automatisch-mijn-aanbod-vanuit-realworks), [LeadFollow over kosten](https://lead-follow.nl/realworks-kolibri-koppelen).
-- **Kolibri SiteLink.** De makelaar zet SiteLink aan en krijgt een sleutel; wij halen één keer per dag een bestand op en moeten foto's zelf opslaan. Verkochte woningen blijven 8 dagen in het bestand. Kosten voor de makelaar: ± € 21,50 per maand (prijslijst januari 2025). Niet gevonden: of gebruik door een derde is toegestaan. Vindplaatsen: [SiteLink-documentatie](https://development.kolibri24.com/sitelink/), [activeren](https://support.kolibri.software/portal/nl/kb/articles/activeren-van-sitelink).
+- **Realworks Wonen API.** Wij registreren ons eenmalig als ontwikkelaar en krijgen een nummer. De makelaar bestelt in zijn eigen Realworks de Wonen API (Marketplace), vult ons nummer in en kiest wat hij vrijgeeft. Realworks stuurt ons een sleutel met voorwaarden; na ondertekening staat de koppeling aan. Kosten voor de makelaar volgens leveranciers: ± € 140 eenmalig en € 10 per maand. De koppeling levert alleen het actuele aanbod; wat verkocht is moeten we dus zelf bijhouden. Nagelezen op realworks.nl: deze werkwijze, en dat de koppeling ook aanvragen en statistieken naar het systeem van de makelaar kan sturen. Niet nagelezen: de voorwaarden en de officiële prijs; het ontwikkelaarsportaal gaf geen toegang. Vindplaatsen: [realworks.nl/api](https://www.realworks.nl/api), [uitleg API Manager](https://faq.realworks.nl/article/hoe-werkt-de-api-manager), [Huispedia over koppelen](https://huispedia.nl/help/artikel/471/hoe-koppel-ik-automatisch-mijn-aanbod-vanuit-realworks), [LeadFollow over kosten](https://lead-follow.nl/realworks-kolibri-koppelen).
+- **Kolibri SiteLink.** De makelaar zet SiteLink aan en krijgt een sleutel; wij halen één keer per dag een bestand op en moeten foto's zelf opslaan. Verkochte woningen blijven 8 dagen in het bestand. Kosten voor de makelaar: ± € 21,50 per maand (prijslijst januari 2025). Nagelezen in de documentatie: hooguit 10 keer per dag ophalen, en het bestand is bedoeld voor "een externe website van de makelaar". Of een derde het mag gebruiken staat er niet. Vindplaatsen: [SiteLink-documentatie](https://development.kolibri24.com/sitelink/), [activeren](https://support.kolibri.software/portal/nl/kb/articles/activeren-van-sitelink).
 - **Eigen site.** Acht kantoren zitten bij één bouwer, dus één lezer dekt ze alle acht. Vraag Goes & Roos of er een bestand per kantoor bestaat; dat is steviger dan de pagina's lezen. Vindplaats: [goesenroos.nl](https://www.goesenroos.nl/).
 - **Tussenpartijen.** Geen betaalbare dienst gevonden die actueel aanbod per gemeente levert en publiek tonen toestaat. Huisly verzamelt aanbod door sites af te struinen; dat past niet bij "met toestemming".
 
@@ -59,13 +59,15 @@ Telling: Realworks 9 (4 zeker, 5 waarschijnlijk) plus 3 met een zwakke aanwijzin
 | WOZ-waardeloket | gratis | massaal opvragen verboden | geen verkoopprijs |
 | CBS | gratis | alleen gemiddelde per gemeente | per jaar |
 
+Nagelezen bij het Kadaster: € 0,45 per adres; de prijs is bekend zodra de akte is ingeschreven en het overzicht wordt maandelijks bijgewerkt. De 2 tot 4 maanden zijn mijn inschatting.
+
 Vindplaatsen: [tarieven Kadaster](https://www.kadaster.nl/zakelijk/over-ons/financieel/tarieven), [Woningtransacties](https://www.kadaster.nl/zakelijk/producten/vastgoed/woningtransacties), [Altum AI](https://docs.altum.ai/platform/kadaster-transactie-api-abonnement), [voorwaarden brainbay](https://brainbay.nl/wp-content/uploads/Voorwaarden-Datalevering.pdf).
 
 ## 5. Markt en wijken
 
-- Gemiddelde verkoopprijs bestaande koopwoningen in Zeist: € 663.706 in 2025 (CBS, via secundaire sites). NVM meldde 166 verkopen in het eerste kwartaal van 2025. Mijn schatting op basis daarvan: 700 tot 950 verkopen per jaar, dus 13 tot 18 per week. Een officieel jaartotaal is niet gevonden.
-- De gemeente en het CBS gebruiken dezelfde vijf wijken: Zeist-Centrum, Zeist-Noord, Zeist-West, Zeist-Oost, Den Dolder en omgeving (met Bosch en Duin en Huis ter Heide). Austerlitz valt onder Zeist-Oost. Er zijn 35 buurten.
-- Aanpak: het jaarlijkse CBS-bestand "Buurt, wijk en gemeente voor postcode huisnummer" inladen; PDOK Locatieserver als terugval voor nieuwe adressen. Vindplaats: [CBS-bestand 2026](https://www.cbs.nl/nl-nl/maatwerk/2026/38/buurt-wijk-en-gemeente-2026-voor-postcode-huisnummer).
+- Gemiddelde verkoopprijs bestaande koopwoningen in Zeist: € 663.706 in 2025, € 592.096 in 2024 (CBS, nagelezen). Zeist heeft 30.196 woningen, waarvan 53 procent koop (CBS, 2024). NVM meldde 166 verkopen in het eerste kwartaal van 2025. Mijn schatting op basis daarvan: 700 tot 950 verkopen per jaar, dus 13 tot 18 per week. Een officieel jaartotaal is niet gevonden.
+- De gemeente en het CBS gebruiken dezelfde vijf wijken: Zeist-Centrum, Zeist-Noord, Zeist-West, Zeist-Oost, Den Dolder en omgeving (met Bosch en Duin en Huis ter Heide). Austerlitz valt onder Zeist-Oost. Er zijn 35 buurten (CBS, nagelezen).
+- Aanpak: het jaarlijkse CBS-bestand "Buurt, wijk en gemeente voor postcode huisnummer" inladen; PDOK Locatieserver als terugval voor nieuwe adressen (getest: een adres aan Het Rond geeft wijk Zeist Centrum, buurt Centrumschil-Zuid). Vindplaats: [CBS-bestand 2026](https://www.cbs.nl/nl-nl/maatwerk/2026/38/buurt-wijk-en-gemeente-2026-voor-postcode-huisnummer).
 
 ## 6. Te bevestigen
 

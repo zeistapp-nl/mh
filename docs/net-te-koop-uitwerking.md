@@ -18,7 +18,7 @@ Stand: 29 november 2026. Wacht op akkoord; er is niets gebouwd, uitgelezen, vers
 | Funda, portalen, diensten die sites afstruinen | Nee | – | – |
 | Verkoopprijs | Van de makelaar: ja, met vinkje. Kadaster: publiek tonen niet bevestigd en 2 tot 4 maanden te laat | Veld in de koppeling; Kadaster per adres | € 0; Kadaster € 0,45 per adres |
 
-"Verkocht" is in versie 1 dus alleen de status, tenzij de makelaar de prijs deelt. De wijkindeling komt uit open data van CBS en PDOK (€ 0). Let op: bronpagina's waren vanuit mijn werkomgeving niet te openen; bedragen en voorwaarden komen uit zoekresultaten. Details: `net-te-koop-onderbouwing.md`.
+"Verkocht" is in versie 1 dus alleen de status, tenzij de makelaar de prijs deelt. De wijkindeling komt uit open data van CBS en PDOK (€ 0). Nagelezen bij de bron: werkwijze Realworks en Kolibri, Kadaster-tarief, CBS-cijfers en wijken. Niet nagelezen: prijs en voorwaarden van de Realworks-koppeling, de juridische punten en de makelaarssites. Details: `net-te-koop-onderbouwing.md`.
 
 ## 2. Spelregels
 
@@ -66,4 +66,4 @@ Eén dienst op Railway (EU): TypeScript, Postgres, lichte pagina's, net als bij 
 4. **Plaats en grens.** Vaste tegel op het startscherm, regel in Weekend in Zeist, adres nettekoop.zeistapp.nl? Grens na 8 weken: 1.000 weergaven en 3 waardebepalingen per maand? Zijn de 4.216 weergaven van Weekend in Zeist per week, per maand of in totaal?
 5. **AVG en bouw.** Welke rechtspersoon is verantwoordelijk, 90 dagen bewaren akkoord, en bouw ik de aanvraagstroom samen met Vraag het Zeist?
 
-**Nodig bij de start van fase 2:** Brevo-sleutel en testadres (via het beveiligde formulier), een ontwikkelaarsaccount bij Realworks, netwerktoegang tot de bronnen in mijn werkomgeving.
+**Nodig bij de start van fase 2:** Brevo-sleutel en testadres (via het beveiligde formulier), een ontwikkelaarsaccount bij Realworks, netwerktoegang tot de bronnen van de deelnemende makelaars.
