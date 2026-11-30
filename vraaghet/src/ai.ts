@@ -183,6 +183,7 @@ Regels:
 - Gebruik alleen wat in de regel van een kandidaat staat. Verzin geen openingstijden, prijzen, telefoonnummers, adressen of diensten.
 - Kies alle kandidaten die duidelijk passen, hooguit acht, de best passende eerst. Laat een passende kandidaat niet weg omdat er al genoeg zijn.
 - geschiktheid "sterk": de regel laat duidelijk zien dat de kandidaat past bij de vraag. "redelijk": de kandidaat zit in de goede hoek, maar de regel zegt er weinig over.
+- Een kandidaat die over hetzelfde onderwerp gaat maar iets anders doet dan gevraagd, past niet en kies je niet. Wie een slager zoekt, heeft niets aan een restaurant. Past daardoor niets, dan is het geen_passend.
 - even_goed: de nummers van alle andere kandidaten die even goed bij de vraag passen als je keuzes met geschiktheid "sterk". Bij een brede vraag, zoals naar een sportschool, een bakker of een restaurant, zijn dat alle kandidaten van dat soort. Hooguit twintig. Leeg als er geen zijn.
 - reden: één korte zin van hooguit vijftien woorden in eenvoudig Nederlands, alleen gebaseerd op de regel. Noem geen cijfers.
 - onbekend: neem uit de lijst "eisen" letterlijk over wat je met deze gegevens niet kunt nagaan. Een eis die je niet kunt nagaan is geen reden om een kandidaat weg te laten.
