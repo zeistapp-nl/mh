@@ -156,7 +156,14 @@ function websiteUit(html: string): string {
 
 function eersteAlinea(tekst: string, titel: string): string {
   const regels = tekst.split('\n').map((r) => r.trim());
-  const goed = regels.filter((r) => r.length >= 40 && r.toLowerCase() !== titel.toLowerCase());
+  const goed = regels.filter(
+    (r) =>
+      r.length >= 40 &&
+      r.toLowerCase() !== titel.toLowerCase() &&
+      // Een adresregel of een regel met openingstijden is geen omschrijving; die staan al in eigen velden.
+      !/\b\d{4}\s?[A-Z]{2}\b/.test(r) &&
+      !/\b(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\b.*\d{1,2}[:.]\d{2}/i.test(r),
+  );
   return kort(goed.slice(0, 2).join(' '), 300);
 }
 
