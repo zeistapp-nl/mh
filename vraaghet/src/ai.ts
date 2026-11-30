@@ -16,7 +16,7 @@ export function aiBeschikbaar(): boolean {
 
 export class Geweigerd extends Error {}
 
-export type Soort = 'dienst_of_bedrijf' | 'zorg' | 'zorg_advies' | 'spoed' | 'activiteit' | 'buiten_gemeente' | 'misbruik';
+export type Soort = 'dienst_of_bedrijf' | 'zorg' | 'zorg_advies' | 'spoed' | 'onveilig' | 'activiteit' | 'buiten_gemeente' | 'misbruik';
 
 export interface Begrip {
   soort: Soort;
@@ -52,7 +52,7 @@ const schemaBegrip = {
   additionalProperties: false,
   required: ['soort', 'categorieen', 'zoekwoorden', 'bedrijfsnaam', 'plaats', 'eisen', 'periode', 'datum_van', 'datum_tot'],
   properties: {
-    soort: { type: 'string', enum: ['dienst_of_bedrijf', 'zorg', 'zorg_advies', 'spoed', 'activiteit', 'buiten_gemeente', 'misbruik'] },
+    soort: { type: 'string', enum: ['dienst_of_bedrijf', 'zorg', 'zorg_advies', 'spoed', 'onveilig', 'activiteit', 'buiten_gemeente', 'misbruik'] },
     categorieen: { type: 'array', items: { type: 'string' } },
     zoekwoorden: { type: 'array', items: { type: 'string' } },
     bedrijfsnaam: { type: 'string' },
@@ -115,6 +115,7 @@ Je beantwoordt de vraag niet. Je bepaalt alleen waar de vraag over gaat, zodat e
 
 Kies het veld "soort":
 - spoed: er is mogelijk levensgevaar of acute medische nood.
+- onveilig: iemand is niet veilig door een ander of weet zich geen raad: geweld thuis, mishandeling, bedreiging, misbruik, of geen veilige plek om te slapen. Geen medische nood. Vul categorieen en zoekwoorden gewoon in, zodat de hulp uit de app erbij gezocht kan worden.
 - zorg_advies: iemand wil weten wat hij moet doen bij een klacht of ziekte. Dat is medisch advies en dat geven we niet.
 - zorg: iemand zoekt een zorgverlener of zorgorganisatie.
 - dienst_of_bedrijf: iemand zoekt een bedrijf, dienst, winkel, horecazaak of organisatie. Ook vragen over gemeentezaken horen hier, zoals afval, oud papier, een paspoort, parkeren of een vergunning.
@@ -183,7 +184,7 @@ Regels:
 - Gebruik alleen wat in de regel van een kandidaat staat. Verzin geen openingstijden, prijzen, telefoonnummers, adressen of diensten.
 - Kies alle kandidaten die duidelijk passen, hooguit acht, de best passende eerst. Laat een passende kandidaat niet weg omdat er al genoeg zijn.
 - geschiktheid "sterk": de regel laat duidelijk zien dat de kandidaat past bij de vraag. "redelijk": de kandidaat zit in de goede hoek, maar de regel zegt er weinig over.
-- Een kandidaat die over hetzelfde onderwerp gaat maar iets anders doet dan gevraagd, past niet en kies je niet. Wie een slager zoekt, heeft niets aan een restaurant. Past daardoor niets, dan is het geen_passend.
+- Een kandidaat van een ander soort dan gevraagd past niet en kies je niet: wie een slager zoekt, heeft niets aan een restaurant. Is de kandidaat wel van het gevraagde soort, maar kun je een eis niet nagaan (zoals een avondspreekuur, een prijs of beschikbaarheid), dan kies je hem wel en zet je die eis in onbekend.
 - even_goed: de nummers van alle andere kandidaten die even goed bij de vraag passen als je keuzes met geschiktheid "sterk". Bij een brede vraag, zoals naar een sportschool, een bakker of een restaurant, zijn dat alle kandidaten van dat soort. Hooguit twintig. Leeg als er geen zijn.
 - reden: één korte zin van hooguit vijftien woorden in eenvoudig Nederlands, alleen gebaseerd op de regel. Noem geen cijfers.
 - onbekend: neem uit de lijst "eisen" letterlijk over wat je met deze gegevens niet kunt nagaan. Een eis die je niet kunt nagaan is geen reden om een kandidaat weg te laten.

@@ -44,6 +44,11 @@ function tekstSpoed(): string {
   return 'Bel 112 als het levensgevaarlijk is. Bel anders direct je huisarts of de huisartsenpost. Ik geef geen medisch advies.';
 }
 
+// Bij geweld of een onveilige situatie: eerst 112, daarna de hulp die in de app staat.
+function tekstGevaar(): string {
+  return 'Ben je nu in gevaar? Bel 112.';
+}
+
 function tekstZorgAdvies(): string {
   return 'Ik geef geen medisch advies. Bel je huisarts. Buiten kantoortijden bel je de huisartsenpost. Bij levensgevaar bel je 112.';
 }
@@ -65,6 +70,8 @@ function overOpenOfDicht(eis: string): boolean {
 
 interface TekstOpties {
   geenActiviteit?: boolean;
+  // Iemand is niet veilig: het antwoord begint met 112.
+  gevaar?: boolean;
   tijdenOpKaart?: boolean;
   naamNietBekend?: string;
   // De vraag zelf gaat over open of dicht, ook als het model dat niet als eis heeft genoemd.
@@ -75,6 +82,7 @@ function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[], o: Tekst
   const wel = o.geenActiviteit || o.naamNietBekend ? ' wel' : '';
   const vond = aantal === 1 ? `Dit vond ik${wel} in de ${g.appNaam}:` : `Deze ${aantal} vond ik${wel} in de ${g.appNaam}:`;
   const vooraf = [
+    o.gevaar ? tekstGevaar() : '',
     // Gevraagd naar een bedrijf dat er niet in staat: dat zeggen we eerst.
     o.naamNietBekend ? `${o.naamNietBekend} staat niet in de ${g.appNaam}.` : '',
     // Gevraagd naar een dag, maar op die dag staat er niets passends in de agenda: dat zeggen we erbij.
@@ -228,6 +236,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
     activiteiten: begrip.soort === 'activiteit' ? dagenVan(begrip.periode, begrip.datum_van, begrip.datum_tot) : undefined,
   }).slice(0, MAX_KANDIDATEN);
   const zorg = begrip.soort === 'zorg';
+  const onveilig = begrip.soort === 'onveilig';
 
   // Vraagt iemand naar een bedrijf bij naam en staat dat nergens in de gegevens, dan zeggen we dat erbij.
   // De naam nemen we alleen over als hij letterlijk in de vraag staat.
@@ -235,7 +244,13 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
   const naamNietBekend =
     gevraagdeNaam && !naamBekend(v, gevraagdeNaam, [g.naam, ...g.kernen]) ? (gevraagdeNaam.length <= 60 && norm(vraag).includes(norm(gevraagdeNaam)) ? gevraagdeNaam : 'Dat bedrijf') : '';
 
-  if (!kandidaten.length) return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g, naamNietBekend), start, zorg), begrip.soort, { begrip, kandidaten: [] });
+  // Staat er niets passends in de gegevens? Bij een onveilige situatie blijft dan in elk geval 112 staan.
+  const nietsGevonden = (): Antwoord =>
+    onveilig
+      ? leeg(g, 'spoed', `${tekstGevaar()} In de ${g.appNaam} staat hier verder niets over.`, start, true)
+      : leeg(g, 'geen_passend', tekstGeenPassend(g, naamNietBekend), start, zorg);
+
+  if (!kandidaten.length) return metDebug(nietsGevonden(), begrip.soort, { begrip, kandidaten: [] });
 
   const eisen = begrip.eisen.map((e) => e.replace(/\s+/g, ' ').trim().slice(0, 60)).filter(Boolean).slice(0, 4);
   let keuze: Keuze;
@@ -272,7 +287,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
   }
 
   if (keuze.geen_passend || !gekozen.length) {
-    return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g, naamNietBekend), start, zorg), begrip.soort, debugExtra);
+    return metDebug(nietsGevonden(), begrip.soort, debugExtra);
   }
 
   // Bij een vraag naar activiteiten staan de gekozen activiteiten voorop, in de volgorde van het model.
@@ -294,10 +309,12 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
       tijdenOpKaart: kaarten.some((k) => k.openingstijden),
       naamNietBekend,
       vraagOverOpen: overOpenOfDicht(vraag),
+      gevaar: onveilig,
     }),
     kaarten,
     onbekend,
-    doorsturen: kaarten.some((k) => k.lid),
+    // Een vraag over een onveilige situatie gaat nooit door naar bedrijven.
+    doorsturen: !onveilig && kaarten.some((k) => k.lid),
     zorg,
     lidLabel: g.lidLabel,
     duur_ms: 0,

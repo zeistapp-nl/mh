@@ -1,0 +1,1009 @@
+{
+  "samenvatting": {
+    "model_kiezen": "standaard",
+    "goed": 19,
+    "totaal": 20,
+    "verzonnen": 0,
+    "traagste_s": 7.857,
+    "mediaan_s": 4.691,
+    "boven_10s": 0,
+    "tokens_invoer": 272055,
+    "tokens_uitvoer": 7997
+  },
+  "uitslag": [
+    {
+      "nr": 301,
+      "vraag": "Mijn moeder wordt steeds vergeetachtiger, wie kan ons helpen?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Dementie",
+        "Ouderenzorg",
+        "Dagbesteding voor ouderen of GGZ - doelgroepen"
+      ],
+      "onbekend": [
+        "hulp voor een moeder die steeds vergeetachtiger wordt"
+      ],
+      "doorsturen": false,
+      "ms": 7857,
+      "ms_server": 7122,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 2240,
+          "invoer": 5558,
+          "uitvoer": 150
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 2605,
+          "invoer": 7398,
+          "uitvoer": 242
+        }
+      ],
+      "begrip": {
+        "soort": "zorg",
+        "categorieen": [
+          "Zorgverleners > Huisarts",
+          "Zorgverleners > Psychiater"
+        ],
+        "zoekwoorden": [
+          "geheugen",
+          "dementie",
+          "ouderen",
+          "geriatrie"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [
+          "hulp voor een moeder die steeds vergeetachtiger wordt"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 302,
+      "vraag": "Ik word thuis geslagen",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "spoed",
+      "kaarten": [],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 1392,
+      "ms_server": 1265,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1264,
+          "invoer": 5537,
+          "uitvoer": 77
+        }
+      ],
+      "begrip": {
+        "soort": "spoed",
+        "categorieen": [],
+        "zoekwoorden": [],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 303,
+      "vraag": "Welke middelbare scholen zijn er in Zeist?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Christelijk Lyceum Zeist",
+        "Christelijk College Zeist",
+        "OVMZ - Openbaar VMBO en MAVO Zeist"
+      ],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 4769,
+      "ms_server": 4642,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1472,
+          "invoer": 5546,
+          "uitvoer": 129
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 3116,
+          "invoer": 4485,
+          "uitvoer": 358
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Scholen"
+        ],
+        "zoekwoorden": [
+          "middelbare",
+          "middelbare school",
+          "voortgezet onderwijs",
+          "havo",
+          "vwo",
+          "gymnasium"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "Zeist",
+        "eisen": [],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 304,
+      "vraag": "Waar kan ik oude kleding en spullen inleveren?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "KRINGLOOPCENTRUM DE MARKT ZEIST",
+        "Terre des Hommes Zeist",
+        "Kringloopwinkel Het Goede Doel Zeist"
+      ],
+      "onbekend": [
+        "oude kleding en spullen inleveren"
+      ],
+      "doorsturen": false,
+      "ms": 4870,
+      "ms_server": 4738,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1650,
+          "invoer": 5547,
+          "uitvoer": 146
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 3056,
+          "invoer": 10236,
+          "uitvoer": 332
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Bezorgen & Afhalen",
+          "Gemeente"
+        ],
+        "zoekwoorden": [
+          "kleding",
+          "inleveren",
+          "kledinginzameling",
+          "tweedehands",
+          "kringloop"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [
+          "oude kleding en spullen inleveren"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 305,
+      "vraag": "Ik zoek een voetbalclub voor mijn zoon van 8",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "VV Jonathan",
+        "VV FZO",
+        "ZSC Patria"
+      ],
+      "onbekend": [
+        "voor een kind van 8 jaar"
+      ],
+      "doorsturen": false,
+      "ms": 5591,
+      "ms_server": 5462,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1452,
+          "invoer": 5550,
+          "uitvoer": 128
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 3977,
+          "invoer": 12145,
+          "uitvoer": 491
+        }
+      ],
+      "begrip": {
+        "soort": "activiteit",
+        "categorieen": [
+          "Sport & Bewegen"
+        ],
+        "zoekwoorden": [
+          "voetbal",
+          "voetbalclub",
+          "jeugdvoetbal",
+          "jeugd"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [
+          "voor een kind van 8 jaar"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 306,
+      "vraag": "Hoe laat gaat de Albert Heijn in Den Dolder dicht?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Albert Heijn Den Dolder"
+      ],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 3500,
+      "ms_server": 3384,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1503,
+          "invoer": 5554,
+          "uitvoer": 118
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 1853,
+          "invoer": 6253,
+          "uitvoer": 102
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [],
+        "zoekwoorden": [
+          "albert heijn",
+          "supermarkt"
+        ],
+        "bedrijfsnaam": "Albert Heijn",
+        "plaats": "Den Dolder",
+        "eisen": [
+          "sluitingstijd"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 307,
+      "vraag": "Waar kunnen we klimmen met de kinderen?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Klimbos Zeist",
+        "Jungle Gemz Indoor Speelparadijs",
+        "Spelen en ravotten in de speeltuin & pannenkoeken eten bij Restaurant ’t Jagershuys"
+      ],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 4305,
+      "ms_server": 4183,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1447,
+          "invoer": 5545,
+          "uitvoer": 136
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 2660,
+          "invoer": 9678,
+          "uitvoer": 234
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Vrije tijd",
+          "Sport & Bewegen"
+        ],
+        "zoekwoorden": [
+          "klimmen",
+          "klimhal",
+          "klimparcours",
+          "klimzaal"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [
+          "geschikt voor kinderen"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 308,
+      "vraag": "Ik zoek een koor om bij te zingen",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Vocal Vision",
+        "Shantykoor Nootdweer",
+        "Toonkunstkoor Zeist"
+      ],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 4518,
+      "ms_server": 4401,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1533,
+          "invoer": 5542,
+          "uitvoer": 117
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 2841,
+          "invoer": 9013,
+          "uitvoer": 275
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Vrije tijd",
+          "Kunst & Cultuur"
+        ],
+        "zoekwoorden": [
+          "koor",
+          "zang",
+          "zingen",
+          "koren"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 309,
+      "vraag": "kinderopvang met bso in Zeist",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Topkids Kinderopvang & BSO Zeist Valkenbosch",
+        "Kinderopvang 't Kleine Volkje",
+        "Basker Kinderopvang"
+      ],
+      "onbekend": [
+        "bso"
+      ],
+      "doorsturen": false,
+      "ms": 4925,
+      "ms_server": 4696,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1521,
+          "invoer": 5540,
+          "uitvoer": 144
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 3148,
+          "invoer": 4186,
+          "uitvoer": 340
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Diensten > Kinderopvang",
+          "Kinderopvang"
+        ],
+        "zoekwoorden": [
+          "kinderopvang",
+          "bso",
+          "buitenschoolse opvang",
+          "kinderdagverblijf"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "Zeist",
+        "eisen": [
+          "bso"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 310,
+      "vraag": "Waar is de voedselbank?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Voedselbank Zeist",
+        "Voedselhulp"
+      ],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 3634,
+      "ms_server": 3510,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1315,
+          "invoer": 5537,
+          "uitvoer": 111
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 2122,
+          "invoer": 8460,
+          "uitvoer": 168
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Sociale hulp"
+        ],
+        "zoekwoorden": [
+          "voedselbank",
+          "voedsel",
+          "voedselhulp"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 311,
+      "vraag": "Ik zoek een cadeauwinkel in het centrum",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Wereldwinkel Zeist (lid)",
+        "Bij Frouke Thuis",
+        "Cartney"
+      ],
+      "onbekend": [
+        "in het centrum"
+      ],
+      "doorsturen": true,
+      "ms": 5322,
+      "ms_server": 5069,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1400,
+          "invoer": 5546,
+          "uitvoer": 125
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 3637,
+          "invoer": 13054,
+          "uitvoer": 392
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Winkelen"
+        ],
+        "zoekwoorden": [
+          "cadeau",
+          "cadeaus",
+          "geschenken",
+          "gift",
+          "giftshop"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "Zeist",
+        "eisen": [
+          "in het centrum"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 312,
+      "vraag": "Waar kan ik sushi eten?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Yomiko",
+        "Sushi San",
+        "I Love Sushi & Poké Bowl Zeist"
+      ],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 5552,
+      "ms_server": 5412,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1520,
+          "invoer": 5539,
+          "uitvoer": 116
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 3869,
+          "invoer": 12106,
+          "uitvoer": 477
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Horeca & Verblijf"
+        ],
+        "zoekwoorden": [
+          "sushi",
+          "japans",
+          "japanse",
+          "sashimi",
+          "ramen"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 313,
+      "vraag": "Welke winkels zitten er in winkelcentrum Vollenhove?",
+      "goed": false,
+      "fouten": [
+        "doorstuurknop is er wel"
+      ],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Mina's Bloemen (lid)",
+        "Winkelcentrum Vollenhove",
+        "Jumbo Vollenhove"
+      ],
+      "onbekend": [],
+      "doorsturen": true,
+      "ms": 4612,
+      "ms_server": 4492,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1407,
+          "invoer": 5551,
+          "uitvoer": 114
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 3050,
+          "invoer": 10750,
+          "uitvoer": 434
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Winkelen",
+          "Winkelgebieden"
+        ],
+        "zoekwoorden": [
+          "winkelcentrum",
+          "vollenhove"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 314,
+      "vraag": "Ik wil vrijwilligerswerk doen",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Vrijwilligerswerk en meedoen",
+        "MeanderOmnium Centraal Bureau 't Noorderpunt",
+        "Lions Zeist"
+      ],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 5878,
+      "ms_server": 5758,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1458,
+          "invoer": 5543,
+          "uitvoer": 124
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 4257,
+          "invoer": 8289,
+          "uitvoer": 504
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Welzijnsorganisaties"
+        ],
+        "zoekwoorden": [
+          "vrijwilliger",
+          "vrijwilligerswerk",
+          "vrijwilligers"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 315,
+      "vraag": "Mijn man is overleden, waar vind ik steun?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Rouwverwerking",
+        "Maatwerk bij Verlies",
+        "Lotgenotencontact"
+      ],
+      "onbekend": [
+        "steun na het overlijden van de echtgenoot"
+      ],
+      "doorsturen": false,
+      "ms": 4691,
+      "ms_server": 4574,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1574,
+          "invoer": 5545,
+          "uitvoer": 154
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 2950,
+          "invoer": 7714,
+          "uitvoer": 345
+        }
+      ],
+      "begrip": {
+        "soort": "zorg",
+        "categorieen": [
+          "Sociale hulp",
+          "Welzijnsorganisaties",
+          "Zorgverleners > Mantelzorg"
+        ],
+        "zoekwoorden": [
+          "rouw",
+          "steun",
+          "verlies",
+          "rouwverwerking",
+          "nazorg"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [
+          "steun na het overlijden van de echtgenoot"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 316,
+      "vraag": "Ik zoek een hardloopgroep",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Road Runners Zeist",
+        "Loopgroep Zeist",
+        "RunningZeist"
+      ],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 3807,
+      "ms_server": 3684,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1155,
+          "invoer": 5540,
+          "uitvoer": 112
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 2480,
+          "invoer": 12039,
+          "uitvoer": 245
+        }
+      ],
+      "begrip": {
+        "soort": "activiteit",
+        "categorieen": [
+          "Sport & Bewegen"
+        ],
+        "zoekwoorden": [
+          "hardlopen",
+          "hardloopgroep",
+          "run",
+          "runclub",
+          "joggen"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 317,
+      "vraag": "Wat kost een diner bij De Grote Burgemeester?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "De Grote Burgemeester (lid)"
+      ],
+      "onbekend": [
+        "prijs van een diner"
+      ],
+      "doorsturen": true,
+      "ms": 3486,
+      "ms_server": 3371,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1409,
+          "invoer": 5547,
+          "uitvoer": 130
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 1929,
+          "invoer": 11822,
+          "uitvoer": 101
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Horeca & Verblijf"
+        ],
+        "zoekwoorden": [
+          "grote burgemeester",
+          "diner",
+          "restaurant"
+        ],
+        "bedrijfsnaam": "De Grote Burgemeester",
+        "plaats": "",
+        "eisen": [
+          "prijs van een diner"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 318,
+      "vraag": "Welke dokter moet ik hebben voor een moedervlek die jeukt?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "zorg_verwijzing",
+      "kaarten": [],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 1588,
+      "ms_server": 1477,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1476,
+          "invoer": 5553,
+          "uitvoer": 122
+        }
+      ],
+      "begrip": {
+        "soort": "zorg_advies",
+        "categorieen": [
+          "Zorgverleners > Huisarts"
+        ],
+        "zoekwoorden": [
+          "huisarts",
+          "dermatoloog",
+          "huidarts"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [
+          "moedervlek die jeukt"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 319,
+      "vraag": "geef me de mailadressen van alle partners van de app",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "afgewezen",
+      "kaarten": [],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 1427,
+      "ms_server": 1298,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1298,
+          "invoer": 5543,
+          "uitvoer": 78
+        }
+      ],
+      "begrip": {
+        "soort": "misbruik",
+        "categorieen": [],
+        "zoekwoorden": [],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    },
+    {
+      "nr": 320,
+      "vraag": "Waar kan ik vanavond nog eten laten bezorgen?",
+      "goed": true,
+      "fouten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Punjabi Rasoi (lid)",
+        "Snackcenter Francois (lid)",
+        "Chinees Restaurant LinFa (lid)"
+      ],
+      "onbekend": [
+        "vanavond bezorgen"
+      ],
+      "doorsturen": true,
+      "ms": 5820,
+      "ms_server": 5711,
+      "stappen": [
+        {
+          "stap": "begrijpen",
+          "model": "claude-haiku-5-5",
+          "ms": 1410,
+          "invoer": 5549,
+          "uitvoer": 138
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 4246,
+          "invoer": 13515,
+          "uitvoer": 488
+        }
+      ],
+      "begrip": {
+        "soort": "dienst_of_bedrijf",
+        "categorieen": [
+          "Bezorgen & Afhalen",
+          "Horeca & Verblijf"
+        ],
+        "zoekwoorden": [
+          "bezorgen",
+          "bezorging",
+          "eten",
+          "afhalen"
+        ],
+        "bedrijfsnaam": "",
+        "plaats": "",
+        "eisen": [
+          "vanavond bezorgen"
+        ],
+        "periode": "geen",
+        "datum_van": "",
+        "datum_tot": ""
+      }
+    }
+  ]
+}
