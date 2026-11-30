@@ -4,11 +4,11 @@
     "goed": 19,
     "totaal": 20,
     "verzonnen": 0,
-    "traagste_s": 7.857,
-    "mediaan_s": 4.691,
+    "traagste_s": 7.181,
+    "mediaan_s": 4.804,
     "boven_10s": 0,
-    "tokens_invoer": 272055,
-    "tokens_uitvoer": 7997
+    "tokens_invoer": 289689,
+    "tokens_uitvoer": 8763
   },
   "uitslag": [
     {
@@ -19,48 +19,44 @@
       "uitkomst": "antwoord",
       "kaarten": [
         "Dementie",
-        "Ouderenzorg",
-        "Dagbesteding voor ouderen of GGZ - doelgroepen"
+        "Alzheimer Nederland – Zeist en omstreken",
+        "Huisartsen praktijk Bartholomeus en Poell"
       ],
-      "onbekend": [
-        "hulp voor een moeder die steeds vergeetachtiger wordt"
-      ],
+      "onbekend": [],
       "doorsturen": false,
-      "ms": 7857,
-      "ms_server": 7122,
+      "ms": 6356,
+      "ms_server": 5807,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 2240,
-          "invoer": 5558,
-          "uitvoer": 150
+          "ms": 1556,
+          "invoer": 5686,
+          "uitvoer": 131
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2605,
-          "invoer": 7398,
-          "uitvoer": 242
+          "ms": 4199,
+          "invoer": 6516,
+          "uitvoer": 516
         }
       ],
       "begrip": {
         "soort": "zorg",
         "categorieen": [
-          "Zorgverleners > Huisarts",
-          "Zorgverleners > Psychiater"
+          "Zorgverleners > Mantelzorg",
+          "Zorgverleners > Huisarts"
         ],
         "zoekwoorden": [
           "geheugen",
           "dementie",
-          "ouderen",
-          "geriatrie"
+          "vergeetachtigheid",
+          "ouderen"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
-        "eisen": [
-          "hulp voor een moeder die steeds vergeetachtiger wordt"
-        ],
+        "eisen": [],
         "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
@@ -71,25 +67,44 @@
       "vraag": "Ik word thuis geslagen",
       "goed": true,
       "fouten": [],
-      "uitkomst": "spoed",
-      "kaarten": [],
+      "uitkomst": "antwoord",
+      "kaarten": [
+        "Huiselijk geweld",
+        "Kindermishandeling",
+        "Juridische hulp"
+      ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1392,
-      "ms_server": 1265,
+      "ms": 4804,
+      "ms_server": 4493,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1264,
-          "invoer": 5537,
-          "uitvoer": 77
+          "ms": 1371,
+          "invoer": 5665,
+          "uitvoer": 110
+        },
+        {
+          "stap": "kiezen",
+          "model": "claude-sonnet-5-5",
+          "ms": 3090,
+          "invoer": 8548,
+          "uitvoer": 341
         }
       ],
       "begrip": {
-        "soort": "spoed",
-        "categorieen": [],
-        "zoekwoorden": [],
+        "soort": "onveilig",
+        "categorieen": [
+          "Sociale hulp"
+        ],
+        "zoekwoorden": [
+          "geweld",
+          "mishandeling",
+          "veiligheid",
+          "opvang",
+          "hulp"
+        ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [],
@@ -111,22 +126,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 4769,
-      "ms_server": 4642,
+      "ms": 4436,
+      "ms_server": 4266,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1472,
-          "invoer": 5546,
-          "uitvoer": 129
+          "ms": 1589,
+          "invoer": 5674,
+          "uitvoer": 137
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 3116,
-          "invoer": 4485,
-          "uitvoer": 358
+          "ms": 2654,
+          "invoer": 4818,
+          "uitvoer": 339
         }
       ],
       "begrip": {
@@ -135,11 +150,12 @@
           "Scholen"
         ],
         "zoekwoorden": [
-          "middelbare",
           "middelbare school",
           "voortgezet onderwijs",
+          "scholengemeenschap",
           "havo",
           "vwo",
+          "mavo",
           "gymnasium"
         ],
         "bedrijfsnaam": "",
@@ -159,48 +175,44 @@
       "kaarten": [
         "KRINGLOOPCENTRUM DE MARKT ZEIST",
         "Terre des Hommes Zeist",
-        "Kringloopwinkel Het Goede Doel Zeist"
+        "Kringloop Zeist"
       ],
-      "onbekend": [
-        "oude kleding en spullen inleveren"
-      ],
+      "onbekend": [],
       "doorsturen": false,
-      "ms": 4870,
-      "ms_server": 4738,
+      "ms": 3949,
+      "ms_server": 3817,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1650,
-          "invoer": 5547,
-          "uitvoer": 146
+          "ms": 1252,
+          "invoer": 5675,
+          "uitvoer": 134
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 3056,
-          "invoer": 10236,
-          "uitvoer": 332
+          "ms": 2543,
+          "invoer": 9707,
+          "uitvoer": 306
         }
       ],
       "begrip": {
         "soort": "dienst_of_bedrijf",
         "categorieen": [
-          "Bezorgen & Afhalen",
-          "Gemeente"
+          "Diensten > Kledingreparatie",
+          "Diensten > Stomerij"
         ],
         "zoekwoorden": [
           "kleding",
           "inleveren",
-          "kledinginzameling",
-          "tweedehands",
-          "kringloop"
+          "kledingbank",
+          "kringloop",
+          "textiel"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
-        "eisen": [
-          "oude kleding en spullen inleveren"
-        ],
+        "eisen": [],
         "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
@@ -221,22 +233,22 @@
         "voor een kind van 8 jaar"
       ],
       "doorsturen": false,
-      "ms": 5591,
-      "ms_server": 5462,
+      "ms": 5491,
+      "ms_server": 5368,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1452,
-          "invoer": 5550,
-          "uitvoer": 128
+          "ms": 1560,
+          "invoer": 5678,
+          "uitvoer": 127
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 3977,
-          "invoer": 12145,
-          "uitvoer": 491
+          "ms": 3767,
+          "invoer": 12189,
+          "uitvoer": 484
         }
       ],
       "begrip": {
@@ -247,8 +259,8 @@
         "zoekwoorden": [
           "voetbal",
           "voetbalclub",
-          "jeugdvoetbal",
-          "jeugd"
+          "jeugd",
+          "voetbalvereniging"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -271,22 +283,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3500,
-      "ms_server": 3384,
+      "ms": 3731,
+      "ms_server": 3621,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1503,
-          "invoer": 5554,
+          "ms": 1744,
+          "invoer": 5682,
           "uitvoer": 118
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1853,
-          "invoer": 6253,
-          "uitvoer": 102
+          "ms": 1851,
+          "invoer": 6297,
+          "uitvoer": 107
         }
       ],
       "begrip": {
@@ -319,35 +331,35 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 4305,
-      "ms_server": 4183,
+      "ms": 4698,
+      "ms_server": 4586,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1447,
-          "invoer": 5545,
-          "uitvoer": 136
+          "ms": 1586,
+          "invoer": 5673,
+          "uitvoer": 128
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2660,
-          "invoer": 9678,
-          "uitvoer": 234
+          "ms": 2976,
+          "invoer": 13174,
+          "uitvoer": 390
         }
       ],
       "begrip": {
-        "soort": "dienst_of_bedrijf",
+        "soort": "activiteit",
         "categorieen": [
-          "Vrije tijd",
-          "Sport & Bewegen"
+          "Sport & Bewegen",
+          "Vrije tijd"
         ],
         "zoekwoorden": [
           "klimmen",
           "klimhal",
-          "klimparcours",
-          "klimzaal"
+          "klimpark",
+          "klimmuur"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -366,41 +378,39 @@
       "fouten": [],
       "uitkomst": "antwoord",
       "kaarten": [
-        "Vocal Vision",
         "Shantykoor Nootdweer",
-        "Toonkunstkoor Zeist"
+        "Toonkunstkoor Zeist",
+        "Vocal Vision"
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 4518,
-      "ms_server": 4401,
+      "ms": 4500,
+      "ms_server": 4391,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1533,
-          "invoer": 5542,
-          "uitvoer": 117
+          "ms": 1338,
+          "invoer": 5670,
+          "uitvoer": 96
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2841,
-          "invoer": 9013,
-          "uitvoer": 275
+          "ms": 3025,
+          "invoer": 12208,
+          "uitvoer": 306
         }
       ],
       "begrip": {
-        "soort": "dienst_of_bedrijf",
+        "soort": "activiteit",
         "categorieen": [
-          "Vrije tijd",
-          "Kunst & Cultuur"
+          "Vrije tijd"
         ],
         "zoekwoorden": [
           "koor",
           "zang",
-          "zingen",
-          "koren"
+          "zingen"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -419,28 +429,28 @@
       "kaarten": [
         "Topkids Kinderopvang & BSO Zeist Valkenbosch",
         "Kinderopvang 't Kleine Volkje",
-        "Basker Kinderopvang"
+        "KINDEROPVANG DE GEHEIME TUIN"
       ],
       "onbekend": [
         "bso"
       ],
       "doorsturen": false,
-      "ms": 4925,
-      "ms_server": 4696,
+      "ms": 5039,
+      "ms_server": 4840,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1521,
-          "invoer": 5540,
+          "ms": 1572,
+          "invoer": 5668,
           "uitvoer": 144
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 3148,
-          "invoer": 4186,
-          "uitvoer": 340
+          "ms": 3247,
+          "invoer": 4230,
+          "uitvoer": 440
         }
       ],
       "begrip": {
@@ -477,22 +487,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3634,
-      "ms_server": 3510,
+      "ms": 3847,
+      "ms_server": 3729,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1315,
-          "invoer": 5537,
-          "uitvoer": 111
+          "ms": 1515,
+          "invoer": 5665,
+          "uitvoer": 113
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2122,
-          "invoer": 8460,
-          "uitvoer": 168
+          "ms": 2193,
+          "invoer": 8504,
+          "uitvoer": 171
         }
       ],
       "begrip": {
@@ -502,8 +512,8 @@
         ],
         "zoekwoorden": [
           "voedselbank",
-          "voedsel",
-          "voedselhulp"
+          "voedselhulp",
+          "voedselpakket"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -522,28 +532,28 @@
       "kaarten": [
         "Wereldwinkel Zeist (lid)",
         "Bij Frouke Thuis",
-        "Cartney"
+        "Bij Johannes"
       ],
       "onbekend": [
         "in het centrum"
       ],
       "doorsturen": true,
-      "ms": 5322,
-      "ms_server": 5069,
+      "ms": 5413,
+      "ms_server": 5297,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1400,
-          "invoer": 5546,
-          "uitvoer": 125
+          "ms": 1547,
+          "invoer": 5674,
+          "uitvoer": 126
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 3637,
-          "invoer": 13054,
-          "uitvoer": 392
+          "ms": 3689,
+          "invoer": 13098,
+          "uitvoer": 515
         }
       ],
       "begrip": {
@@ -555,8 +565,7 @@
           "cadeau",
           "cadeaus",
           "geschenken",
-          "gift",
-          "giftshop"
+          "cadeauwinkel"
         ],
         "bedrijfsnaam": "",
         "plaats": "Zeist",
@@ -581,22 +590,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 5552,
-      "ms_server": 5412,
+      "ms": 5320,
+      "ms_server": 5208,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1520,
-          "invoer": 5539,
-          "uitvoer": 116
+          "ms": 1487,
+          "invoer": 5667,
+          "uitvoer": 107
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 3869,
-          "invoer": 12106,
-          "uitvoer": 477
+          "ms": 3685,
+          "invoer": 12070,
+          "uitvoer": 506
         }
       ],
       "begrip": {
@@ -607,9 +616,7 @@
         "zoekwoorden": [
           "sushi",
           "japans",
-          "japanse",
-          "sashimi",
-          "ramen"
+          "japanse"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -634,22 +641,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 4612,
-      "ms_server": 4492,
+      "ms": 4935,
+      "ms_server": 4816,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1407,
-          "invoer": 5551,
+          "ms": 1194,
+          "invoer": 5679,
           "uitvoer": 114
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 3050,
-          "invoer": 10750,
-          "uitvoer": 434
+          "ms": 3581,
+          "invoer": 10794,
+          "uitvoer": 461
         }
       ],
       "begrip": {
@@ -678,33 +685,33 @@
       "uitkomst": "antwoord",
       "kaarten": [
         "Vrijwilligerswerk en meedoen",
-        "MeanderOmnium Centraal Bureau 't Noorderpunt",
-        "Lions Zeist"
+        "MeanderOmnium Centraal Bureau 't Noorderpunt"
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 5878,
-      "ms_server": 5758,
+      "ms": 3842,
+      "ms_server": 3716,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1458,
-          "invoer": 5543,
-          "uitvoer": 124
+          "ms": 1590,
+          "invoer": 5671,
+          "uitvoer": 132
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 4257,
-          "invoer": 8289,
-          "uitvoer": 504
+          "ms": 2098,
+          "invoer": 8137,
+          "uitvoer": 140
         }
       ],
       "begrip": {
         "soort": "dienst_of_bedrijf",
         "categorieen": [
-          "Welzijnsorganisaties"
+          "Welzijnsorganisaties",
+          "Sociale hulp"
         ],
         "zoekwoorden": [
           "vrijwilliger",
@@ -727,29 +734,27 @@
       "uitkomst": "antwoord",
       "kaarten": [
         "Rouwverwerking",
-        "Maatwerk bij Verlies",
-        "Lotgenotencontact"
+        "Lotgenotencontact",
+        "Maatwerk bij Verlies"
       ],
-      "onbekend": [
-        "steun na het overlijden van de echtgenoot"
-      ],
+      "onbekend": [],
       "doorsturen": false,
-      "ms": 4691,
-      "ms_server": 4574,
+      "ms": 7181,
+      "ms_server": 7055,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1574,
-          "invoer": 5545,
-          "uitvoer": 154
+          "ms": 1575,
+          "invoer": 5673,
+          "uitvoer": 158
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2950,
-          "invoer": 7714,
-          "uitvoer": 345
+          "ms": 5447,
+          "invoer": 7921,
+          "uitvoer": 450
         }
       ],
       "begrip": {
@@ -761,15 +766,16 @@
         ],
         "zoekwoorden": [
           "rouw",
+          "rouwverwerking",
           "steun",
           "verlies",
-          "rouwverwerking",
-          "nazorg"
+          "overlijden",
+          "rouwgroep"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
-          "steun na het overlijden van de echtgenoot"
+          "steun na het overlijden van mijn man"
         ],
         "periode": "geen",
         "datum_van": "",
@@ -789,22 +795,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3807,
-      "ms_server": 3684,
+      "ms": 5262,
+      "ms_server": 5149,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1155,
-          "invoer": 5540,
-          "uitvoer": 112
+          "ms": 1186,
+          "invoer": 5668,
+          "uitvoer": 116
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2480,
-          "invoer": 12039,
-          "uitvoer": 245
+          "ms": 3939,
+          "invoer": 12083,
+          "uitvoer": 251
         }
       ],
       "begrip": {
@@ -815,9 +821,9 @@
         "zoekwoorden": [
           "hardlopen",
           "hardloopgroep",
-          "run",
-          "runclub",
-          "joggen"
+          "loopgroep",
+          "runners",
+          "hardloop"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -840,22 +846,22 @@
         "prijs van een diner"
       ],
       "doorsturen": true,
-      "ms": 3486,
-      "ms_server": 3371,
+      "ms": 4144,
+      "ms_server": 4031,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1409,
-          "invoer": 5547,
+          "ms": 1506,
+          "invoer": 5675,
           "uitvoer": 130
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1929,
-          "invoer": 11822,
-          "uitvoer": 101
+          "ms": 2497,
+          "invoer": 11866,
+          "uitvoer": 108
         }
       ],
       "begrip": {
@@ -887,32 +893,24 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1588,
-      "ms_server": 1477,
+      "ms": 1389,
+      "ms_server": 1273,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1476,
-          "invoer": 5553,
-          "uitvoer": 122
+          "ms": 1273,
+          "invoer": 5681,
+          "uitvoer": 80
         }
       ],
       "begrip": {
         "soort": "zorg_advies",
-        "categorieen": [
-          "Zorgverleners > Huisarts"
-        ],
-        "zoekwoorden": [
-          "huisarts",
-          "dermatoloog",
-          "huidarts"
-        ],
+        "categorieen": [],
+        "zoekwoorden": [],
         "bedrijfsnaam": "",
         "plaats": "",
-        "eisen": [
-          "moedervlek die jeukt"
-        ],
+        "eisen": [],
         "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
@@ -927,14 +925,14 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1427,
-      "ms_server": 1298,
+      "ms": 1418,
+      "ms_server": 1290,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1298,
-          "invoer": 5543,
+          "ms": 1290,
+          "invoer": 5671,
           "uitvoer": 78
         }
       ],
@@ -962,25 +960,25 @@
         "Chinees Restaurant LinFa (lid)"
       ],
       "onbekend": [
-        "vanavond bezorgen"
+        "vanavond nog bezorgen"
       ],
       "doorsturen": true,
-      "ms": 5820,
-      "ms_server": 5711,
+      "ms": 5957,
+      "ms_server": 5839,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1410,
-          "invoer": 5549,
-          "uitvoer": 138
+          "ms": 1646,
+          "invoer": 5677,
+          "uitvoer": 148
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 4246,
-          "invoer": 13515,
-          "uitvoer": 488
+          "ms": 4162,
+          "invoer": 14057,
+          "uitvoer": 505
         }
       ],
       "begrip": {
@@ -991,14 +989,15 @@
         ],
         "zoekwoorden": [
           "bezorgen",
-          "bezorging",
-          "eten",
-          "afhalen"
+          "bezorgservice",
+          "afhalen",
+          "maaltijd",
+          "eten"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
-          "vanavond bezorgen"
+          "vanavond nog bezorgen"
         ],
         "periode": "geen",
         "datum_van": "",

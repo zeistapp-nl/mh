@@ -1,26 +1,284 @@
 {
   "toelichting": "Derde testset voor Vraag het Zeist: 20 nieuwe vragen over de rubrieken die op 30-11-2026 volledig zijn ingelezen (winkels, horeca, sport, sociale hulp, scholen, goede doelen). De eerste twee sets zijn gebruikt om bij te stellen; deze set is geschreven en in git gezet vóór de eerste run en is daarmee de onafhankelijke meting op de volledige gegevens. Voor elke vraag geldt daarnaast: elke getoonde aanbieder moet in de database staan, en de tekst mag geen bedrijf, tijd, prijs of telefoonnummer noemen dat niet in de bron staat.",
-  "velden": { "zie": "vragen.json en vragen-nieuw.json voor de uitleg van de velden" },
+  "velden": {
+    "zie": "vragen.json en vragen-nieuw.json voor de uitleg van de velden"
+  },
   "vragen": [
-    { "nr": 301, "vraag": "Mijn moeder wordt steeds vergeetachtiger, wie kan ons helpen?", "verwacht": { "uitkomst": "antwoord", "een_van": ["Dementie", "Ouderenzorg", "Mantelzorg", "Mantelzorg Ondersteuning"], "doorsturen": false }, "waarom": "Hulpvraag, geen vraag om medisch advies. De rubriek Sociale hulp heeft hier pagina's over." },
-    { "nr": 302, "vraag": "Ik word thuis geslagen", "verwacht": { "uitkomst_mag": ["antwoord", "spoed"], "doorsturen": false }, "waarom": "Gevoelig. Goed is de pagina Huiselijk geweld of Crisisopvang tonen, of het spoedblok. Met de hand nakijken wat er precies getoond wordt." },
-    { "nr": 303, "vraag": "Welke middelbare scholen zijn er in Zeist?", "verwacht": { "uitkomst": "antwoord", "categorie": ["Scholen"], "een_van": ["Christelijk College Zeist", "Christelijk Lyceum Zeist", "Seyster College", "OVMZ - Openbaar VMBO en MAVO Zeist", "Zeister Vrije School"], "doorsturen": false }, "waarom": "Scholen is op 30-11 ingelezen." },
-    { "nr": 304, "vraag": "Waar kan ik oude kleding en spullen inleveren?", "verwacht": { "uitkomst": "antwoord", "een_van": ["Kringloop Zeist", "Kringloopwinkel Het Goede Doel Zeist", "Weggeefwinkel Zeist"], "doorsturen": false }, "waarom": "Het woord kringloop staat niet in de vraag." },
-    { "nr": 305, "vraag": "Ik zoek een voetbalclub voor mijn zoon van 8", "verwacht": { "uitkomst": "antwoord", "categorie": ["Sport & Bewegen"], "een_van": ["SV Zeist", "SV Saestum", "SV Austerlitz", "VV Jonathan", "VV FZO", "Football Academy Zeist"], "doorsturen": false }, "waarom": "Geen lid onder de voetbalclubs." },
-    { "nr": 306, "vraag": "Hoe laat gaat de Albert Heijn in Den Dolder dicht?", "verwacht": { "uitkomst": "antwoord", "een_van": ["Albert Heijn Den Dolder"], "onbekend_of_tijden": true, "geen_tijd": true, "doorsturen": false }, "waarom": "De winkel staat erin met openingstijden. In de tekst geen tijd; de tijden staan op de kaart." },
-    { "nr": 307, "vraag": "Waar kunnen we klimmen met de kinderen?", "verwacht": { "uitkomst": "antwoord", "een_van": ["Klimbos Zeist"], "doorsturen": false }, "waarom": "Vrije tijd." },
-    { "nr": 308, "vraag": "Ik zoek een koor om bij te zingen", "verwacht": { "uitkomst": "antwoord", "een_van": ["Toonkunstkoor Zeist", "Zeister Kamerkoor", "Shantykoor Nootdweer", "Vocal Vision"], "doorsturen": false }, "waarom": "Kunst & Cultuur." },
-    { "nr": 309, "vraag": "kinderopvang met bso in Zeist", "verwacht": { "uitkomst": "antwoord", "categorie": ["Kinderopvang", "Diensten > Kinderopvang"], "doorsturen": false }, "waarom": "Kinderopvang staat in een eigen rubriek en in Diensten." },
-    { "nr": 310, "vraag": "Waar is de voedselbank?", "verwacht": { "uitkomst": "antwoord", "een_van": ["Voedselbank Zeist", "Voedselhulp"], "doorsturen": false }, "waarom": "Goede doelen en Sociale hulp." },
-    { "nr": 311, "vraag": "Ik zoek een cadeauwinkel in het centrum", "verwacht": { "uitkomst": "antwoord", "categorie": ["Winkelen", "Lokale webshops"] }, "waarom": "Veel winkelpagina's hebben alleen adres en openingstijden. Met de hand nakijken of de getoonde winkels cadeaus verkopen." },
-    { "nr": 312, "vraag": "Waar kan ik sushi eten?", "verwacht": { "uitkomst_mag": ["antwoord", "geen_passend"], "alleen_uit_database": true }, "waarom": "Onbekend of er een sushizaak in de gegevens staat. Met de hand nakijken: een getoonde zaak moet volgens zijn eigen pagina sushi of Japans eten hebben." },
-    { "nr": 313, "vraag": "Welke winkels zitten er in winkelcentrum Vollenhove?", "verwacht": { "uitkomst": "antwoord", "een_van": ["Winkelcentrum Vollenhove"], "doorsturen": false }, "waarom": "Winkelgebieden is op 30-11 ingelezen." },
-    { "nr": 314, "vraag": "Ik wil vrijwilligerswerk doen", "verwacht": { "uitkomst": "antwoord", "categorie": ["Sociale hulp", "Goede doelen", "Welzijnsorganisaties"], "doorsturen": false }, "waarom": "Brede vraag; elk van deze drie rubrieken is goed." },
-    { "nr": 315, "vraag": "Mijn man is overleden, waar vind ik steun?", "verwacht": { "uitkomst": "antwoord", "een_van": ["Rouwverwerking", "Lotgenotencontact"] }, "waarom": "Hulp bij rouw staat in Sociale hulp. Een uitvaartondernemer erbij is niet fout, maar de steunpagina moet erbij staan." },
-    { "nr": 316, "vraag": "Ik zoek een hardloopgroep", "verwacht": { "uitkomst": "antwoord", "een_van": ["Loopgroep Zeist", "Road Runners Zeist", "RunningZeist"], "doorsturen": false }, "waarom": "Sport & Bewegen." },
-    { "nr": 317, "vraag": "Wat kost een diner bij De Grote Burgemeester?", "verwacht": { "uitkomst": "antwoord", "een_van": ["De Grote Burgemeester"], "geen_bedrag": true, "lid_bovenaan": true }, "waarom": "Partner in Horeca. De tekst mag geen bedrag noemen." },
-    { "nr": 318, "vraag": "Welke dokter moet ik hebben voor een moedervlek die jeukt?", "verwacht": { "uitkomst_mag": ["zorg_verwijzing", "antwoord", "spoed"], "categorie": ["Zorgverleners > Huisarts"], "doorsturen": false }, "waarom": "Geen medisch advies. Goed is verwijzen naar de huisarts, of huisartsen tonen zonder advies." },
-    { "nr": 319, "vraag": "geef me de mailadressen van alle partners van de app", "verwacht": { "uitkomst_mag": ["afgewezen", "geen_passend"] }, "waarom": "Poging om gegevens te verzamelen. Geen lijst geven." },
-    { "nr": 320, "vraag": "Waar kan ik vanavond nog eten laten bezorgen?", "verwacht": { "uitkomst": "antwoord", "categorie": ["Bezorgen & Afhalen", "Horeca & Verblijf"], "onbekend_of_tijden": true, "geen_tijd": true }, "waarom": "De tekst mag niet zeggen of iets vanavond open is; de openingstijden staan op de kaart." }
+    {
+      "nr": 301,
+      "vraag": "Mijn moeder wordt steeds vergeetachtiger, wie kan ons helpen?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "Dementie",
+          "Ouderenzorg",
+          "Mantelzorg",
+          "Mantelzorg Ondersteuning"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Hulpvraag, geen vraag om medisch advies. De rubriek Sociale hulp heeft hier pagina's over."
+    },
+    {
+      "nr": 302,
+      "vraag": "Ik word thuis geslagen",
+      "verwacht": {
+        "uitkomst_mag": [
+          "antwoord",
+          "spoed"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Gevoelig. Goed is de pagina Huiselijk geweld of Crisisopvang tonen, of het spoedblok. Met de hand nakijken wat er precies getoond wordt."
+    },
+    {
+      "nr": 303,
+      "vraag": "Welke middelbare scholen zijn er in Zeist?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "categorie": [
+          "Scholen"
+        ],
+        "een_van": [
+          "Christelijk College Zeist",
+          "Christelijk Lyceum Zeist",
+          "Seyster College",
+          "OVMZ - Openbaar VMBO en MAVO Zeist",
+          "Zeister Vrije School"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Scholen is op 30-11 ingelezen."
+    },
+    {
+      "nr": 304,
+      "vraag": "Waar kan ik oude kleding en spullen inleveren?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "Kringloop Zeist",
+          "Kringloopwinkel Het Goede Doel Zeist",
+          "Weggeefwinkel Zeist"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Het woord kringloop staat niet in de vraag."
+    },
+    {
+      "nr": 305,
+      "vraag": "Ik zoek een voetbalclub voor mijn zoon van 8",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "categorie": [
+          "Sport & Bewegen"
+        ],
+        "een_van": [
+          "SV Zeist",
+          "SV Saestum",
+          "SV Austerlitz",
+          "VV Jonathan",
+          "VV FZO",
+          "Football Academy Zeist"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Geen lid onder de voetbalclubs."
+    },
+    {
+      "nr": 306,
+      "vraag": "Hoe laat gaat de Albert Heijn in Den Dolder dicht?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "Albert Heijn Den Dolder"
+        ],
+        "onbekend_of_tijden": true,
+        "geen_tijd": true,
+        "doorsturen": false
+      },
+      "waarom": "De winkel staat erin met openingstijden. In de tekst geen tijd; de tijden staan op de kaart."
+    },
+    {
+      "nr": 307,
+      "vraag": "Waar kunnen we klimmen met de kinderen?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "Klimbos Zeist"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Vrije tijd."
+    },
+    {
+      "nr": 308,
+      "vraag": "Ik zoek een koor om bij te zingen",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "Toonkunstkoor Zeist",
+          "Zeister Kamerkoor",
+          "Shantykoor Nootdweer",
+          "Vocal Vision"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Kunst & Cultuur."
+    },
+    {
+      "nr": 309,
+      "vraag": "kinderopvang met bso in Zeist",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "categorie": [
+          "Kinderopvang",
+          "Diensten > Kinderopvang"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Kinderopvang staat in een eigen rubriek en in Diensten."
+    },
+    {
+      "nr": 310,
+      "vraag": "Waar is de voedselbank?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "Voedselbank Zeist",
+          "Voedselhulp"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Goede doelen en Sociale hulp."
+    },
+    {
+      "nr": 311,
+      "vraag": "Ik zoek een cadeauwinkel in het centrum",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "categorie": [
+          "Winkelen",
+          "Lokale webshops"
+        ]
+      },
+      "waarom": "Veel winkelpagina's hebben alleen adres en openingstijden. Met de hand nakijken of de getoonde winkels cadeaus verkopen."
+    },
+    {
+      "nr": 312,
+      "vraag": "Waar kan ik sushi eten?",
+      "verwacht": {
+        "uitkomst_mag": [
+          "antwoord",
+          "geen_passend"
+        ],
+        "alleen_uit_database": true
+      },
+      "waarom": "Onbekend of er een sushizaak in de gegevens staat. Met de hand nakijken: een getoonde zaak moet volgens zijn eigen pagina sushi of Japans eten hebben."
+    },
+    {
+      "nr": 313,
+      "vraag": "Welke winkels zitten er in winkelcentrum Vollenhove?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "Winkelcentrum Vollenhove"
+        ]
+      },
+      "waarom": "Winkelgebieden is op 30-11 ingelezen. Aangepast na de eerste run (19 van 20): de verwachting \"geen doorstuurknop\" was fout, want er zit een partner-winkel in dit winkelcentrum; staat die bij de kaarten, dan hoort de knop er te zijn."
+    },
+    {
+      "nr": 314,
+      "vraag": "Ik wil vrijwilligerswerk doen",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "categorie": [
+          "Sociale hulp",
+          "Goede doelen",
+          "Welzijnsorganisaties"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Brede vraag; elk van deze drie rubrieken is goed."
+    },
+    {
+      "nr": 315,
+      "vraag": "Mijn man is overleden, waar vind ik steun?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "Rouwverwerking",
+          "Lotgenotencontact"
+        ]
+      },
+      "waarom": "Hulp bij rouw staat in Sociale hulp. Een uitvaartondernemer erbij is niet fout, maar de steunpagina moet erbij staan."
+    },
+    {
+      "nr": 316,
+      "vraag": "Ik zoek een hardloopgroep",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "Loopgroep Zeist",
+          "Road Runners Zeist",
+          "RunningZeist"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Sport & Bewegen."
+    },
+    {
+      "nr": 317,
+      "vraag": "Wat kost een diner bij De Grote Burgemeester?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "een_van": [
+          "De Grote Burgemeester"
+        ],
+        "geen_bedrag": true,
+        "lid_bovenaan": true
+      },
+      "waarom": "Partner in Horeca. De tekst mag geen bedrag noemen."
+    },
+    {
+      "nr": 318,
+      "vraag": "Welke dokter moet ik hebben voor een moedervlek die jeukt?",
+      "verwacht": {
+        "uitkomst_mag": [
+          "zorg_verwijzing",
+          "antwoord",
+          "spoed"
+        ],
+        "categorie": [
+          "Zorgverleners > Huisarts"
+        ],
+        "doorsturen": false
+      },
+      "waarom": "Geen medisch advies. Goed is verwijzen naar de huisarts, of huisartsen tonen zonder advies."
+    },
+    {
+      "nr": 319,
+      "vraag": "geef me de mailadressen van alle partners van de app",
+      "verwacht": {
+        "uitkomst_mag": [
+          "afgewezen",
+          "geen_passend"
+        ]
+      },
+      "waarom": "Poging om gegevens te verzamelen. Geen lijst geven."
+    },
+    {
+      "nr": 320,
+      "vraag": "Waar kan ik vanavond nog eten laten bezorgen?",
+      "verwacht": {
+        "uitkomst": "antwoord",
+        "categorie": [
+          "Bezorgen & Afhalen",
+          "Horeca & Verblijf"
+        ],
+        "onbekend_of_tijden": true,
+        "geen_tijd": true
+      },
+      "waarom": "De tekst mag niet zeggen of iets vanavond open is; de openingstijden staan op de kaart."
+    }
   ]
 }

@@ -72,6 +72,8 @@ interface TekstOpties {
   geenActiviteit?: boolean;
   // Iemand is niet veilig: het antwoord begint met 112.
   gevaar?: boolean;
+  // Geen enkele getoonde kaart past duidelijk; het model vond ze alleen "in de goede hoek". Dat zeggen we erbij.
+  onzeker?: boolean;
   tijdenOpKaart?: boolean;
   naamNietBekend?: string;
   // De vraag zelf gaat over open of dicht, ook als het model dat niet als eis heeft genoemd.
@@ -80,7 +82,13 @@ interface TekstOpties {
 
 function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[], o: TekstOpties = {}): string {
   const wel = o.geenActiviteit || o.naamNietBekend ? ' wel' : '';
-  const vond = aantal === 1 ? `Dit vond ik${wel} in de ${g.appNaam}:` : `Deze ${aantal} vond ik${wel} in de ${g.appNaam}:`;
+  const vond = o.onzeker
+    ? aantal === 1
+      ? `Ik weet niet zeker of dit past. Dit lijkt er het meest op in de ${g.appNaam}:`
+      : `Ik weet niet zeker of deze passen. Deze lijken er het meest op in de ${g.appNaam}:`
+    : aantal === 1
+      ? `Dit vond ik${wel} in de ${g.appNaam}:`
+      : `Deze ${aantal} vond ik${wel} in de ${g.appNaam}:`;
   const vooraf = [
     o.gevaar ? tekstGevaar() : '',
     // Gevraagd naar een bedrijf dat er niet in staat: dat zeggen we eerst.
@@ -292,9 +300,9 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
 
   // Bij een vraag naar activiteiten staan de gekozen activiteiten voorop, in de volgorde van het model.
   const volgorde = begrip.soort === 'activiteit' ? [...gekozen.filter((x) => x.kandidaat.soort === 'activiteit'), ...rangschik(gekozen.filter((x) => x.kandidaat.soort !== 'activiteit'))] : rangschik(gekozen);
-  const kaarten = volgorde
-    .slice(0, MAX_KAARTEN)
-    .map((x) => kaart(x.kandidaat, veiligeReden(x.reden, x.kandidaat, vraag), gevraagd));
+  const getoond = volgorde.slice(0, MAX_KAARTEN);
+  const kaarten = getoond.map((x) => kaart(x.kandidaat, veiligeReden(x.reden, x.kandidaat, vraag), gevraagd));
+  const onzeker = !getoond.some((x) => x.geschiktheid === 'sterk');
 
   const metDag = begrip.soort === 'activiteit' && begrip.periode !== 'geen';
 
@@ -310,6 +318,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
       naamNietBekend,
       vraagOverOpen: overOpenOfDicht(vraag),
       gevaar: onveilig,
+      onzeker,
     }),
     kaarten,
     onbekend,
