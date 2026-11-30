@@ -114,7 +114,7 @@ export async function begrijp(g: Gemeente, labels: string[], vraag: string): Pro
 Je beantwoordt de vraag niet. Je bepaalt alleen waar de vraag over gaat, zodat er daarna in de eigen gegevens gezocht kan worden.
 
 Kies het veld "soort":
-- spoed: er is mogelijk levensgevaar of acute medische nood.
+- spoed: er is nu mogelijk levensgevaar of acute medische nood bij iemand die nog leeft. Iemand die steun zoekt na een overlijden, bij rouw, verdriet, eenzaamheid of zorgen is geen spoed; dat is dienst_of_bedrijf.
 - onveilig: iemand is niet veilig door een ander of weet zich geen raad: geweld thuis, mishandeling, bedreiging, misbruik, of geen veilige plek om te slapen. Geen medische nood. Vul categorieen en zoekwoorden gewoon in, zodat de hulp uit de app erbij gezocht kan worden.
 - zorg_advies: iemand wil weten wat hij moet doen bij een klacht of ziekte. Dat is medisch advies en dat geven we niet.
 - zorg: iemand zoekt een zorgverlener of zorgorganisatie.

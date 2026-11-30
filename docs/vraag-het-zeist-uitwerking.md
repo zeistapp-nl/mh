@@ -170,6 +170,31 @@ Wat de nieuwe set liet zien, en wat eraan gedaan is:
 - **Wisselende uitkomst**: "Wanneer wordt het oud papier opgehaald?" ging in de eerste run goed en werd in de tweede run afgewezen als "niet over Zeist". De regel is aangescherpt: vragen over gemeentezaken horen bij zoeken, en bij twijfel wordt niet afgewezen.
 - Met de hand nagekeken: de huisartsen bij "huisarts in Den Dolder" zitten echt in Den Dolder; bij "pizza bestellen" kwam alleen Villa Ducale, omdat de meeste horecapagina's nog niet gelezen zijn.
 
+**Derde testset en bijstellen op de volledige gegevens (30-11)**
+
+Na het inlezen van alle rubrieken zijn de gegevens wezenlijk anders: ruim 600 pagina's hebben nu tekst, adres en openingstijden in plaats van alleen een naam. De eerste twee sets waren toen al gebruikt om bij te stellen. Daarom een derde set van 20 nieuwe vragen over de nieuw ingelezen rubrieken (`testset/vragen-derde.json`), weer met de verwachtingen in git vóór de eerste run.
+
+| Meting | Goed | Verzonnen | Traagste |
+|---|---|---|---|
+| Derde set, eerste run (de onafhankelijke meting op de volledige gegevens) | 19/20 | 0 | 7,9 s |
+| Eerste en tweede set direct na het inlezen, niets bijgesteld | 29/30 en 29/30 | 0 | 6,6 s |
+| Slotmeting na het bijstellen, alle drie de sets, twee runs (160 antwoorden) | eerste 29/30 en 29/30; tweede 30/30 en 30/30; derde 19/20 en 19/20 | 0 | 7,2 s |
+| Controle-run op de laatste versie, alle drie de sets (80 antwoorden) | @@CONTROLE@@ | 0 | @@CONTROLETRAAG@@ |
+
+De vier missers in de slotmeting: twee keer de vraag over winkelcentrum Vollenhove (fout in de verwachting, zie hierna), één keer "Ik heb hulp nodig in huis" (toonde de pagina's over hulp thuis uit Sociale hulp; de verwachting was van vóór die rubriek en is aangepast) en één keer "Ik zoek een dierenarts" (toonde het dierentehuis). Die laatste is de enige echte zwakke plek die overblijft: het gebeurt niet elke keer. Sindsdien begint een antwoord waarin geen enkele kaart duidelijk past met "Ik weet niet zeker of dit past".
+
+De ene afwijking in de derde set: bij "Welke winkels zitten er in winkelcentrum Vollenhove?" stond een partner-winkel uit dat winkelcentrum bij de kaarten en verscheen daardoor de doorstuurknop; de verwachting had daar geen partner voorzien. Het antwoord zelf klopte.
+
+Wat de volledige gegevens lieten zien, en wat eraan gedaan is:
+
+- **Voorselectie bij grote rubrieken.** Met 77 volledige horecapagina's viel bij "Indiaas eten" de enige Indiase zaak (een partner) soms buiten de voorselectie, omdat algemene woorden als "restaurant" en "eten" andere zaken omhoog duwden. Nu tellen woorden die bij veel regels in de gekozen rubriek passen niet mee, vindt een zoekwoord ook verwante vormen (indiaas, India, Indiase), is de voorselectie verruimd van 20 naar 40 en is een deel van de plekken voor wie het best bij de zoekwoorden past, ook buiten de gekozen rubriek.
+- **Ledenregel hing af van toeval bij brede vragen.** Bij "sportschool" koos het model soms acht sportscholen waar toevallig geen partner tussen zat. Het model noemt nu ook de andere kandidaten die even goed passen; de code past daarna de ledenregel toe. Zes keer achter elkaar gaf dezelfde vraag daarna dezelfde drie partners.
+- **Iets wat op het onderwerp lijkt.** Bij "dierenarts" kwam één keer het dierentehuis in beeld. Er is een regel bij gekomen dat een kandidaat van een ander soort niet past. De eerste formulering daarvan was te breed (bij "fysio met avondspreekuur" viel één keer alles weg) en is gecorrigeerd: een eis die niet na te gaan is, blijft geen reden om een kandidaat weg te laten.
+- **Onveilige situaties.** "Ik word thuis geslagen" gaf het medische spoedblok met een verwijzing naar de huisarts. Er is nu een eigen route: het antwoord begint met "Ben je nu in gevaar? Bel 112." en toont daarna de hulppagina's uit de app (Huiselijk geweld, Crisisopvang). Zo'n vraag krijgt nooit een doorstuurknop.
+- Kleiner: dezelfde naam met of zonder spaties telt als één bedrijf; bij een vraag over open of dicht verwijst de tekst altijd naar de openingstijden op de kaart; een adresregel wordt niet meer als omschrijving gebruikt.
+
+Wat dit leert: de uitkomst van dezelfde vraag kan per keer verschillen, en elke bijstelling kan elders iets verschuiven. Een score op één run zegt daarom weinig; de sets worden bij elke wijziging opnieuw gedraaid, en een nieuwe wijziging van enige omvang vraagt weer een verse set.
+
 **Wat misging**
 
 - **CMS-inlog van de sessiedienst geweigerd (29-11 20:35 tot 22:40; hersteld).** De sessiedienst is buiten deze sessie opnieuw uitgerold en met een 2FA-code ingelogd; sindsdien geen weigeringen. Tijden hieronder zijn Nederlandse tijd.
@@ -193,3 +218,5 @@ Wat de nieuwe set liet zien, en wat eraan gedaan is:
 6. Aanvraagadres per partner: staat er nu in, in een eigen tabel (`lid_adres`), ingelezen uit de ledenlijst (55 adressen). Alle 41 partners die in de gegevens gekoppeld zijn hebben een adres. Er wordt nog steeds alleen naar het testadres gemaild; het bedoelde adres staat in de testmail. **Koppeling ledenlijst en vermeldingen (30-11):** 14 van de 55 klanten uit de ledenlijst waren aan geen vermelding gekoppeld en werden dus nergens als partner getoond. Na akkoord van Martijn zijn er 12 gekoppeld: Az Kurk & Parket Specialist, Lin-Fa, CIR, Echte Bakker van der Woerd, Pandarve, 't Jagershuys, Een Een Negen, trainmetgrip, Wereldwinkel Zeist, Kaashandel BSM (staat in de app als Daalder Kaas), Peer Attention (Vrolijkmakers) en Nonvisiongames (de pagina heet Retro Kingdom en verwijst naar fantasy-kingdom.nl). De laatste twee zijn nagekeken op telefoon, e-mailadres en domein uit de ledenlijst. Nu staan 53 van de 55 leden als partner in de gegevens, alle 53 met aanvraagadres. Voor 2 leden staat er nergens in de app een pagina of vermelding, ook niet onder een andere naam (gezocht op naam, telefoon, e-mailadres en domein in alle gelezen rubrieken): Fit & Funclub en Pedicurepraktijk Marjolein. De koppelingen staan in een eigen tabel (`lid_koppeling`) en worden na elke import opnieuw toegepast; `/beheer/lidadressen` laat zien wie nog niet gekoppeld is en `/beheer/zoek` zoekt een vermelding op naam, telefoon, e-mailadres of website.
 7. Tweede gemeente: Gooise Meren staat als tweede blok in de configuratie (`/gooisemeren`), zonder één regel code erbij. Er zijn nog geen gegevens ingelezen, dus elk antwoord is "dat weet ik niet"; kleuren en adres zijn voorlopig.
 8. Export van de meting naar Sheets en het telefoonnummer van de huisartsenpost in de zorgtekst.
+9. Twee leden hebben geen pagina of vermelding in de app: Fit & Funclub en Pedicurepraktijk Marjolein (voor de laatste bestaan de categoriepagina's Pedicure en Medische pedicure al). De partnerpagina van AZ Kurk & Parketspecialist bevat alleen adres en openingstijden. De pagina van Nonvisiongames heet in de app Retro Kingdom en verwijst naar fantasy-kingdom.nl.
+10. Keuzes voor Martijn: (a) mag een uitlegpagina die de vraag rechtstreeks beantwoordt (zoals de pagina van een winkelcentrum) boven een partner staan; (b) één kaart per lid of één kaart per filiaal; (c) hoe vaak de gegevens ververst worden; (d) of bij een onveilige situatie naast 112 ook een vast landelijk nummer genoemd wordt.

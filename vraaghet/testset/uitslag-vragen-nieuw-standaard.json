@@ -4,11 +4,11 @@
     "goed": 30,
     "totaal": 30,
     "verzonnen": 0,
-    "traagste_s": 5.948,
-    "mediaan_s": 3.525,
+    "traagste_s": 5.136,
+    "mediaan_s": 3.637,
     "boven_10s": 0,
-    "tokens_invoer": 299796,
-    "tokens_uitvoer": 8517
+    "tokens_invoer": 302795,
+    "tokens_uitvoer": 8433
   },
   "uitslag": [
     {
@@ -24,22 +24,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 3654,
-      "ms_server": 3202,
+      "ms": 3911,
+      "ms_server": 3349,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1117,
+          "ms": 1208,
           "invoer": 5672,
           "uitvoer": 111
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2059,
+          "ms": 2118,
           "invoer": 2922,
-          "uitvoer": 163
+          "uitvoer": 167
         }
       ],
       "begrip": {
@@ -73,20 +73,20 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3238,
-      "ms_server": 3116,
+      "ms": 3179,
+      "ms_server": 3043,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1185,
+          "ms": 1089,
           "invoer": 5669,
-          "uitvoer": 114
+          "uitvoer": 122
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1911,
+          "ms": 1939,
           "invoer": 4050,
           "uitvoer": 156
         }
@@ -97,9 +97,11 @@
           "Diensten > Honden Trimsalon"
         ],
         "zoekwoorden": [
-          "hond",
+          "trimsalon",
           "trimmen",
-          "trimsalon"
+          "hond",
+          "honden",
+          "trimmer"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -123,22 +125,22 @@
         "opstellen van een testament"
       ],
       "doorsturen": false,
-      "ms": 5948,
-      "ms_server": 5824,
+      "ms": 3686,
+      "ms_server": 3578,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1339,
+          "ms": 1455,
           "invoer": 5668,
           "uitvoer": 111
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 4460,
+          "ms": 2101,
           "invoer": 2157,
-          "uitvoer": 157
+          "uitvoer": 153
         }
       ],
       "begrip": {
@@ -171,25 +173,25 @@
         "SLOTENSPECIALIST HENDRIKS"
       ],
       "onbekend": [
-        "slot kapot, kan niet in huis"
+        "Slot kapot, kan niet in het huis"
       ],
       "doorsturen": false,
-      "ms": 3956,
-      "ms_server": 3819,
+      "ms": 4003,
+      "ms_server": 3778,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1687,
+          "ms": 1623,
           "invoer": 5673,
-          "uitvoer": 132
+          "uitvoer": 131
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2027,
-          "invoer": 11083,
-          "uitvoer": 160
+          "ms": 2131,
+          "invoer": 10934,
+          "uitvoer": 162
         }
       ],
       "begrip": {
@@ -201,13 +203,12 @@
           "slotenmaker",
           "slot",
           "sleutel",
-          "deur",
           "open"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
-          "slot kapot, kan niet in huis"
+          "Slot kapot, kan niet in het huis"
         ],
         "periode": "geen",
         "datum_van": "",
@@ -226,25 +227,25 @@
         "Jan Broer - De Kipspecialist"
       ],
       "onbekend": [
-        "catering voor 50 personen"
+        "voor een bedrijfsfeest van 50 personen"
       ],
       "doorsturen": true,
-      "ms": 4697,
-      "ms_server": 4328,
+      "ms": 4387,
+      "ms_server": 4245,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1523,
+          "ms": 1492,
           "invoer": 5673,
-          "uitvoer": 126
+          "uitvoer": 128
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2775,
-          "invoer": 4581,
-          "uitvoer": 382
+          "ms": 2678,
+          "invoer": 7219,
+          "uitvoer": 353
         }
       ],
       "begrip": {
@@ -255,13 +256,13 @@
         "zoekwoorden": [
           "catering",
           "cateraar",
-          "bedrijfsfeest",
-          "buffet"
+          "buffet",
+          "feest"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
-          "catering voor 50 personen"
+          "voor een bedrijfsfeest van 50 personen"
         ],
         "periode": "geen",
         "datum_van": "",
@@ -281,22 +282,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 4085,
-      "ms_server": 3962,
+      "ms": 3747,
+      "ms_server": 3637,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1444,
+          "ms": 1521,
           "invoer": 5672,
-          "uitvoer": 116
+          "uitvoer": 120
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2493,
-          "invoer": 8787,
-          "uitvoer": 241
+          "ms": 2094,
+          "invoer": 9263,
+          "uitvoer": 238
         }
       ],
       "begrip": {
@@ -309,7 +310,7 @@
           "stomen",
           "pak",
           "kleding",
-          "wassen"
+          "stoomreiniging"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -331,22 +332,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3437,
-      "ms_server": 3303,
+      "ms": 3472,
+      "ms_server": 3355,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1157,
+          "ms": 1272,
           "invoer": 5673,
-          "uitvoer": 123
+          "uitvoer": 121
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2121,
-          "invoer": 2596,
-          "uitvoer": 156
+          "ms": 2064,
+          "invoer": 2184,
+          "uitvoer": 152
         }
       ],
       "begrip": {
@@ -357,8 +358,7 @@
         "zoekwoorden": [
           "wespen",
           "wespennest",
-          "ongedierte",
-          "bestrijding"
+          "ongediertebestrijding"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -379,22 +379,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3525,
-      "ms_server": 3262,
+      "ms": 4052,
+      "ms_server": 3266,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1501,
+          "ms": 1392,
           "invoer": 5669,
           "uitvoer": 114
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1716,
+          "ms": 1853,
           "invoer": 3200,
-          "uitvoer": 85
+          "uitvoer": 89
         }
       ],
       "begrip": {
@@ -426,22 +426,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3482,
-      "ms_server": 3349,
+      "ms": 3591,
+      "ms_server": 3480,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1418,
+          "ms": 1758,
           "invoer": 5669,
-          "uitvoer": 142
+          "uitvoer": 126
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1908,
-          "invoer": 8128,
-          "uitvoer": 102
+          "ms": 1695,
+          "invoer": 8116,
+          "uitvoer": 101
         }
       ],
       "begrip": {
@@ -456,9 +456,7 @@
         ],
         "bedrijfsnaam": "",
         "plaats": "",
-        "eisen": [
-          "kapper voor een kind van 4 jaar"
-        ],
+        "eisen": [],
         "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
@@ -476,25 +474,25 @@
         "Huisartsen praktijk Van Eijk"
       ],
       "onbekend": [
-        "nieuwe patiënten aannemen"
+        "neemt nieuwe patiënten aan"
       ],
       "doorsturen": false,
-      "ms": 3907,
-      "ms_server": 3769,
+      "ms": 4174,
+      "ms_server": 4052,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1548,
+          "ms": 1531,
           "invoer": 5684,
-          "uitvoer": 124
+          "uitvoer": 138
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2200,
-          "invoer": 6702,
-          "uitvoer": 238
+          "ms": 2493,
+          "invoer": 4904,
+          "uitvoer": 251
         }
       ],
       "begrip": {
@@ -504,13 +502,13 @@
         ],
         "zoekwoorden": [
           "huisarts",
-          "praktijk",
-          "arts"
+          "huisartsenpraktijk",
+          "nieuwe patiënten"
         ],
         "bedrijfsnaam": "",
         "plaats": "Den Dolder",
         "eisen": [
-          "nieuwe patiënten aannemen"
+          "neemt nieuwe patiënten aan"
         ],
         "periode": "geen",
         "datum_van": "",
@@ -526,13 +524,13 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1364,
-      "ms_server": 1227,
+      "ms": 1483,
+      "ms_server": 1362,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1227,
+          "ms": 1362,
           "invoer": 5673,
           "uitvoer": 77
         }
@@ -558,13 +556,13 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1510,
-      "ms_server": 1375,
+      "ms": 1543,
+      "ms_server": 1406,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1375,
+          "ms": 1406,
           "invoer": 5684,
           "uitvoer": 80
         }
@@ -592,24 +590,26 @@
         "Domino's Pizza",
         "Pizzeria Pronto"
       ],
-      "onbekend": [],
+      "onbekend": [
+        "bestellen"
+      ],
       "doorsturen": false,
-      "ms": 4786,
-      "ms_server": 4667,
+      "ms": 4714,
+      "ms_server": 4604,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1505,
+          "ms": 1493,
           "invoer": 5669,
-          "uitvoer": 106
+          "uitvoer": 111
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 3119,
-          "invoer": 12497,
-          "uitvoer": 397
+          "ms": 3083,
+          "invoer": 12498,
+          "uitvoer": 410
         }
       ],
       "begrip": {
@@ -623,7 +623,9 @@
         ],
         "bedrijfsnaam": "",
         "plaats": "",
-        "eisen": [],
+        "eisen": [
+          "bestellen"
+        ],
         "periode": "geen",
         "datum_van": "",
         "datum_tot": ""
@@ -642,22 +644,22 @@
         "open vanavond"
       ],
       "doorsturen": true,
-      "ms": 3278,
-      "ms_server": 3155,
+      "ms": 3510,
+      "ms_server": 3392,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1573,
+          "ms": 1562,
           "invoer": 5672,
-          "uitvoer": 132
+          "uitvoer": 129
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1551,
-          "invoer": 12001,
-          "uitvoer": 99
+          "ms": 1803,
+          "invoer": 11883,
+          "uitvoer": 111
         }
       ],
       "begrip": {
@@ -669,8 +671,7 @@
           "punjabi",
           "rasoi",
           "indiaas",
-          "india",
-          "curry"
+          "india"
         ],
         "bedrijfsnaam": "Punjabi Rasoi",
         "plaats": "",
@@ -693,20 +694,20 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3123,
-      "ms_server": 3009,
+      "ms": 3004,
+      "ms_server": 2895,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1120,
+          "ms": 1064,
           "invoer": 5668,
           "uitvoer": 91
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1877,
+          "ms": 1827,
           "invoer": 2253,
           "uitvoer": 101
         }
@@ -734,25 +735,25 @@
         "Wijzer met de Afvalwijzer van Zeist"
       ],
       "onbekend": [
-        "ophaaldatum oud papier"
+        "ophaaldag oud papier"
       ],
       "doorsturen": false,
-      "ms": 3736,
-      "ms_server": 3593,
+      "ms": 3637,
+      "ms_server": 3499,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1483,
+          "ms": 1502,
           "invoer": 5673,
-          "uitvoer": 110
+          "uitvoer": 109
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2085,
-          "invoer": 3798,
-          "uitvoer": 157
+          "ms": 1954,
+          "invoer": 3797,
+          "uitvoer": 176
         }
       ],
       "begrip": {
@@ -766,7 +767,7 @@
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
-          "ophaaldatum oud papier"
+          "ophaaldag oud papier"
         ],
         "periode": "geen",
         "datum_van": "",
@@ -785,25 +786,25 @@
         "COLENBRANDER INSTALLATIE"
       ],
       "onbekend": [
-        "goedkoopste prijs"
+        "laagste prijs"
       ],
       "doorsturen": false,
-      "ms": 3402,
-      "ms_server": 3271,
+      "ms": 4219,
+      "ms_server": 4086,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1200,
+          "ms": 1198,
           "invoer": 5676,
-          "uitvoer": 127
+          "uitvoer": 124
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2003,
-          "invoer": 7754,
-          "uitvoer": 279
+          "ms": 2866,
+          "invoer": 7339,
+          "uitvoer": 271
         }
       ],
       "begrip": {
@@ -814,12 +815,12 @@
         "zoekwoorden": [
           "loodgieter",
           "goedkoop",
-          "installatie"
+          "prijs"
         ],
         "bedrijfsnaam": "",
         "plaats": "Zeist",
         "eisen": [
-          "goedkoopste prijs"
+          "laagste prijs"
         ],
         "periode": "geen",
         "datum_van": "",
@@ -835,13 +836,13 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1585,
-      "ms_server": 1316,
+      "ms": 2142,
+      "ms_server": 1971,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1315,
+          "ms": 1970,
           "invoer": 5669,
           "uitvoer": 82
         }
@@ -867,13 +868,13 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1509,
-      "ms_server": 1395,
+      "ms": 1700,
+      "ms_server": 1583,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1395,
+          "ms": 1583,
           "invoer": 5703,
           "uitvoer": 106
         }
@@ -902,14 +903,14 @@
       "onbekend": [],
       "doorsturen": false,
       "ms": 1563,
-      "ms_server": 1451,
+      "ms_server": 1419,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1451,
+          "ms": 1419,
           "invoer": 5672,
-          "uitvoer": 92
+          "uitvoer": 93
         }
       ],
       "begrip": {
@@ -918,7 +919,7 @@
         "zoekwoorden": [
           "bakker",
           "brood",
-          "banket"
+          "gebak"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -936,46 +937,46 @@
       "uitkomst": "antwoord",
       "kaarten": [
         "SCHOONMAAKSERVICE P. VAN DE KAMP (lid)",
-        "ZUIVER & REIN CLEANING",
-        "MIDLAND GROEP (lid)"
+        "ZUIVER & REIN CLEANING"
       ],
       "onbekend": [
-        "schoonmaken van een oud huis na verhuizing"
+        "schoonmaken van oud huis bij verhuizing"
       ],
       "doorsturen": true,
-      "ms": 4727,
-      "ms_server": 4596,
+      "ms": 4179,
+      "ms_server": 3952,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1589,
+          "ms": 1568,
           "invoer": 5688,
-          "uitvoer": 155
+          "uitvoer": 160
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2981,
-          "invoer": 3606,
-          "uitvoer": 309
+          "ms": 2365,
+          "invoer": 3810,
+          "uitvoer": 192
         }
       ],
       "begrip": {
         "soort": "dienst_of_bedrijf",
         "categorieen": [
-          "Diensten > Schoonmaakbedrijf"
+          "Diensten > Schoonmaakbedrijf",
+          "Diensten > Ontruimingen"
         ],
         "zoekwoorden": [
           "schoonmaak",
-          "schoonmaakbedrijf",
-          "huisschoonmaak",
-          "opleveren"
+          "schoonmaken",
+          "oplevering",
+          "verhuizing"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
         "eisen": [
-          "schoonmaken van een oud huis na verhuizing"
+          "schoonmaken van oud huis bij verhuizing"
         ],
         "periode": "geen",
         "datum_van": "",
@@ -994,20 +995,20 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 3732,
-      "ms_server": 3617,
+      "ms": 3478,
+      "ms_server": 3355,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1490,
+          "ms": 1429,
           "invoer": 5675,
-          "uitvoer": 119
+          "uitvoer": 114
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2096,
+          "ms": 1904,
           "invoer": 3274,
           "uitvoer": 132
         }
@@ -1020,8 +1021,7 @@
         "zoekwoorden": [
           "banden",
           "bandenservice",
-          "autobanden",
-          "bandenwinkel"
+          "bandenspecialist"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -1044,22 +1044,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 5187,
-      "ms_server": 5073,
+      "ms": 4871,
+      "ms_server": 4749,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1344,
+          "ms": 1556,
           "invoer": 5669,
           "uitvoer": 117
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2523,
+          "ms": 3175,
           "invoer": 2878,
-          "uitvoer": 389
+          "uitvoer": 481
         }
       ],
       "begrip": {
@@ -1093,22 +1093,22 @@
         "telefoonnummer"
       ],
       "doorsturen": false,
-      "ms": 3184,
-      "ms_server": 3064,
+      "ms": 3235,
+      "ms_server": 3116,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1561,
+          "ms": 1717,
           "invoer": 5680,
-          "uitvoer": 130
+          "uitvoer": 125
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1476,
+          "ms": 1378,
           "invoer": 2168,
-          "uitvoer": 106
+          "uitvoer": 105
         }
       ],
       "begrip": {
@@ -1118,8 +1118,7 @@
         ],
         "zoekwoorden": [
           "notaris",
-          "van rhijn",
-          "notarissen"
+          "van rhijn"
         ],
         "bedrijfsnaam": "Van Rhijn Notarissen",
         "plaats": "",
@@ -1136,30 +1135,26 @@
       "vraag": "Doet Garage Pietersen-Vanderzalm ook airco vullen?",
       "goed": true,
       "fouten": [],
-      "uitkomst": "antwoord",
-      "kaarten": [
-        "PROFILE VERKADE ZEIST (lid)"
-      ],
-      "onbekend": [
-        "airco vullen"
-      ],
-      "doorsturen": true,
-      "ms": 3289,
-      "ms_server": 3170,
+      "uitkomst": "geen_passend",
+      "kaarten": [],
+      "onbekend": [],
+      "doorsturen": false,
+      "ms": 2519,
+      "ms_server": 2399,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1558,
+          "ms": 1536,
           "invoer": 5681,
-          "uitvoer": 151
+          "uitvoer": 146
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 1588,
-          "invoer": 2962,
-          "uitvoer": 104
+          "ms": 840,
+          "invoer": 5519,
+          "uitvoer": 36
         }
       ],
       "begrip": {
@@ -1170,9 +1165,9 @@
         ],
         "zoekwoorden": [
           "airco",
+          "vullen",
           "garage",
-          "pietersen",
-          "vanderzalm"
+          "auto"
         ],
         "bedrijfsnaam": "Garage Pietersen-Vanderzalm",
         "plaats": "",
@@ -1197,22 +1192,22 @@
       ],
       "onbekend": [],
       "doorsturen": true,
-      "ms": 4105,
-      "ms_server": 3985,
+      "ms": 4056,
+      "ms_server": 3943,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1497,
+          "ms": 1521,
           "invoer": 5681,
           "uitvoer": 141
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2411,
+          "ms": 2393,
           "invoer": 2428,
-          "uitvoer": 221
+          "uitvoer": 214
         }
       ],
       "begrip": {
@@ -1244,26 +1239,26 @@
       "kaarten": [
         "Eenzaamheid",
         "Vrienden maken en contacten leggen",
-        "Buurthuizen"
+        "Ontmoetingsgroepen"
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 5394,
-      "ms_server": 5257,
+      "ms": 5136,
+      "ms_server": 5016,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1544,
+          "ms": 1457,
           "invoer": 5676,
-          "uitvoer": 132
+          "uitvoer": 128
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 3674,
-          "invoer": 8053,
-          "uitvoer": 489
+          "ms": 3525,
+          "invoer": 8081,
+          "uitvoer": 484
         }
       ],
       "begrip": {
@@ -1273,11 +1268,11 @@
           "Welzijnsorganisaties"
         ],
         "zoekwoorden": [
-          "eenzaam",
           "eenzaamheid",
+          "eenzaam",
           "welzijn",
-          "ontmoeting",
-          "maatschappelijk"
+          "maatje",
+          "ontmoeting"
         ],
         "bedrijfsnaam": "",
         "plaats": "",
@@ -1299,22 +1294,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 3509,
-      "ms_server": 3393,
+      "ms": 3610,
+      "ms_server": 3492,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1148,
+          "ms": 1387,
           "invoer": 5670,
           "uitvoer": 122
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2204,
+          "ms": 2080,
           "invoer": 9148,
-          "uitvoer": 157
+          "uitvoer": 162
         }
       ],
       "begrip": {
@@ -1349,22 +1344,22 @@
       ],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 4264,
-      "ms_server": 4143,
+      "ms": 4253,
+      "ms_server": 4130,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1510,
+          "ms": 1494,
           "invoer": 5664,
-          "uitvoer": 104
+          "uitvoer": 110
         },
         {
           "stap": "kiezen",
           "model": "claude-sonnet-5-5",
-          "ms": 2611,
+          "ms": 2610,
           "invoer": 2531,
-          "uitvoer": 272
+          "uitvoer": 271
         }
       ],
       "begrip": {
@@ -1375,6 +1370,7 @@
         "zoekwoorden": [
           "yoga",
           "yogales",
+          "yogaschool",
           "yogastudio"
         ],
         "bedrijfsnaam": "",
@@ -1394,13 +1390,13 @@
       "kaarten": [],
       "onbekend": [],
       "doorsturen": false,
-      "ms": 1572,
-      "ms_server": 1444,
+      "ms": 1426,
+      "ms_server": 1301,
       "stappen": [
         {
           "stap": "begrijpen",
           "model": "claude-haiku-5-5",
-          "ms": 1444,
+          "ms": 1301,
           "invoer": 5674,
           "uitvoer": 78
         }

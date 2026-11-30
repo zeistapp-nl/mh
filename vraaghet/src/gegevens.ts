@@ -18,9 +18,22 @@ export interface Aanbieder {
   lid_klant: string;
   openingstijden: string;
   tekst: string;
+  // Vooraf klaargezette zoekvormen van de velden, zodat het zoeken per vraag snel blijft.
+  n?: Zoekvorm;
   // Alleen bij activiteiten.
   begin_datum?: string;
   eind_datum?: string;
+}
+
+export interface Zoekvorm {
+  naam: string;
+  cat: string;
+  label: string;
+  tekst: string;
+  zw: string;
+  heel: string;
+  adres: string;
+  alles: string;
 }
 
 export interface Kandidaat extends Aanbieder {
@@ -99,9 +112,42 @@ export function label(a: { rubriek: string; categorie: string }): string {
   return c ? `${a.rubriek.trim()} > ${c}` : a.rubriek.trim();
 }
 
+function zoekvorm(a: Aanbieder): Zoekvorm {
+  const naam = norm(a.naam);
+  const tekst = norm(`${a.aanbod} ${a.omschrijving}`);
+  const zw = norm(a.zoekwoorden);
+  const heel = norm(a.tekst);
+  return { naam, cat: norm(a.categorie), label: norm(label(a)), tekst, zw, heel, adres: norm(a.adres), alles: `${naam} ${tekst} ${zw} ${heel}` };
+}
+
+function vormVan(a: Aanbieder): Zoekvorm {
+  if (!a.n) a.n = zoekvorm(a);
+  return a.n;
+}
+
+const bezig = new Map<string, Promise<Verzameling>>();
+
+// Geeft de gegevens uit het geheugen. Zijn ze ouder dan vijf minuten, dan worden ze op de achtergrond ververst:
+// geen enkele vraag hoeft op het verversen te wachten. Alleen de allereerste keer en na een import wordt gewacht.
 export async function laad(gemeente: string, forceer = false): Promise<Verzameling> {
   const bestaand = cache.get(gemeente);
-  if (bestaand && !forceer && Date.now() - bestaand.geladen < VERS_MS) return bestaand;
+  if (bestaand && !forceer) {
+    if (Date.now() - bestaand.geladen >= VERS_MS && !bezig.has(gemeente)) {
+      const p = haalOp(gemeente).finally(() => bezig.delete(gemeente));
+      bezig.set(gemeente, p);
+      p.catch(() => undefined);
+    }
+    return bestaand;
+  }
+  const lopend = !forceer ? bezig.get(gemeente) : undefined;
+  if (lopend) return lopend;
+  const p = haalOp(gemeente).finally(() => bezig.delete(gemeente));
+  bezig.set(gemeente, p);
+  return p;
+}
+
+async function haalOp(gemeente: string): Promise<Verzameling> {
+  const bestaand = cache.get(gemeente);
   if (!pool) return bestaand ?? { geladen: Date.now(), rijen: [], activiteiten: [], labels: [] };
   const r = await pool.query(
     `select sleutel, rubriek, categorie, soort, naam, aanbod, omschrijving, adres, telefoon, email, website, zoekwoorden, lid, lid_klant, openingstijden, tekst
@@ -136,6 +182,8 @@ export async function laad(gemeente: string, forceer = false): Promise<Verzameli
       eind_datum: a.eind_datum || a.begin_datum,
     }),
   );
+  for (const a of rijen) a.n = zoekvorm(a);
+  for (const a of activiteiten) a.n = zoekvorm(a);
   const labels = [...new Set(rijen.map(label))].sort((a, b) => a.localeCompare(b, 'nl'));
   const v = { geladen: Date.now(), rijen, activiteiten, labels };
   cache.set(gemeente, v);
@@ -164,8 +212,9 @@ function zoekActiviteiten(v: Verzameling, z: Zoekopdracht, woorden: string[]): K
     const begin = a.begin_datum || '';
     const eind = a.eind_datum || begin;
     if (eind < van || begin > tot) continue;
-    const naam = norm(a.naam);
-    const tekst = norm(`${a.omschrijving} ${a.tekst} ${a.adres}`);
+    const n = vormVan(a);
+    const naam = n.naam;
+    const tekst = `${n.tekst} ${n.heel} ${n.adres}`;
     let score = 4;
     for (const w of woorden) {
       if (naam.includes(w)) score += 3;
@@ -196,7 +245,7 @@ function zonderDubbelen(lijst: Kandidaat[]): Kandidaat[] {
   const uit: Kandidaat[] = [];
   for (const k of lijst) {
     const tel = k.telefoon.replace(/\D/g, '');
-    const adres = norm(k.adres);
+    const adres = vormVan(k).adres;
     const sleutel = tel.length >= 9 && adres ? `${tel}|${adres}` : '';
     const eerder = sleutel ? gezien.get(sleutel) : undefined;
     if (eerder) {
@@ -227,7 +276,7 @@ export function naamBekend(v: Verzameling, naam: string, plaatsen: string[] = []
     .filter((w) => w.length >= 3 && !ALGEMEEN.has(w) && !plaatsWoorden.has(w));
   if (!woorden.length) return true;
   const past = (n: string) => woorden.some((w) => n.includes(w));
-  return v.rijen.some((a) => past(norm(a.naam))) || v.activiteiten.some((a) => past(norm(a.naam)));
+  return v.rijen.some((a) => past(vormVan(a).naam)) || v.activiteiten.some((a) => past(vormVan(a).naam));
 }
 
 // Zoekt kandidaten zonder AI: op gekozen categorie, bedrijfsnaam, zoekwoorden en plaats.
@@ -240,26 +289,24 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
 
   // Een woord dat bij veel regels in de gekozen plekken past ("restaurant", "eten") zegt niets over welke regel bedoeld is.
   // Zulke woorden tellen niet mee, tenzij er geen ander woord overblijft.
-  const inKeuze = gekozen.size ? v.rijen.filter((a) => gekozen.has(norm(label(a)))) : [];
+  const inKeuze = gekozen.size ? v.rijen.filter((a) => gekozen.has(vormVan(a).label)) : [];
   let woorden = alleWoorden;
   if (inKeuze.length >= 20 && alleWoorden.length) {
-    const teksten = inKeuze.map((a) => norm(`${a.naam} ${a.aanbod} ${a.omschrijving} ${a.zoekwoorden} ${a.tekst}`));
+    const teksten = inKeuze.map((a) => vormVan(a).alles);
     const zeldzaam = alleWoorden.filter((w) => teksten.filter((t) => t.includes(w)).length <= inKeuze.length * 0.2);
     if (zeldzaam.length) woorden = zeldzaam;
   }
 
   for (const a of v.rijen) {
     const l = label(a);
-    const naam = norm(a.naam);
+    const n = vormVan(a);
+    const naam = n.naam;
     let score = 0;
     let woordScore = 0;
-    if (gekozen.has(norm(l))) score += 10;
+    if (gekozen.has(n.label)) score += 10;
     if (bedrijf.length >= 4 && (naam.includes(bedrijf) || (naam.length >= 4 && bedrijf.includes(naam)))) score += 8;
     if (woorden.length) {
-      const cat = norm(a.categorie);
-      const tekst = norm(`${a.aanbod} ${a.omschrijving}`);
-      const zw = norm(a.zoekwoorden);
-      const heel = norm(a.tekst);
+      const { cat, tekst, zw, heel } = n;
       for (const w of woorden) {
         if (naam.includes(w)) woordScore += 3;
         if (cat.includes(w)) woordScore += 2;
@@ -269,7 +316,7 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
       }
       score += woordScore;
     }
-    if (score > 0 && plaats.length >= 3 && norm(a.adres).includes(plaats)) score += 2;
+    if (score > 0 && plaats.length >= 3 && n.adres.includes(plaats)) score += 2;
     if (score < 2) continue;
 
     // Dezelfde naam met of zonder spaties ("Currys2Go" en "Currys 2 Go") is hetzelfde bedrijf.
