@@ -272,9 +272,11 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
     if (score > 0 && plaats.length >= 3 && norm(a.adres).includes(plaats)) score += 2;
     if (score < 2) continue;
 
-    const bestaand = perNaam.get(naam);
+    // Dezelfde naam met of zonder spaties ("Currys2Go" en "Currys 2 Go") is hetzelfde bedrijf.
+    const naamSleutel = naam.replace(/ /g, '');
+    const bestaand = perNaam.get(naamSleutel);
     if (!bestaand) {
-      perNaam.set(naam, { ...a, labels: [l], score, woordScore });
+      perNaam.set(naamSleutel, { ...a, labels: [l], score, woordScore });
     } else {
       if (!bestaand.labels.includes(l)) bestaand.labels.push(l);
       bestaand.woordScore = Math.max(bestaand.woordScore || 0, woordScore);
@@ -282,7 +284,7 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
       if (score > bestaand.score || (score === bestaand.score && rijker(a) > rijker(bestaand))) {
         const labels = bestaand.labels;
         const lid = bestaand.lid || a.lid;
-        perNaam.set(naam, { ...a, labels, score, lid, woordScore: bestaand.woordScore });
+        perNaam.set(naamSleutel, { ...a, labels, score, lid, woordScore: bestaand.woordScore });
       } else if (a.lid) {
         bestaand.lid = true;
       }
