@@ -121,7 +121,7 @@ Kies het veld "soort":
 
 Overige velden:
 - categorieen: nul tot vier categorieën die het best passen. Neem ze letterlijk over uit de lijst hieronder. Kies niets als geen enkele categorie past.
-- zoekwoorden: nul tot zes losse woorden die in een bedrijfsnaam of omschrijving kunnen staan, ook synoniemen. Verbeter typfouten.
+- zoekwoorden: nul tot zes losse woorden die in een bedrijfsnaam of omschrijving kunnen staan en die het gezochte onderscheiden van de rest, ook synoniemen en verwante woorden (bij "Indiaas eten": indiaas, india, curry, tandoori). Geen algemene woorden als restaurant, winkel, bedrijf, eten of zaak. Verbeter typfouten.
 - bedrijfsnaam: alleen invullen als de vraag een bepaald bedrijf bij naam noemt. Anders leeg.
 - plaats: een kern of wijk die in de vraag staat. Anders leeg.
 - eisen: wat de vraagsteller extra wil weten of eist en wat niet uit een categorie volgt, zoals openingstijden, een avondspreekuur, beschikbaarheid deze week, een prijs, of nieuwe patiënten aannemen. Schrijf elke eis kort op, in de woorden van de vraagsteller. Leeg als er geen eis is. Bij soort "activiteit" is de dag of periode geen eis; die staat in datum_van en datum_tot.

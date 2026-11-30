@@ -115,19 +115,23 @@ Nog open na de antwoorden van 29-11:
 - Doorsturen: formulier met toestemming (extra vinkje bij zorg), alleen naar partners (de server kijkt dat zelf na), pagina voor het bedrijf met de contactgegevens en de knoppen "Ik neem contact op" / "Ik kan niet helpen", bericht aan de inwoner na 48 uur stilte, link waarmee de inwoner alles wist, opruimen na 90 dagen.
 - Meting per maand (`/beheer/meting`): per aanbieder getoond, bovenaan, tikken op bellen/website/route, aanvragen, bekeken, reactie; plus de vragen zonder goed antwoord.
 
-**Gegevens**
+**Gegevens** (stand 30-11, na het volledig inlezen)
 
 | Bron | In de testversie |
 |---|---|
 | Diensten, Zorgverleners, Beauty & Wellness | 846 vermeldingen uit 222 categoriepagina's |
 | UitAgenda | 130 activiteiten, 25-11-2026 t/m 23-10-2027, met datum, tijd en locatie |
-| Welzijnsorganisaties | 15, met adres, telefoon en website |
-| Gemeente | 29 uitlegpagina's |
-| Winkelen | 18 van 171 pagina's volledig (adres, telefoon, website, openingstijden); de rest alleen de naam |
-| Horeca & Verblijf | 17 van 80 volledig; de rest alleen de naam |
-| Overige rubrieken | alleen de naam (scan van 17-10) |
+| Winkelen | 182 zichtbare pagina's volledig gelezen: 172 met adres, 177 met openingstijden, 43 met telefoon |
+| Horeca & Verblijf | 77 pagina's: 74 met adres, 70 met openingstijden, 40 met telefoon |
+| Bezorgen & Afhalen | 46 pagina's, alle met adres, telefoon en openingstijden |
+| Sport & Bewegen | 54 pagina's: 42 met adres, 35 met telefoon |
+| Sociale hulp, Scholen, Goede doelen, Welzijnsorganisaties | 52, 17, 19 en 15 organisaties, vrijwel alle met adres, telefoon en website |
+| Vrije tijd, Kunst & Cultuur, Lokale webshops, Cursus & Opleiding, Kinderopvang, Business Connect | 23, 22, 17, 12, 9 en 6 pagina's |
+| Gemeente, Fit & Vitaal, Duurzaam wonen, Fietsen & Wandelen, Bouwen & Wonen, Winkelgebieden | uitlegpagina's: 29, 14, 14, 10, 4 en 5 |
 
-Nieuw inzicht: winkel- en horecapagina's bevatten wél openingstijden. Die worden letterlijk overgenomen en op de kaart getoond als "Openingstijden volgens de app".
+In totaal 776 gelezen pagina's uit 21 rubrieken. Alleen pagina's die nu in de app zichtbaar zijn, zijn gelezen. Veel winkelpagina's bevatten alleen adres en openingstijden; daar is dus geen telefoonnummer of omschrijving te tonen. Openingstijden worden letterlijk overgenomen en op de kaart getoond als "Openingstijden volgens de app".
+
+Lezen gaat sinds 30-11 via een omgebouwde workflow (`1HASiES7w3cgO12J`): één verzoek tegelijk, twee seconden pauze, en de run stopt bij de eerste fout. Daarmee zijn 598 pagina's in negen rondes gelezen zonder één fout.
 
 **Testset**
 
@@ -168,7 +172,7 @@ Wat de nieuwe set liet zien, en wat eraan gedaan is:
 
 **Wat misging**
 
-- **CMS-inlog van de sessiedienst geweigerd (sinds 29-11 20:35, nog niet hersteld).** Tijden hieronder zijn Nederlandse tijd.
+- **CMS-inlog van de sessiedienst geweigerd (29-11 20:35 tot 22:40; hersteld).** De sessiedienst is buiten deze sessie opnieuw uitgerold en met een 2FA-code ingelogd; sindsdien geen weigeringen. Tijden hieronder zijn Nederlandse tijd.
   - De CMS-sessie verloopt elk kwartier; de sessiedienst op Railway (`cms-sessie`) logt dan opnieuw in met het wachtwoord. Dat ging de hele dag goed, voor het laatst om 20:20.
   - Om 20:35 verliep de sessie terwijl twee leesruns van Vraag het Zeist én de zondagse Linktracking tegelijk liepen. Elk verzoek startte een eigen inlogpoging; vanaf dat moment weigert het CMS de inlog van de sessiedienst. Daarna probeerde elk volgend verzoek het opnieuw: honderden pogingen in vijf minuten door de leesruns, daarna 6 per 5 minuten door Linktracking tot 22:00.
   - Niet de oorzaak: het wachtwoord (werkte om 20:20), 2FA (geen code gevraagd) en het account zelf (Martijn kan inloggen; het Platform gebruikt hetzelfde account en werkt).
@@ -182,10 +186,10 @@ Wat de nieuwe set liet zien, en wat eraan gedaan is:
 **Nog niet af**
 
 1. Mail: staat uit tot `BREVO_API_KEY`, `MAIL_AFZENDER` en `TEST_MAILADRES` in Railway staan. Daarna gaat elke mail alleen naar het testadres. Het criterium "aanvraag komt aan op testadres" is dus nog niet aangetoond.
-2. Lezen van de rest: Winkelen (153), Horeca (63), Sport & Bewegen, Bezorgen & Afhalen, Sociale hulp, Goede doelen, Scholen en de kleinere rubrieken.
+2. Lezen van de rest: gedaan op 30-11 (zie Gegevens). Nog niet geregeld: verversen. De gegevens zijn een momentopname; er is nog geen vaste dagelijkse of wekelijkse leesronde.
 3. Bronlink: de kaart toont de plek in de app als tekst. Een klikbare link naar de app-pagina kan pas als er per CMS-pagina een adres bestaat dat in de app opent.
 4. Duurzaam wonen bevat categoriepagina's; die staan nu als één pagina in de gegevens, niet per bedrijf.
 5. Formulier in het venster in de app (iPhone en Android): proefpagina 32324399 in de TemplateApp wijst naar de testversie; nog niet door Martijn getest.
-6. Aanvraagadres per partner: staat er nu in, in een eigen tabel (`lid_adres`), ingelezen uit de ledenlijst (55 adressen). Alle 41 partners die in de gegevens gekoppeld zijn hebben een adres. Er wordt nog steeds alleen naar het testadres gemaild; het bedoelde adres staat in de testmail. **Koppeling ledenlijst en vermeldingen (30-11):** 14 van de 55 klanten uit de ledenlijst waren aan geen vermelding gekoppeld en werden dus nergens als partner getoond. Na akkoord van Martijn zijn er 9 gekoppeld (13 vermeldingen): Az Kurk & Parket Specialist, Lin-Fa, CIR, Echte Bakker van der Woerd, Pandarve, 't Jagershuys, Een Een Negen, trainmetgrip en Wereldwinkel Zeist. Nu staan 50 van de 55 leden als partner in de gegevens, alle 50 met aanvraagadres. Voor 5 is geen vermelding gevonden: Fit & Funclub, Kaashandel BSM, Nonvisiongames, Peer Attention, Pedicurepraktijk Marjolein. De koppelingen staan in een eigen tabel (`lid_koppeling`) en worden na elke import opnieuw toegepast; `/beheer/lidadressen` laat zien wie nog niet gekoppeld is.
+6. Aanvraagadres per partner: staat er nu in, in een eigen tabel (`lid_adres`), ingelezen uit de ledenlijst (55 adressen). Alle 41 partners die in de gegevens gekoppeld zijn hebben een adres. Er wordt nog steeds alleen naar het testadres gemaild; het bedoelde adres staat in de testmail. **Koppeling ledenlijst en vermeldingen (30-11):** 14 van de 55 klanten uit de ledenlijst waren aan geen vermelding gekoppeld en werden dus nergens als partner getoond. Na akkoord van Martijn zijn er 12 gekoppeld: Az Kurk & Parket Specialist, Lin-Fa, CIR, Echte Bakker van der Woerd, Pandarve, 't Jagershuys, Een Een Negen, trainmetgrip, Wereldwinkel Zeist, Kaashandel BSM (staat in de app als Daalder Kaas), Peer Attention (Vrolijkmakers) en Nonvisiongames (de pagina heet Retro Kingdom en verwijst naar fantasy-kingdom.nl). De laatste twee zijn nagekeken op telefoon, e-mailadres en domein uit de ledenlijst. Nu staan 53 van de 55 leden als partner in de gegevens, alle 53 met aanvraagadres. Voor 2 leden staat er nergens in de app een pagina of vermelding, ook niet onder een andere naam (gezocht op naam, telefoon, e-mailadres en domein in alle gelezen rubrieken): Fit & Funclub en Pedicurepraktijk Marjolein. De koppelingen staan in een eigen tabel (`lid_koppeling`) en worden na elke import opnieuw toegepast; `/beheer/lidadressen` laat zien wie nog niet gekoppeld is en `/beheer/zoek` zoekt een vermelding op naam, telefoon, e-mailadres of website.
 7. Tweede gemeente: Gooise Meren staat als tweede blok in de configuratie (`/gooisemeren`), zonder één regel code erbij. Er zijn nog geen gegevens ingelezen, dus elk antwoord is "dat weet ik niet"; kleuren en adres zijn voorlopig.
 8. Export van de meting naar Sheets en het telefoonnummer van de huisartsenpost in de zorgtekst.

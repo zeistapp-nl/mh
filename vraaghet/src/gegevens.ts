@@ -174,7 +174,12 @@ function zoekActiviteiten(v: Verzameling, z: Zoekopdracht, woorden: string[]): K
   return uit.sort((a, b) => b.score - a.score || (a.begin_datum || '').localeCompare(b.begin_datum || '')).slice(0, MAX_ACTIVITEITEN);
 }
 
-const MAX_MET_TEKST = 20;
+const MAX_MET_TEKST = 40;
+
+// Het begin van een zoekwoord, zodat "indiaas" ook "India" en "Indiase" vindt en "bloemen" ook "bloemist".
+function stam(w: string): string {
+  return w.length >= 6 ? w.slice(0, Math.max(4, w.length - 2)) : w;
+}
 const MAX_ALLEEN_NAAM = 45;
 
 function uitgelicht(a: Aanbieder): boolean {
@@ -225,10 +230,20 @@ export function naamBekend(v: Verzameling, naam: string, plaatsen: string[] = []
 // Zoekt kandidaten zonder AI: op gekozen categorie, bedrijfsnaam, zoekwoorden en plaats.
 export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
   const gekozen = new Set(z.categorieen.map(norm));
-  const woorden = [...new Set(z.zoekwoorden.map(norm).filter((w) => w.length >= 3))];
+  const alleWoorden = [...new Set(z.zoekwoorden.map(norm).filter((w) => w.length >= 3).map(stam))];
   const bedrijf = norm(z.bedrijfsnaam);
   const plaats = norm(z.plaats);
   const perNaam = new Map<string, Kandidaat>();
+
+  // Een woord dat bij veel regels in de gekozen plekken past ("restaurant", "eten") zegt niets over welke regel bedoeld is.
+  // Zulke woorden tellen niet mee, tenzij er geen ander woord overblijft.
+  const inKeuze = gekozen.size ? v.rijen.filter((a) => gekozen.has(norm(label(a)))) : [];
+  let woorden = alleWoorden;
+  if (inKeuze.length >= 20 && alleWoorden.length) {
+    const teksten = inKeuze.map((a) => norm(`${a.naam} ${a.aanbod} ${a.omschrijving} ${a.zoekwoorden} ${a.tekst}`));
+    const zeldzaam = alleWoorden.filter((w) => teksten.filter((t) => t.includes(w)).length <= inKeuze.length * 0.2);
+    if (zeldzaam.length) woorden = zeldzaam;
+  }
 
   for (const a of v.rijen) {
     const l = label(a);
@@ -279,7 +294,7 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
   const uniek = zonderDubbelen(alles);
   const metTekst = uniek.filter((k) => k.omschrijving || k.adres || k.telefoon || k.website);
   const alleenNaam = uniek.filter((k) => !(k.omschrijving || k.adres || k.telefoon || k.website));
-  const activiteiten = zoekActiviteiten(v, z, woorden);
+  const activiteiten = zoekActiviteiten(v, z, alleWoorden);
   const ruimte = activiteiten.length ? Math.max(8, MAX_MET_TEKST - 5) : MAX_MET_TEKST;
   const overig = [...metTekst.slice(0, ruimte), ...alleenNaam.slice(0, activiteiten.length ? 10 : MAX_ALLEEN_NAAM)].sort((a, b) => b.score - a.score);
   return [...activiteiten, ...overig];
