@@ -179,7 +179,8 @@ Na het inlezen van alle rubrieken zijn de gegevens wezenlijk anders: ruim 600 pa
 | Derde set, eerste run (de onafhankelijke meting op de volledige gegevens) | 19/20 | 0 | 7,9 s |
 | Eerste en tweede set direct na het inlezen, niets bijgesteld | 29/30 en 29/30 | 0 | 6,6 s |
 | Slotmeting na het bijstellen, alle drie de sets, twee runs (160 antwoorden) | eerste 29/30 en 29/30; tweede 30/30 en 30/30; derde 19/20 en 19/20 | 0 | 7,2 s |
-| Controle-run op de laatste versie, alle drie de sets (80 antwoorden) | @@CONTROLE@@ | 0 | @@CONTROLETRAAG@@ |
+| Controle-run daarna, alle drie de sets (80 antwoorden) | 30/30, 30/30, 19/20 | 0 | **11,0 s** (één antwoord boven de 10 s) |
+| Laatste controle-run, na het herstel van de snelheid (80 antwoorden) | 29/30, 30/30, 20/20 | 0 | 6,2 s |
 
 De vier missers in de slotmeting: twee keer de vraag over winkelcentrum Vollenhove (fout in de verwachting, zie hierna), één keer "Ik heb hulp nodig in huis" (toonde de pagina's over hulp thuis uit Sociale hulp; de verwachting was van vóór die rubriek en is aangepast) en één keer "Ik zoek een dierenarts" (toonde het dierentehuis). Die laatste is de enige echte zwakke plek die overblijft: het gebeurt niet elke keer. Sindsdien begint een antwoord waarin geen enkele kaart duidelijk past met "Ik weet niet zeker of dit past".
 
@@ -192,6 +193,16 @@ Wat de volledige gegevens lieten zien, en wat eraan gedaan is:
 - **Iets wat op het onderwerp lijkt.** Bij "dierenarts" kwam één keer het dierentehuis in beeld. Er is een regel bij gekomen dat een kandidaat van een ander soort niet past. De eerste formulering daarvan was te breed (bij "fysio met avondspreekuur" viel één keer alles weg) en is gecorrigeerd: een eis die niet na te gaan is, blijft geen reden om een kandidaat weg te laten.
 - **Onveilige situaties.** "Ik word thuis geslagen" gaf het medische spoedblok met een verwijzing naar de huisarts. Er is nu een eigen route: het antwoord begint met "Ben je nu in gevaar? Bel 112." en toont daarna de hulppagina's uit de app (Huiselijk geweld, Crisisopvang). Zo'n vraag krijgt nooit een doorstuurknop.
 - Kleiner: dezelfde naam met of zonder spaties telt als één bedrijf; bij een vraag over open of dicht verwijst de tekst altijd naar de openingstijden op de kaart; een adresregel wordt niet meer als omschrijving gebruikt.
+
+Twee dingen kwamen pas in de controle-runs boven:
+
+- **Snelheid.** Eén antwoord duurde 11,0 seconden, boven de grens van 10. De twee AI-stappen kostten samen 4,5 seconden; de rest ging op aan het klaarzetten van tekst: met ruim 600 volledige pagina's werd bij elke vraag de tekst van elke regel opnieuw bewerkt, en eens per vijf minuten wachtte een vraag op het verversen van de gegevens. De zoekvormen worden nu één keer bij het laden gemaakt, verversen gebeurt op de achtergrond en de gegevens worden bij het opstarten geladen. Buiten de AI-stappen kost een vraag nu 5 tot 50 ms.
+- **Rouw als spoed.** "Mijn man is overleden, waar vind ik steun?" kreeg één keer het medische spoedblok. Spoed is nu afgebakend tot levensgevaar of acute nood bij iemand die nog leeft; daarna gaf dezelfde vraag vijf keer de pagina's over rouw.
+
+**Wat nog wankel is**
+
+- **Ledenvoorrang bij brede vragen in de grote rubrieken.** Bij "sportschool in Zeist" staat de ene keer een partner bovenaan en de andere keer niet (in de laatste controle-run niet). De oorzaak is tweeledig. In Diensten, Zorgverleners en Beauty & Wellness bepaalt de categorie van de app wie past, en dat is vast. In rubrieken met een eigen pagina per bedrijf (Sport & Bewegen, Horeca, Winkelen) oordeelt het model wie "even goed past", en dat oordeel wisselt. Daar komt bij dat vier partnerpagina's in de app geen categorie hebben: BOOSTClubs Zeist en Fitcentrale Zeist (Sport & Bewegen), Punjabi Rasoi en Restaurant Dubrovnik (Horeca). Andere sportscholen staan wel onder "Sportschool", "Cardio Fitness" of "Krachtsport". Vervolgstap: de categorieën van de app ook in deze rubrieken gebruiken zoals in Diensten (vaste regel in code), en die vier pagina's in het CMS een categorie geven.
+- **"Dierenarts"** toont soms het dierentehuis in plaats van "dat weet ik niet".
 
 Wat dit leert: de uitkomst van dezelfde vraag kan per keer verschillen, en elke bijstelling kan elders iets verschuiven. Een score op één run zegt daarom weinig; de sets worden bij elke wijziging opnieuw gedraaid, en een nieuwe wijziging van enige omvang vraagt weer een verse set.
 
