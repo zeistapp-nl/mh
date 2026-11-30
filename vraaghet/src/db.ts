@@ -125,6 +125,16 @@ create index if not exists aanvraag_ontvanger_aanvraag on aanvraag_ontvanger (aa
 alter table aanvraag_ontvanger add column if not exists bedoeld_adres text not null default '';
 
 -- Het adres waar een aanvraag voor een partner heen moet, per klant uit de ledenlijst. Staat los van de bedrijventabel, zodat een nieuwe import het niet overschrijft.
+-- Welke vermelding bij welke klant uit de ledenlijst hoort, als dat niet al uit de import volgt.
+create table if not exists lid_koppeling (
+  gemeente text not null,
+  aanbieder text not null,
+  klant text not null,
+  pakket text not null default '',
+  bijgewerkt timestamptz not null default now(),
+  primary key (gemeente, aanbieder)
+);
+
 create table if not exists lid_adres (
   gemeente text not null,
   klant text not null,

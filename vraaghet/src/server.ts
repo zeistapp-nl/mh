@@ -8,6 +8,7 @@ import { aiBeschikbaar, ApiFout } from './ai.js';
 import { laad } from './gegevens.js';
 import { bewaarPaginas, verwerk, type BronPagina } from './verwerk.js';
 import { opvolgen, registreerAanvraag, ruimOp } from './aanvraag.js';
+import { pasKoppelingenToe } from './leden.js';
 
 const app = Fastify({ logger: true, trustProxy: true, bodyLimit: 12 * 1024 * 1024 });
 
@@ -208,8 +209,9 @@ app.post<{ Body: { gemeente?: unknown; regels?: unknown } }>('/beheer/import/aan
   } finally {
     klant.release();
   }
+  const gekoppeld = await pasKoppelingenToe(g.sleutel);
   await laad(g.sleutel, true);
-  return { ok: true, ontvangen: regels.length, bewaard };
+  return { ok: true, ontvangen: regels.length, bewaard, koppelingen_toegepast: gekoppeld };
 });
 
 // Invoer van gelezen CMS-pagina's vanuit n8n. Daarna worden de regels opnieuw afgeleid.
@@ -232,6 +234,7 @@ app.post<{ Body: { gemeente?: unknown; paginas?: unknown } }>('/beheer/import/pa
   try {
     const bewaard = await bewaarPaginas(g, paginas);
     const stand = verzoek.body && (verzoek.body as { verwerk?: unknown }).verwerk === false ? null : await verwerk(g);
+    await pasKoppelingenToe(g.sleutel);
     await laad(g.sleutel, true);
     return { ok: true, ontvangen: ruw.length, bewaard, verwerkt: stand };
   } catch (fout) {
@@ -246,8 +249,9 @@ app.post<{ Body: { gemeente?: unknown } }>('/beheer/verwerk', async (verzoek, an
   const g = vindGemeente(typeof verzoek.body?.gemeente === 'string' ? verzoek.body.gemeente : 'zeist');
   if (!g) return antwoord.code(400).send({ melding: 'Onbekende gemeente.' });
   const stand = await verwerk(g);
+  const gekoppeld = await pasKoppelingenToe(g.sleutel);
   await laad(g.sleutel, true);
-  return { ok: true, verwerkt: stand };
+  return { ok: true, verwerkt: stand, koppelingen_toegepast: gekoppeld };
 });
 
 // Steekproef van afgeleide regels per rubriek, om de verwerking te controleren.

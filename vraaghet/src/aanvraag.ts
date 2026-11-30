@@ -4,6 +4,7 @@ import { pool } from './db.js';
 import { gemeenten, vindGemeente, type Gemeente } from './gemeenten.js';
 import { laad, norm } from './gegevens.js';
 import { mailStand, stuurTestmail } from './mail.js';
+import { pasKoppelingenToe } from './leden.js';
 
 // Een inwoner stuurt zijn vraag door naar bedrijven die partner zijn. Contactgegevens staan alleen in de tabel aanvraag.
 
@@ -324,6 +325,36 @@ ${aanvraag.email ? `<p>E-mail: <a href="mailto:${esc(aanvraag.email)}">${esc(aan
       klantDb.release();
     }
     return { ok: true, ontvangen: regels.length, bewaard: goed.size };
+  });
+
+  // Een klant uit de ledenlijst aan een vermelding koppelen. Voegt toe of vervangt per vermelding; bestaande koppelingen blijven staan.
+  app.post<{ Body: { gemeente?: unknown; regels?: unknown } }>('/beheer/import/lidkoppelingen', async (verzoek, antwoord) => {
+    if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
+    if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
+    const g = vindGemeente(typeof verzoek.body?.gemeente === 'string' ? verzoek.body.gemeente : undefined);
+    if (!g) return antwoord.code(400).send({ melding: 'Onbekende gemeente.' });
+    const regels = Array.isArray(verzoek.body?.regels) ? (verzoek.body.regels as { aanbieder?: unknown; klant?: unknown; pakket?: unknown }[]) : [];
+    let bewaard = 0;
+    const onbekend: string[] = [];
+    for (const r of regels.slice(0, 500)) {
+      const aanbieder = schoon(r.aanbieder, 120);
+      const klant = schoon(r.klant, 200);
+      if (!aanbieder || !klant) continue;
+      const bestaat = await pool.query('select 1 from aanbieder where gemeente = $1 and sleutel = $2', [g.sleutel, aanbieder]);
+      if (!bestaat.rowCount) {
+        onbekend.push(aanbieder);
+        continue;
+      }
+      await pool.query(
+        `insert into lid_koppeling (gemeente, aanbieder, klant, pakket) values ($1,$2,$3,$4)
+         on conflict (gemeente, aanbieder) do update set klant = excluded.klant, pakket = excluded.pakket, bijgewerkt = now()`,
+        [g.sleutel, aanbieder, klant, schoon(r.pakket, 80)],
+      );
+      bewaard += 1;
+    }
+    const toegepast = await pasKoppelingenToe(g.sleutel);
+    await laad(g.sleutel, true);
+    return { ok: true, ontvangen: regels.length, bewaard, toegepast, vermelding_niet_gevonden: onbekend };
   });
 
   // Welke partners kunnen een aanvraag ontvangen? Alleen namen, geen adressen.
