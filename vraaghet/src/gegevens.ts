@@ -26,6 +26,8 @@ export interface Aanbieder {
 export interface Kandidaat extends Aanbieder {
   labels: string[];
   score: number;
+  // Het deel van de score dat alleen van de zoekwoorden komt, los van de gekozen plek.
+  woordScore?: number;
 }
 
 interface Verzameling {
@@ -181,6 +183,7 @@ function stam(w: string): string {
   return w.length >= 6 ? w.slice(0, Math.max(4, w.length - 2)) : w;
 }
 const MAX_ALLEEN_NAAM = 45;
+const MAX_OP_WOORDEN = 12;
 
 function uitgelicht(a: Aanbieder): boolean {
   return a.soort === 'Plusvermelding' || a.soort === 'oud-uitgelicht';
@@ -249,6 +252,7 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
     const l = label(a);
     const naam = norm(a.naam);
     let score = 0;
+    let woordScore = 0;
     if (gekozen.has(norm(l))) score += 10;
     if (bedrijf.length >= 4 && (naam.includes(bedrijf) || (naam.length >= 4 && bedrijf.includes(naam)))) score += 8;
     if (woorden.length) {
@@ -257,26 +261,28 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
       const zw = norm(a.zoekwoorden);
       const heel = norm(a.tekst);
       for (const w of woorden) {
-        if (naam.includes(w)) score += 3;
-        if (cat.includes(w)) score += 2;
-        if (tekst.includes(w)) score += 2;
-        else if (zw.includes(w)) score += 2;
-        else if (heel.includes(w)) score += 1;
+        if (naam.includes(w)) woordScore += 3;
+        if (cat.includes(w)) woordScore += 2;
+        if (tekst.includes(w)) woordScore += 2;
+        else if (zw.includes(w)) woordScore += 2;
+        else if (heel.includes(w)) woordScore += 1;
       }
+      score += woordScore;
     }
     if (score > 0 && plaats.length >= 3 && norm(a.adres).includes(plaats)) score += 2;
     if (score < 2) continue;
 
     const bestaand = perNaam.get(naam);
     if (!bestaand) {
-      perNaam.set(naam, { ...a, labels: [l], score });
+      perNaam.set(naam, { ...a, labels: [l], score, woordScore });
     } else {
       if (!bestaand.labels.includes(l)) bestaand.labels.push(l);
+      bestaand.woordScore = Math.max(bestaand.woordScore || 0, woordScore);
       const rijker = (x: Aanbieder) => (x.omschrijving ? 2 : 0) + (x.telefoon ? 1 : 0) + (x.adres ? 1 : 0) + (x.website ? 1 : 0);
       if (score > bestaand.score || (score === bestaand.score && rijker(a) > rijker(bestaand))) {
         const labels = bestaand.labels;
         const lid = bestaand.lid || a.lid;
-        perNaam.set(naam, { ...a, labels, score, lid });
+        perNaam.set(naam, { ...a, labels, score, lid, woordScore: bestaand.woordScore });
       } else if (a.lid) {
         bestaand.lid = true;
       }
@@ -296,6 +302,17 @@ export function zoek(v: Verzameling, z: Zoekopdracht): Kandidaat[] {
   const alleenNaam = uniek.filter((k) => !(k.omschrijving || k.adres || k.telefoon || k.website));
   const activiteiten = zoekActiviteiten(v, z, alleWoorden);
   const ruimte = activiteiten.length ? Math.max(8, MAX_MET_TEKST - 5) : MAX_MET_TEKST;
-  const overig = [...metTekst.slice(0, ruimte), ...alleenNaam.slice(0, activiteiten.length ? 10 : MAX_ALLEEN_NAAM)].sort((a, b) => b.score - a.score);
+  // Een deel van de plekken is voor wie het best bij de zoekwoorden past, ook buiten de gekozen rubriek.
+  // Anders vult een grote rubriek alle plekken en valt een goede treffer elders weg.
+  const opWoorden = [...metTekst]
+    .filter((k) => (k.woordScore || 0) >= 3)
+    .sort((a, b) => (b.woordScore || 0) - (a.woordScore || 0) || Number(b.lid) - Number(a.lid) || b.score - a.score)
+    .slice(0, MAX_OP_WOORDEN);
+  const gekozenMetTekst = [...opWoorden];
+  for (const k of metTekst) {
+    if (gekozenMetTekst.length >= ruimte) break;
+    if (!gekozenMetTekst.includes(k)) gekozenMetTekst.push(k);
+  }
+  const overig = [...gekozenMetTekst, ...alleenNaam.slice(0, activiteiten.length ? 10 : MAX_ALLEEN_NAAM)].sort((a, b) => b.score - a.score || (b.woordScore || 0) - (a.woordScore || 0));
   return [...activiteiten, ...overig];
 }

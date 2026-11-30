@@ -34,6 +34,8 @@ export type Periode = 'geen' | 'vandaag' | 'morgen' | 'dit_weekend' | 'deze_week
 
 export interface Keuze {
   keuzes: { nummer: number; geschiktheid: 'sterk' | 'redelijk'; reden: string }[];
+  // Andere kandidaten die even goed passen als de sterke keuzes. Nodig om de ledenregel eerlijk toe te passen als er veel gelijke kandidaten zijn.
+  even_goed: number[];
   onbekend: string[];
   geen_passend: boolean;
 }
@@ -65,7 +67,7 @@ const schemaBegrip = {
 const schemaKeuze = {
   type: 'object',
   additionalProperties: false,
-  required: ['keuzes', 'onbekend', 'geen_passend'],
+  required: ['keuzes', 'even_goed', 'onbekend', 'geen_passend'],
   properties: {
     keuzes: {
       type: 'array',
@@ -80,6 +82,7 @@ const schemaKeuze = {
         },
       },
     },
+    even_goed: { type: 'array', items: { type: 'integer', enum: Array.from({ length: MAX_KANDIDATEN }, (_, i) => i + 1) } },
     onbekend: { type: 'array', items: { type: 'string' } },
     geen_passend: { type: 'boolean' },
   },
@@ -180,6 +183,7 @@ Regels:
 - Gebruik alleen wat in de regel van een kandidaat staat. Verzin geen openingstijden, prijzen, telefoonnummers, adressen of diensten.
 - Kies alle kandidaten die duidelijk passen, hooguit acht, de best passende eerst. Laat een passende kandidaat niet weg omdat er al genoeg zijn.
 - geschiktheid "sterk": de regel laat duidelijk zien dat de kandidaat past bij de vraag. "redelijk": de kandidaat zit in de goede hoek, maar de regel zegt er weinig over.
+- even_goed: de nummers van alle andere kandidaten die even goed bij de vraag passen als je keuzes met geschiktheid "sterk". Bij een brede vraag, zoals naar een sportschool, een bakker of een restaurant, zijn dat alle kandidaten van dat soort. Hooguit twintig. Leeg als er geen zijn.
 - reden: één korte zin van hooguit vijftien woorden in eenvoudig Nederlands, alleen gebaseerd op de regel. Noem geen cijfers.
 - onbekend: neem uit de lijst "eisen" letterlijk over wat je met deze gegevens niet kunt nagaan. Een eis die je niet kunt nagaan is geen reden om een kandidaat weg te laten.
 - geen_passend: true als geen enkele kandidaat past. Laat keuzes dan leeg. Vraagt iemand naar een bepaald bedrijf dat niet in de lijst staat, dan is dat ook geen_passend.

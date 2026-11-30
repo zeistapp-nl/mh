@@ -67,6 +67,8 @@ interface TekstOpties {
   geenActiviteit?: boolean;
   tijdenOpKaart?: boolean;
   naamNietBekend?: string;
+  // De vraag zelf gaat over open of dicht, ook als het model dat niet als eis heeft genoemd.
+  vraagOverOpen?: boolean;
 }
 
 function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[], o: TekstOpties = {}): string {
@@ -82,7 +84,7 @@ function tekstAntwoord(g: Gemeente, aantal: number, onbekend: string[], o: Tekst
   const overTijd = o.tijdenOpKaart ? onbekend.filter(overOpenOfDicht) : [];
   const rest = onbekend.filter((e) => !overTijd.includes(e));
   const zinnen = [basis];
-  if (overTijd.length) zinnen.push('Of het open is, zie je bij de openingstijden op de kaart.');
+  if (overTijd.length || (o.tijdenOpKaart && o.vraagOverOpen)) zinnen.push('Of het open is, zie je bij de openingstijden op de kaart.');
   if (rest.length) zinnen.push(`Dit weet ik niet: ${rest.join(', ')}. Vraag het daar zelf na.`);
   return zinnen.join(' ');
 }
@@ -259,6 +261,16 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
       return { geschiktheid: inCategorie ? ('sterk' as const) : x.geschiktheid, reden: x.reden, kandidaat, volgnr };
     });
 
+  // Kandidaten die volgens het model even goed passen als de sterke keuzes tellen mee als sterk, zonder eigen reden.
+  // Zo hangt de ledenregel niet af van welke gelijke kandidaten het model toevallig als eerste noemt.
+  if (gekozen.some((x) => x.geschiktheid === 'sterk')) {
+    for (const nummer of Array.isArray(keuze.even_goed) ? keuze.even_goed : []) {
+      if (!Number.isInteger(nummer) || nummer < 1 || nummer > kandidaten.length || gezien.has(nummer)) continue;
+      gezien.add(nummer);
+      gekozen.push({ geschiktheid: 'sterk' as const, reden: '', kandidaat: kandidaten[nummer - 1] as Kandidaat, volgnr: gekozen.length });
+    }
+  }
+
   if (keuze.geen_passend || !gekozen.length) {
     return metDebug(leeg(g, 'geen_passend', tekstGeenPassend(g, naamNietBekend), start, zorg), begrip.soort, debugExtra);
   }
@@ -281,6 +293,7 @@ export async function beantwoord(g: Gemeente, vraag: string, opties: Opties = {}
       geenActiviteit: metDag && !kaarten.some((k) => k.soort === 'activiteit'),
       tijdenOpKaart: kaarten.some((k) => k.openingstijden),
       naamNietBekend,
+      vraagOverOpen: overOpenOfDicht(vraag),
     }),
     kaarten,
     onbekend,
