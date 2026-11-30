@@ -1,6 +1,6 @@
 import Fastify from 'fastify';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { vindGemeente } from './gemeenten.js';
+import { gemeenten, vindGemeente } from './gemeenten.js';
 import { pagina } from './pagina.js';
 import { dbWerkt, migreer, pool } from './db.js';
 import { beantwoord } from './antwoord.js';
@@ -385,6 +385,8 @@ const poort = Number(process.env.PORT || 3000);
 migreer()
   .then((gelukt) => app.log.info({ database: gelukt }, 'schema bijgewerkt'))
   .catch((fout) => app.log.error(fout, 'schema bijwerken mislukt'))
+  // De gegevens staan klaar in het geheugen voordat de eerste vraag binnenkomt.
+  .then(() => Promise.all(Object.keys(gemeenten).map((sleutel) => laad(sleutel).catch((fout) => app.log.error(fout, 'gegevens laden mislukt')))))
   .then(() => app.listen({ port: poort, host: '0.0.0.0' }))
   .catch((fout) => {
     app.log.error(fout);
