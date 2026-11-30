@@ -254,6 +254,37 @@ app.post<{ Body: { gemeente?: unknown } }>('/beheer/verwerk', async (verzoek, an
   return { ok: true, verwerkt: stand, koppelingen_toegepast: gekoppeld };
 });
 
+// Zoekt vermeldingen op naam, telefoonnummer, e-mailadres of website, om leden te koppelen.
+// De zoekgegevens staan in de body en niet in het adres, zodat ze niet in het logboek komen. Het antwoord bevat geen contactgegevens.
+app.post<{ Body: { gemeente?: unknown; naam?: unknown; telefoon?: unknown; email?: unknown; domein?: unknown } }>('/beheer/zoek', async (verzoek, antwoord) => {
+  if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
+  if (!pool) return antwoord.code(503).send({ melding: 'Geen database.' });
+  const g = vindGemeente(typeof verzoek.body?.gemeente === 'string' ? verzoek.body.gemeente : 'zeist');
+  if (!g) return antwoord.code(400).send({ melding: 'Onbekende gemeente.' });
+  const naam = tekst(verzoek.body?.naam, 80).toLowerCase().trim();
+  const cijfers = tekst(verzoek.body?.telefoon, 40).replace(/\D/g, '');
+  const telefoon = cijfers.length >= 9 ? cijfers.slice(-9) : '';
+  const email = tekst(verzoek.body?.email, 200).toLowerCase().trim();
+  const domein = tekst(verzoek.body?.domein, 100).toLowerCase().trim();
+  if (naam.length < 3 && !telefoon && !email && domein.length < 4) return antwoord.code(400).send({ melding: 'Geef een naam, telefoonnummer, e-mailadres of domein.' });
+  const r = await pool.query(
+    `select sleutel, rubriek, categorie, naam, lid, lid_klant, bron_zichtbaar,
+            ($2 <> '' and lower(naam) like '%' || $2 || '%') as op_naam,
+            ($3 <> '' and right(regexp_replace(telefoon, '\\D', '', 'g'), 9) = $3) as op_telefoon,
+            ($4 <> '' and lower(email) = $4) as op_email,
+            ($5 <> '' and (lower(website) like '%' || $5 || '%' or lower(email) like '%@' || $5)) as op_domein
+       from aanbieder
+      where gemeente = $1 and (
+            ($2 <> '' and lower(naam) like '%' || $2 || '%')
+         or ($3 <> '' and right(regexp_replace(telefoon, '\\D', '', 'g'), 9) = $3)
+         or ($4 <> '' and lower(email) = $4)
+         or ($5 <> '' and (lower(website) like '%' || $5 || '%' or lower(email) like '%@' || $5)))
+      order by rubriek, categorie, naam limit 60`,
+    [g.sleutel, naam.length >= 3 ? naam : '', telefoon, email, domein.length >= 4 ? domein : ''],
+  );
+  return { rijen: r.rows };
+});
+
 // Steekproef van afgeleide regels per rubriek, om de verwerking te controleren.
 app.get<{ Querystring: { gemeente?: string; rubriek?: string; aantal?: string; vanaf?: string } }>('/beheer/steekproef', async (verzoek, antwoord) => {
   if (!sleutelKlopt(verzoek.headers['x-import-sleutel'])) return antwoord.code(401).send({ melding: 'Geen toegang.' });
